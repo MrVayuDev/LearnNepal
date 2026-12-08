@@ -51,7 +51,6 @@
         .activity-card {
             background: var(--surface-container-low);
             border: 1px solid var(--outline-variant);
-            border-left: 5px solid var(--secondary);
             border-radius: var(--radius-xl);
             padding: var(--space-xl);
             margin-bottom: var(--space-2xl);
@@ -81,7 +80,7 @@
             display: flex;
             align-items: flex-start;
             gap: 0.75rem;
-            line-height: 1.65;
+            line-height: 1.5;
             color: var(--on-surface);
             font-size: 0.98rem;
         }
@@ -93,7 +92,7 @@
             width: 26px;
             height: 26px;
             border-radius: var(--radius-full);
-            background: rgba(53, 37, 205, 0.1);
+            background: rgba(2, 132, 199, 0.1);
             color: var(--primary);
             font-weight: 700;
             font-size: 0.85rem;
@@ -113,7 +112,7 @@
         }
 
         .qa-card:hover {
-            border-color: rgba(53, 37, 205, 0.3);
+            border-color: rgba(2, 132, 199, 0.3);
             box-shadow: var(--shadow-md);
         }
 
@@ -145,7 +144,7 @@
 
         .qa-answer {
             font-size: 1rem;
-            line-height: 1.8;
+            line-height: 1.5;
             color: var(--on-surface-variant);
             padding-left: 2.2rem;
         }
@@ -160,7 +159,6 @@
         .extra-card {
             background: var(--surface-container-lowest);
             border: 1px solid var(--outline-variant);
-            border-left: 5px solid var(--tertiary);
             border-radius: var(--radius-xl);
             padding: var(--space-xl);
             margin-top: var(--space-2xl);
@@ -210,7 +208,7 @@
         .extra-item p {
             margin: 0;
             font-size: 0.9rem;
-            line-height: 1.65;
+            line-height: 1.5;
             color: var(--on-surface-variant);
         }
 
@@ -221,7 +219,7 @@
             gap: 0.4rem;
             padding: 0.3rem 0.8rem;
             border-radius: var(--radius-full);
-            background: rgba(53, 37, 205, 0.08);
+            background: rgba(2, 132, 199, 0.08);
             color: var(--primary);
             font-size: 0.8rem;
             font-weight: 700;
@@ -243,7 +241,7 @@
     <div id="reading-progress"></div>
 
     <!-- ═══ HEADER ═══ -->
-    <!-- â•â•â• HEADER â•â•â• -->
+    
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="../../../index.html" class="logo">
@@ -263,8 +261,8 @@
                 <a href="../../../pages/question-bank/index.html" class="nav-link">Question Bank</a>
                 <a href="../../../about.html" class="nav-link">About</a>
 
-                <button class="search-trigger btn-search" aria-label="Search">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <button type="button" class="search-trigger btn-search" aria-label="Search">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Search</span>
                     <kbd>Ctrl K</kbd>
                 </button>
@@ -304,9 +302,9 @@
                             <a href="unit-1-chapter-1.html" class="sidebar-link">पाठ १: विकास र नेपाल</a>
                             <a href="unit-1-chapter-2.html" class="sidebar-link active">पाठ २: विकासका पूर्वाधार</a>
                             <a href="index.html#unit-1" class="sidebar-link">पाठ ३: सङ्घीय राज्यको अवधारणा</a>
-                            <a href="index.html#unit-1" class="sidebar-link">पाठ ४: स्थानीय, प्रादेशिक र सङ्घीय
+                            <a href="unit-1-chapter-4.html" class="sidebar-link">पाठ ४: स्थानीय, प्रादेशिक र सङ्घीय
                                 सरकार</a>
-                            <a href="index.html#unit-1" class="sidebar-link">पाठ ५: मेरो प्रदेश</a>
+                            <a href="unit-1-chapter-5.html" class="sidebar-link">पाठ ५: मेरो प्रदेश</a>
                         </div>
                     </div>
 
@@ -341,14 +339,14 @@
                             एकाइ ३: नागरिक चेतना, कर्तव्य र अधिकार
                         </div>
                         <div class="sidebar-group-content">
-                            <a href="unit-3-chapter-1.html" class="sidebar-link">पाठ १: संविधानको परिचय</a>
-                            <a href="unit-3-chapter-1.html#lesson-2" class="sidebar-link">पाठ २: सङ्घीय संसद्</a>
-                            <a href="unit-3-chapter-1.html#lesson-3" class="sidebar-link">पाठ ३: सङ्घीय सरकार</a>
-                            <a href="unit-3-chapter-1.html#lesson-4" class="sidebar-link">पाठ ४: न्यायपालिका</a>
-                            <a href="unit-3-chapter-1.html#lesson-5" class="sidebar-link">पाठ ५: समावेशीकरण</a>
-                            <a href="unit-3-chapter-1.html#lesson-6" class="sidebar-link">पाठ ६: लोकतान्त्रिक
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ १: संविधानको परिचय</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ २: सङ्घीय संसद्</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ३: सङ्घीय सरकार</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ४: न्यायपालिका</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ५: समावेशीकरण</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ६: लोकतान्त्रिक
                                 गणतन्त्र</a>
-                            <a href="unit-3-chapter-1.html#lesson-7" class="sidebar-link">पाठ ७: सुशासन</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ७: सुशासन</a>
                         </div>
                     </div>
 
@@ -543,7 +541,7 @@
                                         गर्नुहोस् ।</div>
                                 </div>
                                 <div
-                                    style="margin-left:2.2rem; font-size:0.95rem; color:var(--on-surface-variant); line-height:1.75;">
+                                    style="margin-left:2.2rem; font-size:0.95rem; color:var(--on-surface-variant); line-height: 1.55;">
                                     <p style="margin:0 0 0.6rem 0;">हाम्रो समुदायमा खानेपानीको अवस्था सामान्य भए पनि
                                         केही समस्या रहेको छ। धेरै घरमा धाराको सुविधा भए पनि गर्मी वा सुख्खा समयमा पानीको
                                         अभाव हुने गर्छ। कतिपय ठाउँमा पानी टाढाबाट ल्याउनुपर्ने र उपलब्ध पानी शुद्धीकरण
@@ -572,7 +570,7 @@
                                         कक्षामा प्रस्तुत गर्नुहोस् ।</div>
                                 </div>
                                 <div
-                                    style="margin-left:2.2rem; font-size:0.95rem; color:var(--on-surface-variant); line-height:1.75;">
+                                    style="margin-left:2.2rem; font-size:0.95rem; color:var(--on-surface-variant); line-height: 1.55;">
                                     <strong>ऊर्जाको महत्त्व:</strong>
                                     <p style="margin:0.2rem 0 0.8rem 0;">ऊर्जा विकासको महत्वपूर्ण आधार हो। यसले उद्योग,
                                         कृषि, यातायात, सञ्चार तथा घरायसी काम सञ्चालन गर्न सहयोग गर्छ। नेपालमा जलस्रोतको
@@ -648,7 +646,7 @@
                             <div class="qa-answer">
                                 <p><strong>उत्तरः</strong> नेपालमा जनशक्ति पलायन रोक्ने मुख्य उपायहरू देहायबमोजिम छन्ः
                                 </p>
-                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; line-height: 1.75;">
+                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; line-height: 1.55;">
                                     <li>- देशमै पर्याप्त रोजगारीका अवसर सिर्जना गर्ने।</li>
                                     <li>- दक्ष जनशक्तिलाई उचित पारिश्रमिक र सुविधा दिने।</li>
                                     <li>- प्राविधिक तथा व्यावसायिक शिक्षाको विस्तार गर्ने।</li>
@@ -670,7 +668,7 @@
                             <div class="qa-answer">
                                 <p><strong>उत्तरः</strong> दक्षता र सीपका आधारमा जनशक्तिलाई निम्न तीन प्रकारमा वर्गीकरण
                                     गर्न सकिन्छः</p>
-                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; line-height: 1.75;">
+                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; line-height: 1.55;">
                                     <li><strong>दक्ष जनशक्तिः</strong> कुनै विषय वा क्षेत्रमा आवश्यक सिप, योग्यता र उच्च
                                         दक्षता हासिल गरेको जनशक्तिलाई दक्ष जनशक्ति भनिन्छ। <em>उदाहरण: डाक्टर,
                                             इन्जिनियर, शिक्षक।</em></li>
@@ -720,7 +718,7 @@
                                     १. नेपालमा खानेपानीका मुख्य समस्याहरू
                                 </h3>
                                 <ul
-                                    style="margin:0; padding-left:1.25rem; color:var(--on-surface-variant); line-height:1.7;">
+                                    style="margin:0; padding-left:1.25rem; color:var(--on-surface-variant); line-height: 1.5;">
                                     <li>ग्रामीण क्षेत्रमा सबै घरमा खानेपानीको सुविधा नपुग्नु।</li>
                                     <li>टाढाबाट पानी बोकेर ल्याउनुपर्ने अवस्था हुनु।</li>
                                     <li>कतिपय स्थानमा पाइपबाट आएको पानी पनि पिउन योग्य नहुनु।</li>
@@ -737,7 +735,7 @@
                                     <span class="material-symbols-outlined">bolt</span>
                                     २. विकासका पूर्वाधार : ऊर्जा
                                 </h3>
-                                <p style="margin:0; color:var(--on-surface-variant); line-height:1.7;">
+                                <p style="margin:0; color:var(--on-surface-variant); line-height: 1.5;">
                                     ऊर्जा एक प्रकारको शक्ति हो, जुन दाउरा, कोइला, पानी, घाम, पेट्रोल, ग्यास, हावा आदि
                                     स्रोतबाट प्राप्त हुन्छ। खाना पकाउन, यातायातका साधन चलाउन तथा विभिन्न यन्त्र र औजार
                                     सञ्चालन गर्न ऊर्जाको आवश्यकता पर्छ।
@@ -752,7 +750,7 @@
                                     <span class="material-symbols-outlined">badge</span>
                                     ३. विकासका पूर्वाधार : जनशक्ति
                                 </h3>
-                                <p style="margin:0; color:var(--on-surface-variant); line-height:1.7;">
+                                <p style="margin:0; color:var(--on-surface-variant); line-height: 1.5;">
                                     कुनै पनि कामका लागि आवश्यक पर्ने मानवीय शक्तिलाई जनशक्ति भनिन्छ। यसमा मानिसको सिप,
                                     श्रम, ज्ञान तथा प्रविधि प्रयोग गर्ने क्षमता आदि पर्दछन्। सिप र दक्षताका आधारमा
                                     जनशक्तिलाई दक्ष, अर्धदक्ष र अदक्ष गरी तीन प्रकारमा विभाजन गरिन्छ।
@@ -767,7 +765,7 @@
                                     <span class="material-symbols-outlined">groups</span>
                                     ४. देश विकासमा जनशक्तिको भूमिका
                                 </h3>
-                                <p style="margin:0; color:var(--on-surface-variant); line-height:1.7;">
+                                <p style="margin:0; color:var(--on-surface-variant); line-height: 1.5;">
                                     जनशक्ति देश विकासको महत्त्वपूर्ण आधार हो। दक्ष, अर्धदक्ष र अदक्ष जनशक्तिले आफ्नो
                                     सिप, श्रम र ज्ञानको प्रयोग गरी कृषि, उद्योग, व्यापार, शिक्षा, स्वास्थ्य तथा प्रविधि
                                     जस्ता क्षेत्रमा योगदान गर्छन्। जनशक्तिको उचित प्रयोगबाट उत्पादन र रोजगारी बढ्नुका
@@ -783,14 +781,14 @@
                                     <span class="material-symbols-outlined">flight_takeoff</span>
                                     ५. नेपालमा जनशक्ति पलायन र यसका कारणहरू
                                 </h3>
-                                <p style="margin:0 0 0.6rem 0; color:var(--on-surface-variant); line-height:1.7;">
+                                <p style="margin:0 0 0.6rem 0; color:var(--on-surface-variant); line-height: 1.5;">
                                     नेपालमा उपलब्ध जनशक्तिको उचित व्यवस्थापन हुन नसक्दा जनशक्ति पलायन बढिरहेको छ। देशमा
                                     पर्याप्त रोजगारी सिर्जना गरी आवश्यकताअनुसार दक्ष जनशक्ति विकास र उपयोग गर्न सके
                                     जनशक्ति पलायन कम गर्न सकिन्छ।
                                 </p>
                                 <strong>जनशक्ति पलायनका मुख्य कारणहरूः</strong>
                                 <ul
-                                    style="margin:0.3rem 0 0; padding-left:1.25rem; color:var(--on-surface-variant); line-height:1.7;">
+                                    style="margin:0.3rem 0 0; padding-left:1.25rem; color:var(--on-surface-variant); line-height: 1.5;">
                                     <li>देशमा पर्याप्त रोजगारीका अवसर नहुनु।</li>
                                     <li>दक्ष जनशक्तिले आफ्नो सिपअनुसारको काम नपाउनु।</li>
                                     <li>उचित पारिश्रमिक र सुविधा नपाउनु।</li>
@@ -804,7 +802,7 @@
 
                     <!-- ─── 4. BOTTOM NAVIGATION ─── -->
                     <nav class="chapter-nav-bottom" aria-label="Chapter Navigation"
-                        style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--outline-variant); margin-top:var(--space-3xl); padding-top:var(--space-xl); flex-wrap:wrap; gap:var(--space-md);">
+                        style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--outline-variant); margin-top:var(--space-xl); padding-top:var(--space-xl); flex-wrap:wrap; gap:var(--space-md);">
                         <a href="unit-1-chapter-1.html" class="btn btn-outline" style="gap:0.4rem;">
                             <span class="material-symbols-outlined">arrow_back</span>
                             अघिल्लो पाठ: विकास र नेपाल
@@ -827,28 +825,28 @@
     </main>
 
     <!-- ═══ FOOTER ═══ -->
-    <!-- â•â•â• FOOTER â•â•â• -->
+    
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="../../../index.html" class="logo">
                         <img src="../../../assets/images/logo.png" alt="LearnNepal">
-                        LearnNepal<span></span>
+                        LearnNepal
                     </a>
-                    <p>Empowering NEB students with high-quality, structured, and accessible digital study notes &mdash; completely free.</p>
+                    <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
                     <div class="footer-social">
                         <a href="https://www.youtube.com/@OfficialLearnNepal" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
                         </a>
                         <a href="mailto:hello@learnnepal.com" aria-label="Email" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         </a>
                     </div>
                 </div>
 
                 <div class="footer-col">
-                    <h5 class="footer-heading">Class 8 & 10</h5>
+                    <h5 class="footer-heading">Class 8 &amp; 10</h5>
                     <ul class="footer-links">
                         <li><a href="../../../pages/class-8/social/index.html">Class 8 Social Studies</a></li>
                         <li><a href="../../../pages/class-10/social/index.html">Class 10 Social Studies</a></li>
@@ -872,7 +870,7 @@
                         <li><a href="../../../pages/class-12/english/c12_english_syllabus.html">English</a></li>
                         <li><a href="../../../pages/class-12/nepali.html">Nepali</a></li>
                         <li><a href="../../../pages/class-12/computer/c12_computer_syllabus.html">Computer Science</a></li>
-                        <li><a href="../../../pages/question-bank/index.html" class="qb-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin-right: 6px; display: inline-block; vertical-align: middle;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/></svg>Question Bank</a></li>
+                        <li><a href="../../../pages/question-bank/index.html">Question Bank</a></li>
                     </ul>
                 </div>
 
@@ -888,7 +886,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 LearnNepal &mdash; Built with &#10084; for NEB students across Nepal</p>
+                <p>&copy; 2026 LearnNepal &mdash; Free digital study resources for NEB &amp; SEE students</p>
                 <div class="footer-bottom-links">
                     <a href="../../../privacy.html">Privacy</a>
                     <span>&bull;</span>

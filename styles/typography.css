@@ -1,14 +1,14 @@
 /* ═══════════════════════════════════════════════════════════
-   LearnNepal — Typography v7 "Vibrant Academic Pulse"
-   Plus Jakarta Sans + Mukta · 8pt scale · WCAG contrast
+   LearnNepal — Typography v10 "Himalayan Daylight Studio"
+   Plus Jakarta Sans + Mukta + JetBrains Mono
    ═══════════════════════════════════════════════════════════ */
 
-/* ── Font Faces ─────────────────────────────────────────── */
 body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: var(--leading-normal);
   color: var(--on-surface);
+  background-color: var(--surface);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -19,39 +19,46 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--on-background);
   line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   font-weight: 800;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
   line-height: 1.1;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1.2;
-  font-weight: 700;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  line-height: 1.18;
+  font-weight: 800;
 }
 
 h3 {
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  line-height: var(--leading-snug);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+h4 {
+  font-size: 1.05rem;
   line-height: var(--leading-snug);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
-h4 {
-  font-size: 1.125rem;
-  line-height: var(--leading-snug);
+h5 {
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0;
 }
 
-h5 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0;
+.text-gradient {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ── Body Text ──────────────────────────────────────────── */
@@ -62,7 +69,7 @@ p {
 
 .text-lg {
   font-size: 1.125rem;
-  line-height: var(--leading-normal);
+  line-height: var(--leading-relaxed);
 }
 
 .text-sm {
@@ -84,7 +91,6 @@ p {
   letter-spacing: 0.01em;
 }
 
-/* ── Base Font Consistency ─────────────────────────────── */
 :root {
   font-size: 16px;
 }
@@ -94,13 +100,13 @@ p {
 .nepali-text:not(html):not(body):not(.header):not(.footer):not(.header *):not(.footer *),
 [lang="ne"]:not(html):not(body):not(.header):not(.footer):not(.header *):not(.footer *) {
   font-family: var(--font-devanagari);
-  line-height: var(--leading-normal);
+  line-height: 1.52;
 }
 
 .content-body.devanagari,
 .docs-content.nepali-text,
 article.devanagari {
-  font-size: 1.0625rem;
+  font-size: 1.04rem;
 }
 
 /* ── Monospace ──────────────────────────────────────────── */
@@ -109,23 +115,24 @@ code, pre, kbd, samp {
 }
 
 code {
-  font-size: 0.875em;
-  padding: 0.15em 0.4em;
-  background: var(--surface-container);
+  font-size: 0.86em;
+  padding: 0.14em 0.42em;
+  background: var(--surface-container-low);
   border-radius: var(--radius-xs);
   color: var(--primary);
   border: 1px solid var(--outline-variant);
 }
 
 pre {
-  background: var(--inverse-surface);
-  color: var(--inverse-on-surface);
-  padding: var(--space-lg);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-lg);
   overflow-x: auto;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  box-shadow: var(--shadow-lg);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--outline-variant);
 }
 
 pre code {
@@ -149,19 +156,21 @@ a:hover {
 /* ── Block quotes ───────────────────────────────────────── */
 blockquote {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.08rem;
   font-style: italic;
   color: var(--on-surface);
-  line-height: var(--leading-normal);
-  padding-left: var(--space-lg);
-  border-left: 4px solid var(--secondary);
+  line-height: 1.5;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
 }
 
 /* ── Lists ──────────────────────────────────────────────── */
 ul, ol {
   padding-left: var(--space-lg);
 }
-li { margin-bottom: var(--space-xs); }
+li { margin-bottom: var(--space-2xs); }
 
 /* ── Kbd ────────────────────────────────────────────────── */
 kbd {
@@ -183,7 +192,7 @@ kbd {
 mark {
   background: var(--primary-fixed);
   color: var(--on-primary-fixed);
-  padding: 0.1em 0.3em;
+  padding: 0.1em 0.35em;
   border-radius: var(--radius-xs);
 }
 
@@ -194,4 +203,3 @@ hr {
   background: var(--outline-variant);
   margin: var(--space-2xl) 0;
 }
-

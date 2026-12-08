@@ -4,21 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us | LearnNepal</title>
-    <meta name="description" content="Learn about LearnNepal's mission to empower every NEB student in Nepal with free, high-quality digital study resources." />
+    <meta name="description" content="Learn about LearnNepal — free, NEB-aligned study notes and past question banks for Grade 8, 10, 11, and 12 students in Nepal." />
 
     <link rel="icon" href="./assets/images/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/images/logo.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
     <script src="./scripts/theme.js"></script>
     <link rel="stylesheet" href="./styles/main.css" />
 </head>
 <body>
-    <!-- â•â•â• HEADER â•â•â• -->
+    <!-- Header -->
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">
@@ -38,8 +38,8 @@
                 <a href="pages/question-bank/index.html" class="nav-link">Question Bank</a>
                 <a href="about.html" class="nav-link active">About</a>
 
-                <button class="search-trigger btn-search" aria-label="Search">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <button type="button" class="search-trigger btn-search" aria-label="Search">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Search</span>
                     <kbd>Ctrl K</kbd>
                 </button>
@@ -49,206 +49,137 @@
     </header>
 
     <main>
-
-        <!-- â•â•â• HERO â•â•â• -->
-        <div class="page-hero">
-            <span class="page-hero-badge">
-                <span class="material-symbols-outlined" style="font-size:0.9rem;">school</span>
-                Education for All
-            </span>
-            <h1>Empowering the Next Generation of Nepali Students</h1>
-            <p>We believe quality education shouldn't be a privilege. LearnNepal provides free, high-quality NEB resources designed by experts to help Grade 10, 11, and 12 students achieve their academic dreams.</p>
-            <div style="display:flex;gap:1rem;justify-content:center;margin-top:var(--space-xl);flex-wrap:wrap;">
-                <a href="./pages/courses.html" class="btn btn-primary">
-                    Start Learning
-                    <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_forward</span>
-                </a>
-                <a href="#our-story" class="btn btn-outline">View Our Impact</a>
+        <!-- Hero -->
+        <section class="page-hero">
+            <div class="page-hero-inner">
+                <span class="page-hero-badge">About LearnNepal</span>
+                <h1>Built to Make Quality NEB Study Resources Free for Everyone</h1>
+                <p>Structured chapter notes, complete exercise solutions, and interactive past question banks for Grade 8, 10 (SEE), 11, and 12 students across Nepal.</p>
             </div>
-        </div>
+        </section>
 
-        <!-- â•â•â• STATS â•â•â• -->
-        <div class="stats-row">
+        <!-- Stats Strip -->
+        <section class="stats-row" aria-label="Platform snapshot">
             <div class="stats-inner">
                 <div class="stat-card">
-                    <div class="stat-number">50K+</div>
-                    <div class="stat-label">Active Learners</div>
+                    <div class="stat-number">4 Grades</div>
+                    <div class="stat-label">Class 8, 10 SEE, 11 &amp; 12</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">500+</div>
-                    <div class="stat-label">Study Materials</div>
+                    <div class="stat-number">10+ Tracks</div>
+                    <div class="stat-label">Structured Subject Hubs</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">3</div>
-                    <div class="stat-label">Grade Levels</div>
+                    <div class="stat-number">165+</div>
+                    <div class="stat-label">Solved Question Bank Items</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Free, Always</div>
+                    <div class="stat-number">0 NPR</div>
+                    <div class="stat-label">Open Access &amp; Ad-Wall Free</div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- â•â•â• OUR STORY â•â•â• -->
-        <section id="our-story" style="background:var(--surface-container-lowest);">
+        <!-- Story Section -->
+        <section id="our-story" style="background:var(--surface-container-lowest);border-bottom:1px solid var(--outline-variant);">
             <div class="section-container">
                 <div class="about-story-grid">
                     <div class="about-story-img-wrap">
                         <div class="about-story-img-inner">
-                            <img
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNvEgFFG8aMEKwu_EvngwCIiOUgyda-yUaPOWi3AiYH0coR_OlYP2t_MG2cVfmdh1-mmC15mvG-CjDmKj6CWJCXNHmoMRVaN5HFOgxhfqtv7XMmEcavRjWi8DUXrxZ_yaO7LfW0CtYzAjES0qCNsOTSJPt_hgj3WQ2jlIck3hVmECjx6elmsohqZSTCyNln7Zs6iG10Mb8UjKSyhStpEM27VZeZE7UDJuLCDS18_ZoENuU2DDbYdFo"
-                                alt="Nepali students studying in a modern library"
-                            />
+                            <img src="assets/images/class-8-social.jpg" alt="LearnNepal study materials and student classroom focus" loading="lazy" />
                         </div>
                         <div class="about-story-badge">
                             <div class="about-story-badge-icon">
-                                <span class="material-symbols-outlined">auto_stories</span>
+                                <span class="material-symbols-outlined">verified</span>
                             </div>
                             <div>
-                                <div style="font-size:1.25rem;font-weight:800;color:var(--primary);">50,000+</div>
-                                <div style="font-size:0.8rem;color:var(--on-surface-variant);">Active Learners</div>
+                                <div style="font-size:0.86rem;font-weight:800;color:var(--on-background);line-height:1.2;">CDC &amp; NEB Aligned</div>
+                                <div style="font-size:0.75rem;color:var(--on-surface-variant);">Designed for self-study</div>
                             </div>
                         </div>
                     </div>
+
                     <div class="about-story-content">
-                        <h2>Our Story</h2>
-                        <p>LearnNepal was born out of a simple observation: students in Nepal, especially those in Grades 10, 11, and 12, often struggle to find comprehensive, digital-first resources that align with the NEB syllabus.</p>
-                        <p>Our founders â€” a group of passionate educators and tech enthusiasts â€” witnessed the digital divide first-hand. While some had access to expensive coaching, many were left behind. We set out to bridge this gap by creating a centralized, free, and interactive hub for learning.</p>
+                        <span class="section-subtitle" style="margin-bottom:var(--space-xs);">Our Mission</span>
+                        <h2>Why LearnNepal Exists</h2>
+                        <p>Students in Nepal &mdash; especially in Grades 8, 10 (SEE), 11, and 12 &mdash; often have to search across scattered PDFs, broken blogs, and outdated notes just to find reliable exam material matching the current NEB and CDC curriculum.</p>
+                        <p>LearnNepal brings clean unit notes, worked exercise answers, interactive quizzes, and bilingual English/Nepali explanations into one fast static study hub with zero logins or paywalls.</p>
                         <div class="about-quote">
-                            <span class="material-symbols-outlined" style="color:var(--secondary);font-size:2rem;flex-shrink:0;">format_quote</span>
-                            <p>"à¤¶à¤¿à¤•à¥à¤·à¤¾ à¤­à¤¨à¥‡à¤•à¥‹ à¤à¤‰à¤Ÿà¤¾ à¤¦à¤¿à¤¯à¥‹ à¤¹à¥‹, à¤œà¤¸à¤²à¥‡ à¤…à¤œà¥à¤žà¤¾à¤¨à¤¤à¤¾à¤•à¥‹ à¤…à¤¨à¥à¤§à¤•à¤¾à¤°à¤²à¤¾à¤ˆ à¤¹à¤Ÿà¤¾à¤‰à¤à¤›à¥¤" â€” Our mission is to keep this light burning for every student in Nepal.</p>
+                            <span class="material-symbols-outlined" style="color:var(--secondary);font-size:1.5rem;flex-shrink:0;">format_quote</span>
+                            <p class="devanagari">&ldquo;शिक्षा भनेको एउटा दियो हो, जसले अज्ञानताको अन्धकारलाई हटाउँछ ।&rdquo;</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- â•â•â• VALUES â•â•â• -->
+        <!-- Focus Pillars -->
         <section>
             <div class="section-container">
                 <div class="section-center">
-                    <h2>The Pillars of LearnNepal</h2>
-                    <p>We are guided by principles that prioritize the student's journey above all else.</p>
+                    <span class="section-subtitle" style="margin-bottom:var(--space-xs);">Engineering &amp; Pedagogy</span>
+                    <h2>What We Focus On</h2>
+                    <p>Practical priorities that guide how notes, viewers, and exam banks are crafted on LearnNepal.</p>
                 </div>
                 <div class="values-grid">
                     <div class="value-card">
-                        <div class="value-icon" style="background:var(--accent-muted);color:var(--primary);">
-                            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:2rem;">universal_currency</span>
-                        </div>
-                        <h3>Accessibility</h3>
-                        <p>High-speed, low-data learning resources that work even in remote areas with limited internet connectivity.</p>
+                        <div class="card-icon"><span class="material-symbols-outlined">bolt</span></div>
+                        <h3>Fast &amp; Low-Data</h3>
+                        <p>Lightweight static architecture with clean CSS and minimal scripts so chapters open swiftly on slow mobile data as well as desktop.</p>
                     </div>
                     <div class="value-card">
-                        <div class="value-icon" style="background:rgba(0,108,73,0.1);color:var(--secondary);">
-                            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:2rem;">verified_user</span>
-                        </div>
-                        <h3>Quality</h3>
-                        <p>Content curated and verified by Nepal's top educators and subject experts to ensure syllabus accuracy.</p>
+                        <div class="card-icon" style="background:var(--secondary-container);color:var(--secondary);"><span class="material-symbols-outlined">menu_book</span></div>
+                        <h3>Syllabus-Aligned Clarity</h3>
+                        <p>Every subject is organized unit-by-unit around official NEB and CDC textbooks, with marking-scheme solutions and quick filters.</p>
                     </div>
                     <div class="value-card">
-                        <div class="value-icon" style="background:rgba(104,64,0,0.1);color:var(--tertiary);">
-                            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:2rem;">groups</span>
-                        </div>
-                        <h3>Community-Driven</h3>
-                        <p>Built for students, by students. Our platform evolves based on real feedback from our active learning community.</p>
+                        <div class="card-icon" style="background:var(--tertiary-container);color:var(--tertiary);"><span class="material-symbols-outlined">translate</span></div>
+                        <h3>Bilingual Readability</h3>
+                        <p>Dedicated Mukta Devanagari rendering paired with clean Plus Jakarta Sans typography across phones, tablets, and PCs.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- â•â•â• TEAM â•â•â• -->
-        <section style="background:var(--surface-container-low);">
-            <div class="section-container">
-                <div class="team-section-header">
-                    <div>
-                        <h2>Crafted by Experts</h2>
-                        <p>Meet the educators and creators who dedicate their time to making LearnNepal the best learning resource in the country.</p>
-                    </div>
-                    <a href="./contact.html">
-                        Join Our Team
-                        <span class="material-symbols-outlined" style="font-size:1rem;">chevron_right</span>
-                    </a>
-                </div>
-                <div class="team-grid">
-                    <div class="team-card">
-                        <div class="team-avatar">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB34JUQs_40yF2wREBDd-EBv89t-lusoPF4iQ0GQgn50OyGCe7V0G24vFxemkAHzlNDI5Hrv4K2N1lxqTHqMuTUWteAqOcOuZhtYB29sBFHriaF35416bfcVe2WbCkR5DH4I9a91QjR5-URIzFtNBaxnrTF5H-umN5BcWGoj4W1TpG-9GA2rpMSGF2nRE6szp3I_m_r8jpswLFrx0kT_O3vpN9pW2x5IM8pljpyhFy-XLzr6JZ_0DPb" alt="Dr. Rajesh Adhikari" />
-                        </div>
-                        <div class="team-name">Dr. Rajesh Adhikari</div>
-                        <div class="team-role">Physics Expert</div>
-                        <div class="team-desc">15+ years experience in NEB curriculum development.</div>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5jJEgaPX0k-lJvoyShDW22-Q-2mxtlUN28JHAMN5F3_5rse6chICbz4h69ryo2JYddfyKjwwedcw7MUHnkGzwaDzwKeqMiZTnnjn_QLpfr_SV4HOV8OT8bUyB7eL6Tbtr2U2VRM2bY3vifrqYUZY_mLuXtShzBoq24FjWQyPdWX0HIi7fMHZAmhOQEHgm2Nqh0NIXJN-Z8F55Ia3v3CX5jumgxNjI-k4EKkkSi35d0l8_vwUW8b5w" alt="Sita Sharma" />
-                        </div>
-                        <div class="team-name">Sita Sharma</div>
-                        <div class="team-role">Math Specialist</div>
-                        <div class="team-desc">Passionate about making complex calculus easy for everyone.</div>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnitegd1D20RxoFnZIqULVWzasdrRdJnSCWLEks_GCxXHcINHX8fVjztJe-3479ym_gy49OWJ8VBrietCsB8ggN6jTCJtVmCYbpIDXZhEM0zePlSSvzkkJvtrnsKASdp1fyX2WDf30n4SN0La6dPLq75p9dGbYit_6YGsz69f4viq0lD1VgLn6UoagY6PWqSzqMEvbkydYkADLo4UeOEC5HT23PUzZsuK2lxzf9OW7H3lHRgCyk7RM" alt="Arjun Koirala" />
-                        </div>
-                        <div class="team-name">Arjun Koirala</div>
-                        <div class="team-role">Tech Lead</div>
-                        <div class="team-desc">Building the seamless digital infrastructure of LearnNepal.</div>
-                    </div>
-                    <div class="team-card">
-                        <div class="team-avatar">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmpFqwyc4AgtPyJUy9-Alf0khVS1k9koj6i9t3DvYt1ts3LmrzBHX365AfU8wi1X8TMnOCqa17tUfrY0nN6oyqm0SB0qT6oOi6xda237uFZ1__XFB_FcT0kSz0R2r7EwvOcVoBzYTXD7YtBqBz2JA-isQlQcjBXriyVYZT2eYxnAMy1oeI6fA3ZH4LPRe8a3kVjc0FZY5iD9zF4ZLZlm6Hl1I5Kob9_QsPGfMsBrQo" alt="Prof. Hari Prasad" />
-                        </div>
-                        <div class="team-name">Prof. Hari Prasad</div>
-                        <div class="team-role">Senior Advisor</div>
-                        <div class="team-desc">Ensuring pedagogical excellence across all our resources.</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- â•â•â• CTA â•â•â• -->
+        <!-- CTA -->
         <section>
-            <div class="section-container">
+            <div class="section-container" style="padding-top:0;">
                 <div class="cta-banner">
-                    <h2>Start Your Learning Journey Today</h2>
-                    <p>Join thousands of students across Nepal who are already excelling with our resources. It's free, forever.</p>
+                    <div>
+                        <h2>Start Studying Right Away</h2>
+                        <p>Browse structured notes by grade or test yourself with solved past board exam questions.</p>
+                    </div>
                     <div class="cta-banner-btns">
-                        <a href="./pages/courses.html" class="btn-cta-light">
-                            <span class="material-symbols-outlined" style="font-size:1rem;">school</span>
-                            Explore Courses
-                        </a>
-                        <a href="./pages/class-12/question-bank/index.html" class="btn-cta-ghost">
-                            <span class="material-symbols-outlined" style="font-size:1rem;">quiz</span>
-                            Question Bank
-                        </a>
+                        <a href="./pages/courses.html" class="btn-cta-light">Explore Courses &rarr;</a>
+                        <a href="./pages/question-bank/index.html" class="btn-cta-ghost">Open Question Bank</a>
                     </div>
                 </div>
             </div>
         </section>
-
     </main>
-    <!-- â•â•â• FOOTER â•â•â• -->
+
+    <!-- Footer -->
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="index.html" class="logo">
                         <img src="assets/images/logo.png" alt="LearnNepal">
-                        LearnNepal<span></span>
+                        LearnNepal
                     </a>
-                    <p>Empowering NEB students with high-quality, structured, and accessible digital study notes &mdash; completely free.</p>
+                    <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
                     <div class="footer-social">
                         <a href="https://www.youtube.com/@OfficialLearnNepal" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
                         </a>
                         <a href="mailto:hello@learnnepal.com" aria-label="Email" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         </a>
                     </div>
                 </div>
 
                 <div class="footer-col">
-                    <h5 class="footer-heading">Class 8 & 10</h5>
+                    <h5 class="footer-heading">Class 8 &amp; 10</h5>
                     <ul class="footer-links">
                         <li><a href="pages/class-8/social/index.html">Class 8 Social Studies</a></li>
                         <li><a href="pages/class-10/social/index.html">Class 10 Social Studies</a></li>
@@ -272,7 +203,7 @@
                         <li><a href="pages/class-12/english/c12_english_syllabus.html">English</a></li>
                         <li><a href="pages/class-12/nepali.html">Nepali</a></li>
                         <li><a href="pages/class-12/computer/c12_computer_syllabus.html">Computer Science</a></li>
-                        <li><a href="pages/question-bank/index.html" class="qb-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin-right: 6px; display: inline-block; vertical-align: middle;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/></svg>Question Bank</a></li>
+                        <li><a href="pages/question-bank/index.html">Question Bank</a></li>
                     </ul>
                 </div>
 
@@ -288,7 +219,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 LearnNepal &mdash; Built with &#10084; for NEB students across Nepal</p>
+                <p>&copy; 2026 LearnNepal &mdash; Free digital study resources for NEB &amp; SEE students</p>
                 <div class="footer-bottom-links">
                     <a href="privacy.html">Privacy</a>
                     <span>&bull;</span>
@@ -305,4 +236,3 @@
     <script src="./scripts/transitions.js"></script>
 </body>
 </html>
-

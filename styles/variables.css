@@ -1,89 +1,97 @@
 /* ═══════════════════════════════════════════════════════════
-   LearnNepal — Design Tokens v7 "Vibrant Academic Pulse"
-   Indigo + Teal + Amber · 8pt grid · Glassmorphism · WCAG
+   LearnNepal — Design Tokens v10 "Himalayan Daylight Studio"
+   Ocean Sapphire · Emerald · Crisp Editorial Light Theme
    ═══════════════════════════════════════════════════════════ */
 
-:root {
-  /* ─── Surface System (Material-inspired) ─────────────────── */
-  --surface:                    #f6fafe;
-  --surface-dim:                #d6dade;
-  --surface-bright:             #f6fafe;
-  --surface-container-lowest:   #ffffff;
-  --surface-container-low:      #f0f4f8;
-  --surface-container:          #eaeef2;
-  --surface-container-high:     #e4e9ed;
-  --surface-container-highest:  #dfe3e7;
-  --surface-variant:            #dfe3e7;
-  --surface-tint:               #4d44e3;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
 
-  /* ─── On-Surface Text ────────────────────────────────────── */
-  --on-surface:                 #171c1f;
-  --on-surface-variant:         #464555;
-  --inverse-surface:            #2c3134;
-  --inverse-on-surface:         #edf1f5;
+  /* ─── Surface System (Daylight Studio) ───────────────────── */
+  --surface:                    #F8F9FE;
+  --surface-dim:                #E4E9F4;
+  --surface-bright:             #ffffff;
+  --surface-container-lowest:   #ffffff;
+  --surface-container-low:      #F1F4FA;
+  --surface-container:          #E8EDF6;
+  --surface-container-high:     #DCE4F0;
+  --surface-container-highest:  #CBD5E1;
+  --surface-variant:            #E2E8F0;
+  --surface-tint:               #004A75;
+
+  /* ─── On-Surface Text (Ink) ──────────────────────────────── */
+  --on-surface:                 #0f172a;
+  --on-surface-variant:         #475569;
+  --inverse-surface:            #0f172a;
+  --inverse-on-surface:         #F8F9FE;
 
   /* ─── Background ─────────────────────────────────────────── */
-  --background:                 #f6fafe;
-  --on-background:              #171c1f;
+  --background:                 #F8F9FE;
+  --on-background:              #0f172a;
 
-  /* ─── Primary — Vibrant Indigo ───────────────────────────── */
-  --primary:                    #3525cd;
+  /* ─── Primary — Deep Ocean Blue ──────────────────────────── */
+  --primary:                    #004A75;
   --on-primary:                 #ffffff;
-  --primary-container:          #4f46e5;
-  --on-primary-container:       #dad7ff;
-  --inverse-primary:            #c3c0ff;
-  --primary-fixed:              #e2dfff;
-  --primary-fixed-dim:          #c3c0ff;
-  --on-primary-fixed:           #0f0069;
-  --on-primary-fixed-variant:   #3323cc;
+  --primary-container:          #004A75;
+  --on-primary-container:       #E3EFF8;
+  --inverse-primary:            #38bdf8;
+  --primary-fixed:              #E3EFF8;
+  --primary-fixed-dim:          #C5DFEF;
+  --on-primary-fixed:           #003454;
+  --on-primary-fixed-variant:   #003859;
 
-  /* ─── Secondary — Electric Teal ──────────────────────────── */
-  --secondary:                  #006c49;
+  /* ─── Secondary — Slate Steel ────────────────────────────── */
+  --secondary:                  #496177;
   --on-secondary:               #ffffff;
-  --secondary-container:        #6cf8bb;
-  --on-secondary-container:     #00714d;
-  --secondary-fixed:            #6ffbbe;
-  --secondary-fixed-dim:        #4edea3;
-  --on-secondary-fixed:         #002113;
-  --on-secondary-fixed-variant: #005236;
+  --secondary-container:        #E8EEF5;
+  --on-secondary-container:     #2D4053;
+  --secondary-fixed:            #E8EEF5;
+  --secondary-fixed-dim:        #CFD9E6;
+  --on-secondary-fixed:         #1E2B38;
+  --on-secondary-fixed-variant: #3B4F62;
 
-  /* ─── Tertiary — Warm Amber ──────────────────────────────── */
-  --tertiary:                   #684000;
+  /* ─── Tertiary — Deep Ochre ──────────────────────────────── */
+  --tertiary:                   #6C3A00;
   --on-tertiary:                #ffffff;
-  --tertiary-container:         #885500;
-  --on-tertiary-container:      #ffd4a4;
-  --tertiary-fixed:             #ffddb8;
-  --tertiary-fixed-dim:         #ffb95f;
-  --on-tertiary-fixed:          #2a1700;
-  --on-tertiary-fixed-variant:  #653e00;
+  --tertiary-container:         #FBF1E6;
+  --on-tertiary-container:      #532C00;
+  --tertiary-fixed:             #FBF1E6;
+  --tertiary-fixed-dim:         #F0D9BE;
+  --on-tertiary-fixed:          #3F2100;
+  --on-tertiary-fixed-variant:  #5D3200;
 
-  /* ─── Error ──────────────────────────────────────────────── */
-  --error:                      #ba1a1a;
+  /* ─── Brand Crimson (Nepali Flag Editorial Accent) ───────── */
+  --crimson:                    #dc2626;
+  --crimson-hover:              #b91c1c;
+  --crimson-bg:                 rgba(220, 38, 38, 0.08);
+
+  /* ─── Error & Status ─────────────────────────────────────── */
+  --error:                      #dc2626;
   --on-error:                   #ffffff;
-  --error-container:            #ffdad6;
-  --on-error-container:         #93000a;
+  --error-container:            #fef2f2;
+  --on-error-container:         #7f1d1d;
 
   /* ─── Outline ────────────────────────────────────────────── */
-  --outline:                    #777587;
-  --outline-variant:            #c7c4d8;
+  --outline:                    #64748b;
+  --outline-variant:            rgba(15, 23, 42, 0.10);
 
   /* ─── Semantic Colors ────────────────────────────────────── */
-  --color-danger:       #ba1a1a;
-  --color-danger-bg:    #ffdad6;
-  --color-success:      #006c49;
-  --color-success-bg:   #6ffbbe;
-  --color-warning:      #684000;
-  --color-warning-bg:   #ffddb8;
-  --color-yt-red:       #FF0000;
-  --color-yt-red-hover: #CC0000;
+  --color-danger:               #dc2626;
+  --color-danger-bg:            #fef2f2;
+  --color-success:              #059669;
+  --color-success-bg:           #ecfdf5;
+  --color-warning:              #d97706;
+  --color-warning-bg:           #fffbeb;
+  --color-yt-red:               #dc2626;
+  --color-yt-red-hover:         #b91c1c;
 
-  /* ─── Legacy Aliases (backward compat) ───────────────────── */
+  /* ─── Atmospheric Glass & Gradients ──────────────────────── */
   --bg-primary:       var(--surface-container-lowest);
   --bg-secondary:     var(--surface-container-low);
   --bg-tertiary:      var(--surface-container);
   --bg-elevated:      var(--surface-container-lowest);
-  --bg-glass:         rgba(255, 255, 255, 0.7);
-  --bg-glass-heavy:   rgba(255, 255, 255, 0.92);
+  --bg-glass:         rgba(255, 255, 255, 0.86);
+  --bg-glass-heavy:   rgba(255, 255, 255, 0.96);
   --bg-hero:          var(--surface);
 
   --text-primary:     var(--on-surface);
@@ -93,95 +101,97 @@
 
   --accent:           var(--primary);
   --accent-hover:     var(--on-primary-fixed-variant);
-  --accent-muted:     rgba(53, 37, 205, 0.08);
-  --accent-border:    rgba(53, 37, 205, 0.18);
-  --accent-glow:      rgba(53, 37, 205, 0.12);
-  --accent-gradient:  linear-gradient(45deg, var(--primary), var(--secondary-fixed-dim));
+  --accent-muted:     rgba(0, 74, 117, 0.08);
+  --accent-border:    rgba(0, 74, 117, 0.22);
+  --accent-glow:      rgba(0, 74, 117, 0.12);
+  --accent-gradient:  #004A75;
 
   --border:           var(--outline-variant);
-  --border-hover:     var(--outline);
-  --border-strong:    var(--outline);
+  --border-hover:     rgba(15, 23, 42, 0.20);
+  --border-strong:    rgba(15, 23, 42, 0.28);
 
-  /* Subject Colors */
-  --subject-english:    #3525cd;
-  --subject-english-bg: rgba(53, 37, 205, 0.08);
-  --subject-nepali:     #006c49;
-  --subject-nepali-bg:  rgba(0, 108, 73, 0.08);
-  --subject-computer:   #4f46e5;
-  --subject-computer-bg:rgba(79, 70, 229, 0.08);
-  --subject-qbank:      #684000;
-  --subject-qbank-bg:   rgba(104, 64, 0, 0.08);
-  --subject-optmath:    #3323cc;
-  --subject-optmath-bg: rgba(51, 35, 204, 0.08);
+  /* Subject Colors (Solid, Zero Purple) */
+  --subject-english:    #004A75;
+  --subject-english-bg: rgba(0, 74, 117, 0.08);
+  --subject-nepali:     #dc2626;
+  --subject-nepali-bg:  rgba(220, 38, 38, 0.08);
+  --subject-computer:   #496177;
+  --subject-computer-bg:rgba(73, 97, 119, 0.09);
+  --subject-qbank:      #6C3A00;
+  --subject-qbank-bg:   rgba(108, 58, 0, 0.09);
+  --subject-optmath:    #004A75;
+  --subject-optmath-bg: rgba(0, 74, 117, 0.08);
 
   /* ─── Overlay ───────────────────────────────────────────── */
-  --overlay-bg:         rgba(23, 28, 31, 0.55);
+  --overlay-bg:         rgba(15, 23, 42, 0.48);
 
-  /* ─── Shadows (Indigo-tinted, layered) ───────────────────── */
-  --shadow-xs:    0 1px 2px 0 rgba(79, 70, 229, 0.04);
-  --shadow-sm:    0 1px 3px 0 rgba(79, 70, 229, 0.06), 0 1px 2px -1px rgba(79, 70, 229, 0.06);
-  --shadow-md:    0 4px 6px -1px rgba(79, 70, 229, 0.07), 0 2px 4px -2px rgba(79, 70, 229, 0.05);
-  --shadow-lg:    0 10px 25px -5px rgba(79, 70, 229, 0.08), 0 4px 6px -4px rgba(79, 70, 229, 0.04);
-  --shadow-xl:    0 20px 40px -10px rgba(79, 70, 229, 0.12), 0 8px 10px -6px rgba(79, 70, 229, 0.04);
-  --shadow-card:  0 1px 3px 0 rgba(79, 70, 229, 0.06), 0 1px 2px -1px rgba(79, 70, 229, 0.06);
-  --shadow-card-hover: 0 20px 40px -10px rgba(53, 37, 205, 0.15);
-  --shadow-glow:  none;
-  --shadow-accent: 0 4px 14px 0 rgba(53, 37, 205, 0.2);
+  /* ─── Shadows (Crisp Daylight Ambient Depth) ─────────────── */
+  --shadow-xs:         0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm:         0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
+  --shadow-md:         0 8px 18px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg:         0 14px 30px -8px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-xl:         0 20px 40px -12px rgba(15, 23, 42, 0.13);
+  --shadow-card:       0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 10px 22px -6px rgba(0, 74, 117, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+  --shadow-glow:       0 0 20px rgba(0, 74, 117, 0.10);
+  --shadow-accent:     0 4px 12px -2px rgba(0, 74, 117, 0.24);
 
-  /* ─── Gradients ─────────────────────────────────────────── */
-  --grad-hero:      linear-gradient(135deg, rgba(246, 250, 254, 0.9) 0%, rgba(226, 223, 255, 0.4) 100%);
-  --grad-surface:   linear-gradient(180deg, var(--surface), var(--surface-container-low));
-  --grad-card:      linear-gradient(135deg, var(--surface-container-lowest), var(--surface-container-low));
-  --grad-primary:   linear-gradient(45deg, #3525cd, #4edea3);
+  /* ─── Flat Surface Tokens (Zero Gradients) ──────────────── */
+  --grad-hero:    var(--surface);
+  --grad-surface: var(--surface-container-low);
+  --grad-card:    var(--surface-container-lowest);
+  --grad-primary: var(--primary);
+  --grad-cta:     var(--surface-container-low);
 
-  /* ─── Spacing (Strict 8pt grid) ─────────────────────────── */
+  /* ─── Compact Executive Spacing (No Bloated Gaps) ───────── */
   --space-2xs: 0.25rem;   /*  4px */
-  --space-xs:  0.5rem;    /*  8px */
-  --space-sm:  0.75rem;   /* 12px */
-  --space-md:  1rem;      /* 16px */
-  --space-lg:  1.5rem;    /* 24px */
-  --space-xl:  2rem;      /* 32px */
-  --space-2xl: 3rem;      /* 48px */
-  --space-3xl: 4rem;      /* 64px */
-  --space-4xl: 6rem;      /* 96px */
-  --space-section: 6rem;  /* 96px — generous section gap */
+  --space-xs:  0.45rem;   /*  7px */
+  --space-sm:  0.65rem;   /* 10px */
+  --space-md:  0.9rem;    /* 14px */
+  --space-lg:  1.15rem;   /* 18px */
+  --space-xl:  1.45rem;   /* 23px */
+  --space-2xl: 1.75rem;   /* 28px */
+  --space-3xl: 2.15rem;   /* 34px */
+  --space-4xl: 2.5rem;    /* 40px */
+  --space-section: 2rem;
 
-  /* ─── Typography ───────────────────────────────────────── */
-  --font-heading:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-body:       'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* ─── Typography (Tight Balanced Line Spacing) ─────────── */
+  --font-heading:    'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body:       'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans:       var(--font-body);
   --font-devanagari: 'Mukta', 'Noto Sans Devanagari', sans-serif;
-  --font-mono:       'JetBrains Mono', 'Menlo', monospace;
+  --font-mono:       'JetBrains Mono', ui-monospace, 'Menlo', monospace;
 
-  --leading-tight:   1.1;
-  --leading-snug:    1.3;
-  --leading-normal:  1.6;
-  --leading-relaxed: 1.8;
-  --line-length:     70ch;
+  --leading-tight:   1.15;
+  --leading-snug:    1.26;
+  --leading-normal:  1.48;
+  --leading-relaxed: 1.56;
+  --line-length:     68ch;
 
   /* ─── Layout ───────────────────────────────────────────── */
-  --max-width:       1280px;
-  --header-height:   72px;
+  --max-width:       1240px;
+  --header-height:   64px;
   --margin-mobile:   16px;
-  --margin-desktop:  48px;
-  --gutter:          24px;
+  --margin-desktop:  32px;
+  --gutter:          20px;
 
-  /* ─── Border Radius (Extra-rounded) ─────────────────────── */
-  --radius-xs:  4px;
-  --radius-sm:  8px;
-  --radius-md:  12px;
-  --radius-lg:  16px;
-  --radius-xl:  24px;
-  --radius-2xl: 32px;
+  /* ─── Border Radius ──────────────────────────────────────── */
+  --radius-xs:   6px;
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  22px;
   --radius-full: 9999px;
 
-  /* ─── Transitions ──────────────────────────────────────── */
-  --ease-out:        cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* ─── Transitions ────────────────────────────────────────── */
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
   --duration-fast:   0.15s;
-  --duration-normal: 0.25s;
-  --duration-smooth: 0.35s;
-  --transition:      0.3s var(--ease-out);
+  --duration-normal: 0.22s;
+  --duration-smooth: 0.32s;
+  --transition:      0.22s var(--ease-out);
 
   /* ─── Z-Index Scale ─────────────────────────────────────── */
   --z-base:            1;
@@ -198,7 +208,7 @@
 
   /* ─── Backward Compatibility ───────────────────────────── */
   --grad-gold: var(--accent-gradient);
-  --color-primary: var(--accent);
+  --color-primary: var(--primary);
   --color-accent: var(--accent);
   --color-text-main: var(--text-primary);
   --color-text-muted: var(--text-tertiary);
@@ -211,6 +221,3 @@
   --spacing-lg: var(--space-lg);
   --spacing-xl: var(--space-xl);
 }
-
-
-

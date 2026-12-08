@@ -1,52 +1,93 @@
 /**
- * LearnNepal — Command Palette & Fuzzy Search Engine
- * Custom keyboard-driven search navigation system
+ * LearnNepal — Global Search & Command Palette
+ * Accessible instant search across all Grades, Subjects, Chapters & Question Banks
  */
-(function() {
-    // Search database containing all routes and structural links
+(function () {
     const searchDb = [
-        // Navigation Group
-        { name: "All Courses Dashboard", desc: "View both Class 11 & Class 12 subject syllabi", url: "pages/courses.html", cat: "Navigation", icon: "🌐" },
-        { name: "About Us", desc: "Our mission, value statement, and story", url: "about.html", cat: "Navigation", icon: "📖" },
-        { name: "Contact Us", desc: "Get in touch or subscribe to our channel", url: "contact.html", cat: "Navigation", icon: "✉️" },
-        
+        // Navigation
+        { name: "Home — LearnNepal", desc: "NEB & SEE study archive homepage", url: "index.html", cat: "Navigation", icon: "globe" },
+        { name: "All Courses Directory", desc: "Explore Class 8, 10 (SEE), 11 & 12 subjects and notes", url: "pages/courses.html", cat: "Navigation", icon: "globe" },
+        { name: "Question Bank Portal", desc: "Solved past board papers for Class 10 (SEE), 11 & 12 (NEB)", url: "pages/question-bank/index.html", cat: "Navigation", icon: "quiz" },
+        { name: "About LearnNepal", desc: "Our educational mission and curriculum structure", url: "about.html", cat: "Navigation", icon: "book" },
+        { name: "Contact Support", desc: "Request notes, report errors, or connect with us", url: "contact.html", cat: "Navigation", icon: "mail" },
+        { name: "Privacy Policy", desc: "Zero tracking & local browser storage notice", url: "privacy.html", cat: "Navigation", icon: "book" },
+
         // Grade 8
-        { name: "Class 8 Social Studies (सामाजिक अध्ययन)", desc: "हामी र हाम्रो समाज, नागरिक चेतना, विकास र नेपाल, संविधान, संसद्, सरकार", url: "pages/class-8/social.html", cat: "Class 8", icon: "🌏" },
-        { name: "Class 8 Social: विकास र नेपाल (Unit 1)", desc: "विकास र नेपाल सम्पूर्ण अभ्यास तथा क्रियाकलाप", url: "pages/class-8/social/unit-1-chapter-1.html", cat: "Class 8", icon: "📝" },
+        { name: "Class 8 Social Studies (सामाजिक अध्ययन)", desc: "हामी र हाम्रो समाज, मानव मूल्यमान्यता, नागरिक चेतना (९ एकाइ)", url: "pages/class-8/social/index.html", cat: "Class 8 (BLE)", icon: "globe" },
+        { name: "Class 8 Social: विकास र नेपाल (Unit 1 Ch 1)", desc: "विकास र नेपाल सम्पूर्ण अभ्यास, क्रियाकलाप र प्रश्नोत्तर", url: "pages/class-8/social/unit-1-chapter-1.html", cat: "Class 8 (BLE)", icon: "notes" },
+        { name: "Class 8 Social: विकासका पूर्वाधार (Unit 1 Ch 2)", desc: "शिक्षा, स्वास्थ्य, यातायात, सञ्चार र ऊर्जा", url: "pages/class-8/social/unit-1-chapter-2.html", cat: "Class 8 (BLE)", icon: "notes" },
+        { name: "Class 8 Social: सङ्घीय राज्यको अवधारणा (Unit 1 Ch 3)", desc: "सङ्घीय शासन प्रणाली र अभ्यास प्रश्नोत्तर", url: "pages/class-8/social/unit-1-chapter-3.html", cat: "Class 8 (BLE)", icon: "notes" },
+        { name: "Class 8 Social: स्थानीय, प्रादेशिक र सङ्घीय सरकार (Unit 1 Ch 4)", desc: "नेपालका तीन तहका सरकार र कार्यहरू", url: "pages/class-8/social/unit-1-chapter-4.html", cat: "Class 8 (BLE)", icon: "notes" },
+        { name: "Class 8 Social: मेरो प्रदेश (Unit 1 Ch 5)", desc: "नेपालका सात प्रदेशको परिचय र विशेषताहरू", url: "pages/class-8/social/unit-1-chapter-5.html", cat: "Class 8 (BLE)", icon: "notes" },
 
-        // Grade 10
-        { name: "Class 10 Optional Mathematics", desc: "Functions, Polynomials, Linear Programming, Quadratic Equations, Surds, Matrices, Trigonometry, Coordinate Geometry, Vectors, Transformations, Statistics, and Continuity solutions", url: "pages/class-10/opt-math/index.html", cat: "Class 10", icon: "📐" },
-        { name: "Class 10 Social Studies (सामाजिक अध्ययन)", desc: "हामी र हाम्रो समाज, विकास र पूर्वाधार, सामाजिक मूल्य, नागरिक चेतना, हाम्रो पृथ्वी, हाम्रो विगत, आर्थिक क्रियाकलाप, अन्तर्राष्ट्रिय सम्बन्ध र जनसङ्ख्या व्यवस्थापन", url: "pages/class-10/social/index.html", cat: "Class 10", icon: "🌏" },
-        { name: "Class 10 Economics (अर्थशास्त्र)", desc: "अर्थशास्त्रको आधारभूत अवधारणा, व्यष्टि अर्थशास्त्र, समष्टि अर्थशास्त्र, विकास अर्थशास्त्र, नेपालको अर्थतन्त्र र परिमाणात्मक पद्धति", url: "pages/class-10/economics/index.html", cat: "Class 10", icon: "📊" },
+        // Grade 10 (SEE)
+        { name: "Class 10 Optional Mathematics (Book Solutions)", desc: "Step-by-step worked book solutions — Functions, Polynomials, Trigonometry, Vectors, Matrix", url: "pages/class-10/opt-math/index.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 1.1: Composite Functions", desc: "Complete 11 solved questions with arrow mapping diagrams and derivations", url: "pages/class-10/opt-math/exercise-1-1.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 1.2: Inverse Functions", desc: "Complete 7 solved questions (Q1 A–E to Q7) with mapping diagrams & proofs", url: "pages/class-10/opt-math/exercise-1-2.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Social Studies (सामाजिक अध्ययन)", desc: "SEE पाठ्यक्रम — १० एकाइ र ७४ पाठहरूको विवरण", url: "pages/class-10/social/index.html", cat: "Class 10 (SEE)", icon: "globe" },
 
-        // Grade 11
-        { name: "Class 11 English", desc: "Vocabulary, summaries, and exercise guides", url: "pages/class-11/english.html", cat: "Class 11", icon: "📘" },
-        { name: "Class 11 Nepali", desc: " Devangari notes, grammar (ब्याकरण), and stories", url: "pages/class-11/nepali.html", cat: "Class 11", icon: "📕" },
-        { name: "Class 11 Computer Science", desc: "Introduction to coding, computer architectures, and software", url: "pages/class-11/computer/c11_computer_syllabus.html", cat: "Class 11", icon: "💻" },
+        // Class 10 Economics (All 16 Chapters)
+        { name: "Class 10 Economics Index (अर्थशास्त्र)", desc: "CDC पाठ्यक्रम — ६ एकाइ र १६ पाठका पूर्ण नोट र समाधान", url: "pages/class-10/economics/index.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 1 Ch 1: अर्थव्यवस्था (Economy)", desc: "पुँजीवादी, समाजवादी र मिश्रित अर्थव्यवस्थाका २१ प्रश्नोत्तर समाधान", url: "pages/class-10/economics/unit-1-chapter-1.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 1 Ch 2: दुर्लभता, छनोट र अवसर लागत", desc: "Scarcity, Choice, Opportunity Cost & Resource Allocation", url: "pages/class-10/economics/unit-1-chapter-2.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 1 Ch 3: समष्टिगत आर्थिक चर", desc: "GDP, GNP, PCI र समष्टिगत आर्थिक अवधारणा", url: "pages/class-10/economics/unit-1-chapter-3.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 2 Ch 1: आय र आय वक्ररेखाहरू", desc: "TR, AR र MR को अवधारणा तथा रेखाचित्र विश्लेषण", url: "pages/class-10/economics/unit-2-chapter-1.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 2 Ch 2: लागत र लागत वक्ररेखाहरू", desc: "TC, TFC, TVC, AC, AFC, AVC र MC लागत वक्ररेखाहरू", url: "pages/class-10/economics/unit-2-chapter-2.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 2 Ch 3: बजार संरचना र मूल्य निर्धारण", desc: "पूर्ण प्रतिस्पर्धा र एकाधिकार बजारमा मूल्य निर्धारण", url: "pages/class-10/economics/unit-2-chapter-3.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 2 Ch 4: साधनको मूल्य निर्धारण सिद्धान्त", desc: "ज्याला, लगान, ब्याज र नाफा (Wages, Rent, Interest & Profit)", url: "pages/class-10/economics/unit-2-chapter-4.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 3 Ch 1: सरकारी वित्त (Public Finance)", desc: "सरकारी आय, सरकारी खर्च, कर प्रणाली र बजेट", url: "pages/class-10/economics/unit-3-chapter-1.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 3 Ch 2: अन्तर्राष्ट्रिय व्यापार", desc: "आन्तरिक र बाह्य व्यापार, फाइदा तथा व्यापार सन्तुलन", url: "pages/class-10/economics/unit-3-chapter-2.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 4 Ch 1: विकास अर्थशास्त्र", desc: "आर्थिक वृद्धि र आर्थिक विकासका सूचक र विशेषता", url: "pages/class-10/economics/unit-4-chapter-1.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 5 Ch 1: नेपालमा कृषि (Agriculture)", desc: "नेपाली कृषिको विशेषता, महत्त्व र समस्या समाधान", url: "pages/class-10/economics/unit-5-chapter-1.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 5 Ch 2: नेपालमा उद्योग (Industry)", desc: "साना, घरेलु तथा मझौला उद्योग र औद्योगिकीकरण", url: "pages/class-10/economics/unit-5-chapter-2.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 5 Ch 3: पर्यटन उद्योग (Tourism)", desc: "नेपालमा पर्यटन विकासका सम्भावना र चुनौतीहरू", url: "pages/class-10/economics/unit-5-chapter-3.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 5 Ch 4: वैदेशिक रोजगारी (Foreign Employment)", desc: "विप्रेषण (Remittance), फाइदा र वैदेशिक रोजगारीका चुनौती", url: "pages/class-10/economics/unit-5-chapter-4.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 6 Ch 1: तथ्याङ्कको प्रस्तुतीकरण", desc: "तालिका, स्तम्भचित्र र वृत्तचित्र (Bar Diagram & Pie Chart)", url: "pages/class-10/economics/unit-6-chapter-1.html", cat: "Class 10 Economics", icon: "chart" },
+        { name: "Economics Unit 6 Ch 2: केन्द्रीय प्रविधिका मापहरू", desc: "मध्यक (Mean), मध्यिका (Median) र बहुलक (Mode) समाधान", url: "pages/class-10/economics/unit-6-chapter-2.html", cat: "Class 10 Economics", icon: "chart" },
 
-        // Grade 12
-        { name: "Class 12 English", desc: "Literature chapters, free response templates, grammar rules", url: "pages/class-12/english/c12_english_syllabus.html", cat: "Class 12", icon: "📘" },
-        { name: "A Devoted Son (Class 12 English)", desc: "Anita Desai - Plot summary, character analysis, themes, NEB questions", url: "pages/class-12/english/c12_english_story_3.html", cat: "Class 12", icon: "📘" },
-        { name: "Neighbours (Class 12 English)", desc: "Tim Winton - Summary, themes, and NEB Q&A", url: "pages/class-12/english/c12_english_story_1.html", cat: "Class 12", icon: "📘" },
-        { name: "Class 12 Nepali", desc: "Full chapter analyses, exercises, and vocabulary notes", url: "pages/class-12/nepali.html", cat: "Class 12", icon: "📕" },
-        { name: "Class 12 Computer Science", desc: "Database Management (DBMS), Networking, Web Tech, and C language", url: "pages/class-12/computer/c12_computer_syllabus.html", cat: "Class 12", icon: "💻" },
+        // Grade 11 (NEB)
+        { name: "Class 11 English", desc: "Language development, literature syllabus & grammar overview", url: "pages/class-11/english.html", cat: "Class 11 (NEB)", icon: "book" },
+        { name: "Class 11 Nepali (अनिवार्य नेपाली)", desc: "गद्य, पद्य, नाटक र व्याकरण पाठ्यक्रम तथा अध्ययन तालिका", url: "pages/class-11/nepali.html", cat: "Class 11 (NEB)", icon: "nepali" },
+        { name: "Class 11 Computer Science Syllabus", desc: "Computer System, Number System, Boolean Logic, C & Web Tech", url: "pages/class-11/computer/c11_computer_syllabus.html", cat: "Class 11 (NEB)", icon: "code" },
+        { name: "Class 11 CS Unit 1: Computer System", desc: "Architecture, CPU, Memory, Input/Output & Bus concepts", url: "pages/class-11/computer/c11_computer_chapter_1.html", cat: "Class 11 (NEB)", icon: "code" },
+        { name: "Class 11 CS Unit 2: Number System & Logic", desc: "Binary, Octal, Hexadecimal conversions & Logic Gates", url: "pages/class-11/computer/c11_computer_chapter_2.html", cat: "Class 11 (NEB)", icon: "code" },
 
-        // Question Bank
-        { name: "Question Bank Portal", desc: "All Question Banks — Class 10 (SEE), Class 11, Class 12 (NEB)", url: "pages/question-bank/index.html", cat: "Question Bank", icon: "📚" },
-        { name: "Class 10 Science Question Bank", desc: "SEE Science past exam questions with bilingual answers", url: "pages/class-10/question-bank/science/index.html", cat: "Question Bank", icon: "🔬" },
-        { name: "Class 11 Question Bank", desc: "Class 11 NEB exam question bank portal", url: "pages/class-11/question-bank/index.html", cat: "Question Bank", icon: "📝" },
-        { name: "Class 12 Question Bank", desc: "Class 12 NEB exam question bank portal", url: "pages/class-12/question-bank/index.html", cat: "Question Bank", icon: "📝" },
-        { name: "Class 12 Computer Science Question Bank", desc: "DBMS, Networking, C Programming, OOP, Web Tech solved questions", url: "pages/class-12/question-bank/computer/index.html", cat: "Question Bank", icon: "💻" },
-        { name: "Class 12 English Question Bank", desc: "Comprehension, Literature, Grammar, and Composition solved questions", url: "pages/class-12/question-bank/english/index.html", cat: "Question Bank", icon: "📖" },
-        { name: "Class 12 Nepali Question Bank", desc: "कक्षा १२ नेपाली विगतका बोर्ड परीक्षा प्रश्नोत्तर", url: "pages/class-12/question-bank/nepali/index.html", cat: "Question Bank", icon: "🇳🇵" }
+        // Grade 12 (NEB)
+        { name: "Class 12 English Syllabus", desc: "Complete NEB Grade 12 English Language & Literature Units", url: "pages/class-12/english/c12_english_syllabus.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "Class 12 English: 2083 Model Solutions", desc: "Full solved NEB Grade 12 English model paper", url: "pages/class-12/english/c12_english_2083_solutions.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "Class 12 English: Unit 1 Critical Thinking", desc: "Language Development Unit 1 summary & exercises", url: "pages/class-12/english/c12_english_unit_1.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "Neighbours — Tim Winton (Class 12 Story 1)", desc: "Complete summary, themes & NEB Q&A", url: "pages/class-12/english/c12_english_story_1.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "A Respectable Woman — Kate Chopin (Story 2)", desc: "Complete summary, character analysis & NEB Q&A", url: "pages/class-12/english/c12_english_story_2.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "A Devoted Son — Anita Desai (Story 3)", desc: "Plot summary, character analysis & NEB Q&A", url: "pages/class-12/english/c12_english_story_3.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "The Treasure in the Forest — H.G. Wells (Story 4)", desc: "Summary, symbolism & NEB Q&A", url: "pages/class-12/english/c12_english_story_4.html", cat: "Class 12 (NEB)", icon: "book" },
+        { name: "Class 12 Nepali (अनिवार्य नेपाली)", desc: "गद्य, पद्य, व्याकरण र साहित्यिक पाठहरू", url: "pages/class-12/nepali.html", cat: "Class 12 (NEB)", icon: "nepali" },
+        { name: "Class 12 Nepali Ch 1: आमाको सपना", desc: "गोपालप्रसाद रिमाल — कविता व्याख्या, शब्दभण्डार र प्रश्नोत्तर", url: "pages/class-12/nepali/c12_nepali_chapter_1.html", cat: "Class 12 (NEB)", icon: "nepali" },
+        { name: "Class 12 Nepali Ch 9: गोर्खे (Gorkhe)", desc: "कथा सारांश, शब्दभण्डार र अभ्यास प्रश्नोत्तर", url: "pages/class-12/nepali/c12_nepali_chapter_9.html", cat: "Class 12 (NEB)", icon: "nepali" },
+        { name: "Class 12 Computer Science Syllabus", desc: "DBMS, Networking, Web Tech II, C Programming, OOP & ICT", url: "pages/class-12/computer/c12_computer_syllabus.html", cat: "Class 12 (NEB)", icon: "code" },
+        { name: "Class 12 CS Unit 1: DBMS & SQL", desc: "Database models, Normalization (1NF–3NF), ER Diagrams & SQL", url: "pages/class-12/computer/c12_computer_chapter_1.html", cat: "Class 12 (NEB)", icon: "code" },
+        { name: "Class 12 CS Unit 2: Networking & Communication", desc: "OSI model, topologies, transmission media & protocols", url: "pages/class-12/computer/c12_computer_chapter_2.html", cat: "Class 12 (NEB)", icon: "code" },
+
+        // Question Banks
+        { name: "Class 10 (SEE) Question Bank", desc: "SEE Compulsory Math (55 Sets), Opt. Math (55 Sets), English & Bilingual Science", url: "pages/class-10/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
+        { name: "SEE Compulsory Mathematics (55 Solved Sets)", desc: "55 complete bilingual (नेपाली + EN) SEE papers including Bagmati 2080, 7 provinces & CDC models", url: "pages/class-10/question-bank/compulsory-math/index.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "SEE 2080 Bagmati Province Compulsory Math (Set 01)", desc: "All 18 questions (Sets, Interest, Pyramid, Solids, Statistics, Probability) solved step-by-step", url: "pages/class-10/question-bank/compulsory-math/index.html?set=1", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "SEE Optional Mathematics (55 Solved Sets)", desc: "55 complete Opt. Math sets including Updated 2083 Model Set 1: Algebra, Trig, Matrices, Vectors & LP", url: "pages/class-10/question-bank/opt-math/index.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "SEE Opt. Math Model Set 1 (Updated 2083 — Bilingual)", desc: "27 solved questions (Groups A–C) by Dr. Bed Prasad Dhakal with नेपाली & English step-by-step solutions", url: "pages/class-10/question-bank/opt-math/index.html?set=1", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "SEE Opt. Math Model Set 2 (Updated 2083 — Bilingual)", desc: "27 solved questions (Groups A–C) covering Matrices, LP, Polynomials, Trigonometry, Circle, Vectors & Statistics", url: "pages/class-10/question-bank/opt-math/index.html?set=2", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "SEE English Question Bank (All 7 Provinces)", desc: "Solved past board papers filtered by province, year & group", url: "pages/class-10/question-bank/english/index.html", cat: "Question Bank", icon: "quiz" },
+        { name: "SEE Science & Technology Question Bank", desc: "Bilingual (EN/नेपाली) past board papers with chapter filters", url: "pages/class-10/question-bank/science/index.html", cat: "Question Bank", icon: "quiz" },
+        { name: "Class 11 (NEB) Question Bank", desc: "Class 11 Computer Science, English & Nepali exam prep", url: "pages/class-11/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
+        { name: "Class 12 (NEB) Question Bank", desc: "Computer Science, English & Nepali solved board papers", url: "pages/class-12/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
+        { name: "Class 12 Computer Science Question Bank", desc: "DBMS, Networking, C, OOP & Web Tech with interactive MCQs", url: "pages/class-12/question-bank/computer/index.html", cat: "Question Bank", icon: "code" },
+        { name: "Class 12 English Question Bank", desc: "Comprehension, Literature, Grammar & Composition solutions", url: "pages/class-12/question-bank/english/index.html", cat: "Question Bank", icon: "book" },
+        { name: "Class 12 Nepali Question Bank", desc: "कक्षा १२ नेपाली विगतका बोर्ड परीक्षा प्रश्नोत्तर", url: "pages/class-12/question-bank/nepali/index.html", cat: "Question Bank", icon: "nepali" }
     ];
 
     let activeIndex = 0;
     let filteredItems = [];
 
-    // Helper to determine the path prefix relative to current URL
     function getPathPrefix() {
-        const path = window.location.pathname;
+        const path = window.location.pathname.replace(/\\/g, '/');
         const parts = path.split('/');
         const pagesPos = parts.indexOf('pages');
         if (pagesPos === -1) return "";
@@ -55,30 +96,35 @@
     }
 
     const prefix = getPathPrefix();
-    // Resolve absolute urls relative to current document location
     searchDb.forEach(item => {
         item.resolvedUrl = prefix + item.url;
     });
 
-    // Create and inject the Command Palette HTML dynamically into the body
     function injectPalette() {
         if (document.getElementById('cmd-palette')) return;
 
+        const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+        const modHint = isMac ? 'Cmd K' : 'Ctrl K';
+        document.querySelectorAll('.search-trigger kbd').forEach(k => {
+            k.textContent = modHint;
+        });
+
         const paletteHtml = `
-            <div class="cmd-palette" id="cmd-palette">
+            <div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Search LearnNepal">
                 <div class="cmd-palette-overlay" id="cmd-overlay"></div>
                 <div class="cmd-palette-modal">
                     <div class="cmd-palette-header">
-                        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="cmd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" id="cmd-search-input" placeholder="Type to search subjects, chapters, pages..." autocomplete="off">
-                        <span class="cmd-esc-badge">ESC</span>
+                        <input type="text" id="cmd-search-input" placeholder="Search classes, chapters, economics, DBMS, Nepali..." autocomplete="off" aria-label="Search notes and chapters">
+                        <button type="button" class="cmd-esc-badge" id="cmd-esc-btn" aria-label="Close search">ESC</button>
                     </div>
-                    <div class="cmd-palette-results" id="cmd-results"></div>
+                    <div class="cmd-palette-results" id="cmd-results" role="listbox"></div>
                     <div class="cmd-palette-footer">
-                        <span>Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</span>
+                        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate &middot; <kbd>Enter</kbd> Open &middot; <kbd>${modHint}</kbd> Toggle</span>
+                        <span>${searchDb.length} indexed resources</span>
                     </div>
                 </div>
             </div>
@@ -93,99 +139,142 @@
 
     const palette = document.getElementById('cmd-palette');
     const overlay = document.getElementById('cmd-overlay');
+    const escBtn = document.getElementById('cmd-esc-btn');
     const input = document.getElementById('cmd-search-input');
     const resultsContainer = document.getElementById('cmd-results');
 
+    function closeMobileNavIfOpen() {
+        const navMenu = document.querySelector('.nav-menu.active');
+        const mobileToggle = document.querySelector('.mobile-toggle.active');
+        if (navMenu) navMenu.classList.remove('active');
+        if (mobileToggle) {
+            mobileToggle.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+        document.body.classList.remove('nav-open');
+    }
+
     function openPalette() {
+        closeMobileNavIfOpen();
         palette.classList.add('active');
+        document.body.classList.add('cmd-open');
         input.value = "";
         renderResults("");
-        setTimeout(() => input.focus(), 50);
+        setTimeout(() => input.focus(), 40);
     }
 
     function closePalette() {
         palette.classList.remove('active');
+        document.body.classList.remove('cmd-open');
         input.blur();
     }
 
-    // Toggle logic via Ctrl+K
-    window.addEventListener('keydown', function(e) {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    window.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            if (palette.classList.contains('active')) {
-                closePalette();
-            } else {
-                openPalette();
-            }
-        }
-        if (e.key === 'Escape' && palette.classList.contains('active')) {
+            palette.classList.contains('active') ? closePalette() : openPalette();
+        } else if (e.key === 'Escape' && palette.classList.contains('active')) {
             closePalette();
         }
     });
 
-    if (overlay) {
-        overlay.addEventListener('click', closePalette);
-    }
+    if (overlay) overlay.addEventListener('click', closePalette);
+    if (escBtn) escBtn.addEventListener('click', closePalette);
 
     function escapeHtml(str) {
-        return str.replace(/&/g, "&amp;")
-                  .replace(/</g, "&lt;")
-                  .replace(/>/g, "&gt;")
-                  .replace(/"/g, "&quot;")
-                  .replace(/'/g, "&#039;");
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
     }
 
+    // Highlight matched query tokens on raw text before HTML escaping
     function highlightText(text, query) {
-        if (!query) return text;
-        const escapedQuery = query.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-        const reg = new RegExp(`(${escapedQuery})`, 'gi');
-        return text.replace(reg, '<mark class="search-highlight">$1</mark>');
+        const raw = String(text || '');
+        if (!query) return escapeHtml(raw);
+        const tokens = Array.from(new Set(query.trim().split(/\s+/).filter(Boolean)))
+            .sort((a, b) => b.length - a.length)
+            .map(t => t.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
+        if (!tokens.length) return escapeHtml(raw);
+        const reg = new RegExp(`(${tokens.join('|')})`, 'gi');
+        const parts = raw.split(reg);
+        return parts.map((part, idx) =>
+            idx % 2 === 1
+                ? `<mark class="search-highlight">${escapeHtml(part)}</mark>`
+                : escapeHtml(part)
+        ).join('');
     }
 
     function getRecentSearches() {
         try {
-            return JSON.parse(localStorage.getItem('ln_recent_searches')) || [];
-        } catch(e) {
-            return [];
-        }
+            const raw = localStorage.getItem('learnnepal_recent_searches');
+            if (!raw) return [];
+            const items = JSON.parse(raw);
+            return Array.isArray(items) ? items.slice(0, 4) : [];
+        } catch (e) { return []; }
     }
 
     function saveRecentSearch(item) {
-        let list = getRecentSearches();
-        list = list.filter(x => x.url !== item.url);
-        list.unshift(item);
-        list = list.slice(0, 4);
-        localStorage.setItem('ln_recent_searches', JSON.stringify(list));
+        try {
+            let recents = getRecentSearches();
+            recents = recents.filter(r => r.url !== item.url);
+            recents.unshift(item);
+            localStorage.setItem('learnnepal_recent_searches', JSON.stringify(recents.slice(0, 4)));
+        } catch (e) { /* ignore */ }
     }
 
-    // Render logic
+    function getIconSvg(type) {
+        switch (type) {
+            case 'nepali':
+                return `<span class="cmd-icon-letter" style="font-family: var(--font-devanagari); font-weight: 800; color: var(--primary); font-size: 1.05rem;">ने</span>`;
+            case 'code':
+                return `<svg width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
+            case 'quiz':
+                return `<svg width="16" height="16" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
+            case 'math':
+                return `<svg width="16" height="16" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7v13"/><path d="M15 7v13"/><path d="M4 20h16"/></svg>`;
+            case 'notes':
+                return `<svg width="16" height="16" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+            case 'book':
+                return `<svg width="16" height="16" fill="none" stroke="var(--crimson)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`;
+            case 'chart':
+                return `<svg width="16" height="16" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`;
+            default:
+                return `<svg width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg>`;
+        }
+    }
+
     function renderResults(query) {
         resultsContainer.innerHTML = "";
-        query = query.toLowerCase().trim();
+        const rawQuery = query.trim();
+        const qLower = rawQuery.toLowerCase();
 
-        let isRecentMode = false;
-        if (query === "") {
+        let isRecentCount = 0;
+        if (qLower === "") {
             const recents = getRecentSearches();
             if (recents.length > 0) {
-                recents.forEach(item => {
-                    item.resolvedUrl = prefix + item.url;
-                });
-                filteredItems = [...recents];
-                isRecentMode = true;
+                const validRecents = recents.filter(r => searchDb.some(s => s.url === r.url));
+                validRecents.forEach(item => { item.resolvedUrl = prefix + item.url; });
+                filteredItems = [
+                    ...validRecents,
+                    ...searchDb.filter(s => !validRecents.some(r => r.url === s.url)).slice(0, 10)
+                ];
+                isRecentCount = validRecents.length;
             } else {
-                filteredItems = [...searchDb];
+                filteredItems = searchDb.slice(0, 12);
             }
         } else {
+            const tokens = qLower.split(/\s+/).filter(Boolean);
             filteredItems = searchDb.filter(item => {
-                return item.name.toLowerCase().includes(query) || 
-                       item.desc.toLowerCase().includes(query) || 
-                       item.cat.toLowerCase().includes(query);
+                const haystack = `${item.name} ${item.desc} ${item.cat}`.toLowerCase();
+                return tokens.every(tok => haystack.includes(tok));
             });
         }
 
         if (filteredItems.length === 0) {
-            const safeQuery = escapeHtml(query);
-            resultsContainer.innerHTML = `<div class="cmd-no-results">No results found for "${safeQuery}"</div>`;
+            resultsContainer.innerHTML = `<div class="cmd-no-results">No matches for &ldquo;${escapeHtml(rawQuery)}&rdquo; &mdash; try &ldquo;English&rdquo;, &ldquo;DBMS&rdquo;, &ldquo;Economics&rdquo;, or &ldquo;Question Bank&rdquo;.</div>`;
             return;
         }
 
@@ -194,37 +283,18 @@
         let html = "";
 
         filteredItems.forEach((item, idx) => {
-            let itemCat = isRecentMode ? "Recent Searches" : item.cat;
+            const itemCat = (isRecentCount && idx < isRecentCount) ? "Recent Searches" : item.cat;
             if (itemCat !== currentGroup) {
                 currentGroup = itemCat;
-                html += `<div class="cmd-group-title">${currentGroup}</div>`;
+                html += `<div class="cmd-group-title">${escapeHtml(currentGroup)}</div>`;
             }
 
-            // Convert raw icon emojis into standard styled inline SVG representations
-            let svgMarkup = "";
-            if (item.icon === "📘") {
-                svgMarkup = `<svg width="16" height="16" fill="none" stroke="var(--subject-english)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>`;
-            } else if (item.icon === "📕") {
-                svgMarkup = `<svg width="16" height="16" fill="none" stroke="var(--subject-nepali)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
-            } else if (item.icon === "💻") {
-                svgMarkup = `<svg width="16" height="16" fill="none" stroke="var(--subject-computer)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>`;
-            } else if (item.icon === "📝") {
-                svgMarkup = `<svg width="16" height="16" fill="none" stroke="var(--subject-qbank)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/></svg>`;
-            } else if (item.icon === "📐") {
-                svgMarkup = `<svg width="16" height="16" fill="none" stroke="var(--subject-optmath)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 21H3V3L21 21Z"/><path d="M18 18H7V7L18 18Z"/></svg>`;
-            } else {
-                // Default Navigation icons
-                svgMarkup = `<svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`;
-            }
-
-            const displayName = isRecentMode ? item.name : highlightText(item.name, query);
-            const displayDesc = isRecentMode ? item.desc : highlightText(item.desc, query);
+            const displayName = highlightText(item.name, rawQuery);
+            const displayDesc = highlightText(item.desc, rawQuery);
 
             html += `
-                <a href="${item.resolvedUrl}" class="cmd-item ${idx === activeIndex ? 'selected' : ''}" data-index="${idx}">
-                     <div class="cmd-item-icon">
-                         ${svgMarkup}
-                     </div>
+                <a href="${item.resolvedUrl}" class="cmd-item ${idx === activeIndex ? 'selected' : ''}" role="option" aria-selected="${idx === activeIndex}" data-index="${idx}">
+                     <div class="cmd-item-icon">${getIconSvg(item.icon)}</div>
                      <div class="cmd-item-body">
                          <span class="cmd-item-name">${displayName}</span>
                          <span class="cmd-item-desc">${displayDesc}</span>
@@ -235,10 +305,9 @@
 
         resultsContainer.innerHTML = html;
 
-        // Bind clicks
-        document.querySelectorAll('.cmd-item').forEach(el => {
-            el.addEventListener('click', function(e) {
-                const idx = parseInt(el.dataset.index);
+        resultsContainer.querySelectorAll('.cmd-item').forEach(el => {
+            el.addEventListener('click', function () {
+                const idx = parseInt(el.dataset.index, 10);
                 const selectedItem = filteredItems[idx];
                 if (selectedItem) {
                     saveRecentSearch({ name: selectedItem.name, desc: selectedItem.desc, url: selectedItem.url, cat: selectedItem.cat, icon: selectedItem.icon });
@@ -248,12 +317,11 @@
         });
     }
 
-    input.addEventListener('input', function() {
+    input.addEventListener('input', function () {
         renderResults(input.value);
     });
 
-    // Keyboard navigation
-    input.addEventListener('keydown', function(e) {
+    input.addEventListener('keydown', function (e) {
         if (filteredItems.length === 0) return;
 
         if (e.key === 'ArrowDown') {
@@ -274,26 +342,22 @@
     });
 
     function updateSelection(newIndex) {
-        const items = document.querySelectorAll('.cmd-item');
-        if (items[activeIndex]) items[activeIndex].classList.remove('selected');
-        
+        const items = resultsContainer.querySelectorAll('.cmd-item');
+        if (items[activeIndex]) {
+            items[activeIndex].classList.remove('selected');
+            items[activeIndex].setAttribute('aria-selected', 'false');
+        }
         activeIndex = newIndex;
-        
         if (items[activeIndex]) {
             items[activeIndex].classList.add('selected');
-            // Scroll into view if needed
+            items[activeIndex].setAttribute('aria-selected', 'true');
             items[activeIndex].scrollIntoView({ block: 'nearest' });
         }
     }
 
-    // Expose search API globally to attach to search triggers/nav links
-    window.LearnNepalSearch = {
-        open: openPalette,
-        close: closePalette
-    };
+    window.LearnNepalSearch = { open: openPalette, close: closePalette };
 
-    // Attach to search trigger buttons if they exist
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         if (e.target.closest('.search-trigger')) {
             e.preventDefault();
             openPalette();

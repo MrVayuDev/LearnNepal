@@ -51,7 +51,6 @@
         .activity-card {
             background: var(--surface-container-low);
             border: 1px solid var(--outline-variant);
-            border-left: 5px solid var(--secondary);
             border-radius: var(--radius-xl);
             padding: var(--space-xl);
             margin-bottom: var(--space-2xl);
@@ -81,7 +80,7 @@
             display: flex;
             align-items: flex-start;
             gap: 0.75rem;
-            line-height: 1.65;
+            line-height: 1.5;
             color: var(--on-surface);
             font-size: 0.98rem;
         }
@@ -93,7 +92,7 @@
             width: 26px;
             height: 26px;
             border-radius: var(--radius-full);
-            background: rgba(53, 37, 205, 0.1);
+            background: rgba(2, 132, 199, 0.1);
             color: var(--primary);
             font-weight: 700;
             font-size: 0.85rem;
@@ -113,7 +112,7 @@
         }
 
         .qa-card:hover {
-            border-color: rgba(53, 37, 205, 0.3);
+            border-color: rgba(2, 132, 199, 0.3);
             box-shadow: var(--shadow-md);
         }
 
@@ -145,7 +144,7 @@
 
         .qa-answer {
             font-size: 1rem;
-            line-height: 1.8;
+            line-height: 1.5;
             color: var(--on-surface-variant);
             padding-left: 2.2rem;
         }
@@ -212,7 +211,6 @@
         .extra-card {
             background: var(--surface-container-lowest);
             border: 1px solid var(--outline-variant);
-            border-left: 5px solid var(--tertiary);
             border-radius: var(--radius-xl);
             padding: var(--space-xl);
             margin-top: var(--space-2xl);
@@ -273,7 +271,7 @@
             gap: 0.4rem;
             padding: 0.3rem 0.8rem;
             border-radius: var(--radius-full);
-            background: rgba(53, 37, 205, 0.08);
+            background: rgba(2, 132, 199, 0.08);
             color: var(--primary);
             font-size: 0.8rem;
             font-weight: 700;
@@ -295,7 +293,7 @@
     <div id="reading-progress"></div>
 
     <!-- ═══ HEADER ═══ -->
-    <!-- â•â•â• HEADER â•â•â• -->
+    
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="../../../index.html" class="logo">
@@ -315,8 +313,8 @@
                 <a href="../../../pages/question-bank/index.html" class="nav-link">Question Bank</a>
                 <a href="../../../about.html" class="nav-link">About</a>
 
-                <button class="search-trigger btn-search" aria-label="Search">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <button type="button" class="search-trigger btn-search" aria-label="Search">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Search</span>
                     <kbd>Ctrl K</kbd>
                 </button>
@@ -356,9 +354,9 @@
                             <a href="unit-1-chapter-1.html" class="sidebar-link active">पाठ १: विकास र नेपाल</a>
                             <a href="index.html#unit-1" class="sidebar-link">पाठ २: विकासका पूर्वाधार</a>
                             <a href="index.html#unit-1" class="sidebar-link">पाठ ३: सङ्घीय राज्यको अवधारणा</a>
-                            <a href="index.html#unit-1" class="sidebar-link">पाठ ४: स्थानीय, प्रादेशिक र सङ्घीय
+                            <a href="unit-1-chapter-4.html" class="sidebar-link">पाठ ४: स्थानीय, प्रादेशिक र सङ्घीय
                                 सरकार</a>
-                            <a href="index.html#unit-1" class="sidebar-link">पाठ ५: मेरो प्रदेश</a>
+                            <a href="unit-1-chapter-5.html" class="sidebar-link">पाठ ५: मेरो प्रदेश</a>
                         </div>
                     </div>
 
@@ -393,14 +391,14 @@
                             एकाइ ३: नागरिक चेतना, कर्तव्य र अधिकार
                         </div>
                         <div class="sidebar-group-content">
-                            <a href="unit-3-chapter-1.html" class="sidebar-link">पाठ १: संविधानको परिचय</a>
-                            <a href="unit-3-chapter-1.html#lesson-2" class="sidebar-link">पाठ २: सङ्घीय संसद्</a>
-                            <a href="unit-3-chapter-1.html#lesson-3" class="sidebar-link">पाठ ३: सङ्घीय सरकार</a>
-                            <a href="unit-3-chapter-1.html#lesson-4" class="sidebar-link">पाठ ४: न्यायपालिका</a>
-                            <a href="unit-3-chapter-1.html#lesson-5" class="sidebar-link">पाठ ५: समावेशीकरण</a>
-                            <a href="unit-3-chapter-1.html#lesson-6" class="sidebar-link">पाठ ६: लोकतान्त्रिक
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ १: संविधानको परिचय</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ २: सङ्घीय संसद्</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ३: सङ्घीय सरकार</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ४: न्यायपालिका</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ५: समावेशीकरण</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ६: लोकतान्त्रिक
                                 गणतन्त्र</a>
-                            <a href="unit-3-chapter-1.html#lesson-7" class="sidebar-link">पाठ ७: सुशासन</a>
+                            <a href="index.html#unit-3" class="sidebar-link">पाठ ७: सुशासन</a>
                         </div>
                     </div>
 
@@ -595,7 +593,7 @@
                                     </div>
                                 </div>
                                 <div
-                                    style="margin-left:2.2rem; font-size:0.95rem; color:var(--on-surface-variant); line-height:1.75;">
+                                    style="margin-left:2.2rem; font-size:0.95rem; color:var(--on-surface-variant); line-height: 1.55;">
                                     <strong>नेपाल विकासशील देशको श्रेणीमा पर्नाका कारणहरू:</strong>
                                     <ul style="margin:0.3rem 0 0.6rem; padding-left:1.25rem;">
                                         <li>प्रतिव्यक्ति आय, कुल गार्हस्थ्य उत्पादन र मानव विकास सूचकाङ्कमा क्रमशः सुधार
@@ -625,7 +623,7 @@
                                         बुलेटिन बोर्डमा प्रस्तुत गर्नुहोस् ।</div>
                                 </div>
                                 <div
-                                    style="margin-left:2.2rem; font-size:0.92rem; color:var(--on-surface-variant); line-height:1.7;">
+                                    style="margin-left:2.2rem; font-size:0.92rem; color:var(--on-surface-variant); line-height: 1.5;">
                                     <strong>उत्तर / बुलेटिन बोर्ड सुझावहरू:</strong>
                                     <ul style="margin:0.3rem 0; padding-left:1.25rem;">
                                         <li><strong>जलस्रोत परिचालन:</strong> नदीनालाबाट जलविद्युत् उत्पादन बढाउने,
@@ -651,7 +649,7 @@
                                         कक्षमा प्रस्तुत गर्नुहोस् ।</div>
                                 </div>
                                 <div
-                                    style="margin-left:2.2rem; font-size:0.92rem; color:var(--on-surface-variant); line-height:1.7;">
+                                    style="margin-left:2.2rem; font-size:0.92rem; color:var(--on-surface-variant); line-height: 1.5;">
                                     <strong>उत्तर / कक्षा प्रस्तुति निष्कर्ष:</strong>
                                     <ul style="margin:0.3rem 0; padding-left:1.25rem;">
                                         <li><strong>व्यावसायिक र प्राविधिक शिक्षा:</strong> विद्यालय तहदेखि नै बजारको
@@ -705,7 +703,7 @@
                             <div class="qa-answer">
                                 <p><strong>उत्तरः</strong> मानव जीवनका लागि विकास अत्यन्त आवश्यक हुन्छ। विकासको
                                     महत्त्वलाई देहायका बुँदाहरूमा प्रस्ट पार्न सकिन्छः</p>
-                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; line-height: 1.7;">
+                                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; line-height: 1.5;">
                                     <li>मानिसको जीवनस्तर सुधार गर्न र आधारभूत आवश्यकता पूरा गर्न।</li>
                                     <li>नागरिकको मौलिक हक र अधिकार सुनिश्चित गर्न।</li>
                                     <li>शान्ति, सुव्यवस्था तथा सुरक्षा कायम गर्न।</li>
@@ -801,7 +799,7 @@
                             <span>थप जानकारी (Extra Learning Material)</span>
                         </div>
 
-                        <div style="margin-bottom:var(--space-xl); line-height:1.75;">
+                        <div style="margin-bottom:var(--space-xl); line-height: 1.55;">
                             <h3
                                 style="font-size:1.2rem; color:var(--primary); margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;">
                                 <span class="material-symbols-outlined">category</span>
@@ -814,12 +812,12 @@
 
                             <div style="display:flex; flex-direction:column; gap:0.85rem;">
                                 <div
-                                    style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-left:4px solid #006c49; border-radius:var(--radius-lg); padding:1rem 1.25rem;">
+                                    style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:var(--radius-lg); padding:1rem 1.25rem;">
                                     <h4
                                         style="font-size:1.05rem; font-weight:700; color:#006c49; margin:0 0 0.35rem 0;">
                                         १. विकसित देशः</h4>
                                     <p
-                                        style="margin:0; font-size:0.95rem; color:var(--on-surface-variant); line-height:1.65;">
+                                        style="margin:0; font-size:0.95rem; color:var(--on-surface-variant); line-height: 1.5;">
                                         औद्योगिक विकास, रोजगारी, शिक्षा, स्वास्थ्य, विज्ञान तथा प्रविधिको उच्च विकास
                                         भएका र राजनीतिक रूपमा स्थिर देशलाई विकसित देश भनिन्छ। अमेरिका, जापान र फ्रान्स
                                         यसका उदाहरण हुन्।
@@ -827,24 +825,24 @@
                                 </div>
 
                                 <div
-                                    style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-left:4px solid var(--primary); border-radius:var(--radius-lg); padding:1rem 1.25rem;">
+                                    style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:var(--radius-lg); padding:1rem 1.25rem;">
                                     <h4
                                         style="font-size:1.05rem; font-weight:700; color:var(--primary); margin:0 0 0.35rem 0;">
                                         २. विकासशील देशः</h4>
                                     <p
-                                        style="margin:0; font-size:0.95rem; color:var(--on-surface-variant); line-height:1.65;">
+                                        style="margin:0; font-size:0.95rem; color:var(--on-surface-variant); line-height: 1.5;">
                                         विकासको क्रममा अघि बढिरहेका तर अझै तीव्र रूपमा विकसित भइनसकेका देशलाई विकासशील
                                         देश भनिन्छ। नेपाल, भारत, भुटान र ब्राजिल यसका उदाहरण हुन्।
                                     </p>
                                 </div>
 
                                 <div
-                                    style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-left:4px solid #ba1a1a; border-radius:var(--radius-lg); padding:1rem 1.25rem;">
+                                    style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:var(--radius-lg); padding:1rem 1.25rem;">
                                     <h4
                                         style="font-size:1.05rem; font-weight:700; color:#ba1a1a; margin:0 0 0.35rem 0;">
                                         ३. अल्पविकसित देशः</h4>
                                     <p
-                                        style="margin:0; font-size:0.95rem; color:var(--on-surface-variant); line-height:1.65;">
+                                        style="margin:0; font-size:0.95rem; color:var(--on-surface-variant); line-height: 1.5;">
                                         विकसित र विकासशील देशको तुलनामा विकासको स्तर न्यून भएका देशलाई अल्पविकसित देश
                                         भनिन्छ। यस्ता देशमा बेरोजगारी, राजनीतिक अस्थिरता र परनिर्भरता बढी तथा शिक्षा,
                                         स्वास्थ्य र शान्ति सुरक्षाको अवस्था कमजोर हुन्छ।
@@ -912,7 +910,7 @@
 
                     <!-- ─── 4. BOTTOM NAVIGATION ─── -->
                     <nav class="chapter-nav-bottom" aria-label="Chapter Navigation"
-                        style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--outline-variant); margin-top:var(--space-3xl); padding-top:var(--space-xl); flex-wrap:wrap; gap:var(--space-md);">
+                        style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--outline-variant); margin-top:var(--space-xl); padding-top:var(--space-xl); flex-wrap:wrap; gap:var(--space-md);">
                         <a href="index.html" class="btn btn-outline" style="gap:0.4rem;">
                             <span class="material-symbols-outlined">list</span>
                             पाठ्यक्रम सूची (Index)
@@ -930,28 +928,28 @@
     </main>
 
     <!-- ═══ FOOTER ═══ -->
-    <!-- â•â•â• FOOTER â•â•â• -->
+    
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="../../../index.html" class="logo">
                         <img src="../../../assets/images/logo.png" alt="LearnNepal">
-                        LearnNepal<span></span>
+                        LearnNepal
                     </a>
-                    <p>Empowering NEB students with high-quality, structured, and accessible digital study notes &mdash; completely free.</p>
+                    <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
                     <div class="footer-social">
                         <a href="https://www.youtube.com/@OfficialLearnNepal" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
                         </a>
                         <a href="mailto:hello@learnnepal.com" aria-label="Email" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         </a>
                     </div>
                 </div>
 
                 <div class="footer-col">
-                    <h5 class="footer-heading">Class 8 & 10</h5>
+                    <h5 class="footer-heading">Class 8 &amp; 10</h5>
                     <ul class="footer-links">
                         <li><a href="../../../pages/class-8/social/index.html">Class 8 Social Studies</a></li>
                         <li><a href="../../../pages/class-10/social/index.html">Class 10 Social Studies</a></li>
@@ -975,7 +973,7 @@
                         <li><a href="../../../pages/class-12/english/c12_english_syllabus.html">English</a></li>
                         <li><a href="../../../pages/class-12/nepali.html">Nepali</a></li>
                         <li><a href="../../../pages/class-12/computer/c12_computer_syllabus.html">Computer Science</a></li>
-                        <li><a href="../../../pages/question-bank/index.html" class="qb-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin-right: 6px; display: inline-block; vertical-align: middle;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/></svg>Question Bank</a></li>
+                        <li><a href="../../../pages/question-bank/index.html">Question Bank</a></li>
                     </ul>
                 </div>
 
@@ -991,7 +989,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 LearnNepal &mdash; Built with &#10084; for NEB students across Nepal</p>
+                <p>&copy; 2026 LearnNepal &mdash; Free digital study resources for NEB &amp; SEE students</p>
                 <div class="footer-bottom-links">
                     <a href="../../../privacy.html">Privacy</a>
                     <span>&bull;</span>

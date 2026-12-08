@@ -1,15 +1,27 @@
 /**
- * LearnNepal — Theme System
- * Enforces Light Theme across all pages
+ * LearnNepal — Theme Controller v4 (Daylight Editorial)
+ * Enforces crisp Daylight Studio mode across all devices
  */
-(function() {
+(function () {
+    var root = document.documentElement;
+    root.setAttribute('data-theme', 'light');
+    root.classList.remove('dark');
+
     try {
         localStorage.removeItem('learnnepal-theme');
     } catch (e) {
-        // localStorage access may be blocked
+        // ignore storage errors
     }
 
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.documentElement.classList.remove('dark');
+    window.LearnNepalTheme = {
+        get: function () { return 'light'; },
+        set: function () {
+            root.setAttribute('data-theme', 'light');
+            root.classList.remove('dark');
+            return 'light';
+        },
+        toggle: function () {
+            return 'light';
+        }
+    };
 })();
-

@@ -18,8 +18,6 @@
 <body>
 <div id="reading-progress"></div>
 
-    <!-- ═══ HEADER ═══ -->
-    <!-- â•â•â• HEADER â•â•â• -->
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="../../../../index.html" class="logo">
@@ -35,12 +33,12 @@
 
             <nav class="nav-menu" aria-label="Main navigation">
                 <a href="../../../../index.html" class="nav-link">Home</a>
-                <a href="../../../../pages/courses.html" class="nav-link active">Courses</a>
+                <a href="../../../../pages/courses.html" class="nav-link">Courses</a>
                 <a href="../../../../pages/question-bank/index.html" class="nav-link active">Question Bank</a>
                 <a href="../../../../about.html" class="nav-link">About</a>
 
-                <button class="search-trigger btn-search" aria-label="Search">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <button type="button" class="search-trigger btn-search" aria-label="Search">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Search</span>
                     <kbd>Ctrl K</kbd>
                 </button>
@@ -50,81 +48,75 @@
     </header>
 
 <main>
-
-    <!-- ═══ HERO ═══ -->
-    <section class="qb-hero section" style="padding:3.5rem 0 2rem">
-        <div class="container" style="max-width:800px;text-align:center">
-            <nav class="breadcrumb animate-fade-up" aria-label="breadcrumb" style="justify-content:center">
-                <a href="../../../../index.html" style="color:rgba(255,255,255,.6)">Home</a><span style="color:rgba(255,255,255,.35)">›</span>
-                <a href="../index.html" style="color:rgba(255,255,255,.6)">Question Bank</a><span style="color:rgba(255,255,255,.35)">›</span>
-                <span style="color:rgba(255,255,255,.9)">Computer Science</span>
+    <section class="qb-band">
+        <div class="qb-band-inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../../../../index.html">Home</a>
+                <span class="breadcrumb-sep">&rsaquo;</span>
+                <a href="../../../../pages/question-bank/index.html">Question Bank</a>
+                <span class="breadcrumb-sep">&rsaquo;</span>
+                <a href="../index.html">Class 12</a>
+                <span class="breadcrumb-sep">&rsaquo;</span>
+                <span class="breadcrumb-current">Computer Science</span>
             </nav>
-            <span class="qb-badge animate-fade-up delay-100">
-                <span class="material-symbols-outlined" style="font-size:16px">school</span>
-                Computer Science · 75 Marks
-            </span>
-            <h1 class="animate-fade-up delay-200">Computer Science Qbank</h1>
-            <p class="animate-fade-up delay-300" style="font-size:.92rem;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 1.25rem;line-height:1.6">
-                Class 12 Computer Science past exam questions organized by Group. Includes detailed answers and explanations.
-            </p>
-            <div class="qb-stats animate-fade-up delay-400">
-                <span class="qb-chip"><span class="material-symbols-outlined" style="font-size:16px">description</span><strong id="qbe-stat-total">0</strong> Questions</span>
-                <span class="qb-chip"><span class="material-symbols-outlined" style="font-size:16px">calendar_month</span><strong id="qbe-stat-years">0</strong> Years</span>
+            <div class="qb-band-row">
+                <h1 class="qb-band-title">Computer Science Question Bank</h1>
+                <span class="qb-band-meta"><strong id="qbe-stat-total">0</strong> Questions &middot; <strong id="qbe-stat-years">0</strong> Years &middot; 50 Marks</span>
             </div>
+            <nav class="qb-band-tabs" aria-label="Question Bank switcher">
+                <a class="qb-band-tab" href="../../../../pages/question-bank/index.html">All Question Banks</a>
+                <a class="qb-band-tab" href="../../../../pages/class-10/question-bank/compulsory-math/index.html">SEE Compulsory Math (55)</a>
+                <a class="qb-band-tab" href="../../../../pages/class-10/question-bank/opt-math/index.html">SEE Opt. Math (55)</a>
+                <a class="qb-band-tab" href="../../../../pages/class-10/question-bank/english/index.html">SEE English</a>
+                <a class="qb-band-tab" href="../../../../pages/class-10/question-bank/science/index.html">SEE Science</a>
+                <a class="qb-band-tab active" href="../../../../pages/class-12/question-bank/computer/index.html">Class 12 CS</a>
+                <a class="qb-band-tab" href="../../../../pages/class-12/question-bank/english/index.html">Class 12 English</a>
+                <a class="qb-band-tab" href="../../../../pages/class-12/question-bank/nepali/index.html">Class 12 Nepali</a>
+            </nav>
         </div>
     </section>
 
-    <!-- ═══ QUESTION BANK ENGINE ═══ -->
-    <section class="section" style="padding-top:1.5rem">
+    <section class="section" style="padding-top:1.35rem">
         <div class="qbe-page">
-
-            <!-- Language Toggle (auto-hidden for English-only) -->
-            <div id="qbe-lang-toggle" style="display:none;text-align:center;margin-bottom:1rem"></div>
-
-            <!-- Dynamic Filters (built by engine) -->
-            <div id="qbe-filters" class="animate-fade-up"></div>
-
-            <!-- Result Count -->
-            <div class="qbe-result-info" style="margin-top:0.75rem">
-                <span id="qbe-result-count">Loading…</span>
-            </div>
-
-            <!-- Question Content (rendered by engine) -->
-            <div id="qbe-content"></div>
-
-            <!-- Navigation -->
-            <div style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
-                <a href="../index.html" class="btn btn-outline">&larr; Question Bank</a>
-                <a href="../../../class-12/computer/c12_computer_syllabus.html" class="btn btn-primary">Computer Science Syllabus &rarr;</a>
+            <div class="qbe-workspace-layout">
+                <aside class="qbe-sidebar-rail">
+                    <div id="qbe-lang-toggle" style="display:none;margin-bottom:0.75rem"></div>
+                    <div id="qbe-filters"></div>
+                </aside>
+                <div class="qbe-main-stream">
+                    <div class="qbe-result-info"><span id="qbe-result-count">Loading…</span></div>
+                    <div id="qbe-content"></div>
+                    <div style="margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--outline-variant);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+                        <a href="../index.html" class="btn btn-outline btn-sm">&larr; Class 12 Question Bank</a>
+                        <a href="../../../class-12/computer/c12_computer_syllabus.html" class="btn btn-primary btn-sm">CS Syllabus &rarr;</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-
 </main>
 
-    <!-- ═══ FOOTER ═══ -->
-    <!-- â•â•â• FOOTER â•â•â• -->
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="../../../../index.html" class="logo">
                         <img src="../../../../assets/images/logo.png" alt="LearnNepal">
-                        LearnNepal<span></span>
+                        LearnNepal
                     </a>
-                    <p>Empowering NEB students with high-quality, structured, and accessible digital study notes &mdash; completely free.</p>
+                    <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
                     <div class="footer-social">
                         <a href="https://www.youtube.com/@OfficialLearnNepal" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
                         </a>
                         <a href="mailto:hello@learnnepal.com" aria-label="Email" class="social-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         </a>
                     </div>
                 </div>
 
                 <div class="footer-col">
-                    <h5 class="footer-heading">Class 8 & 10</h5>
+                    <h5 class="footer-heading">Class 8 &amp; 10</h5>
                     <ul class="footer-links">
                         <li><a href="../../../../pages/class-8/social/index.html">Class 8 Social Studies</a></li>
                         <li><a href="../../../../pages/class-10/social/index.html">Class 10 Social Studies</a></li>
@@ -148,7 +140,7 @@
                         <li><a href="../../../../pages/class-12/english/c12_english_syllabus.html">English</a></li>
                         <li><a href="../../../../pages/class-12/nepali.html">Nepali</a></li>
                         <li><a href="../../../../pages/class-12/computer/c12_computer_syllabus.html">Computer Science</a></li>
-                        <li><a href="../../../../pages/question-bank/index.html" class="qb-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="margin-right: 6px; display: inline-block; vertical-align: middle;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/></svg>Question Bank</a></li>
+                        <li><a href="../../../../pages/question-bank/index.html">Question Bank</a></li>
                     </ul>
                 </div>
 
@@ -164,7 +156,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 LearnNepal &mdash; Built with &#10084; for NEB students across Nepal</p>
+                <p>&copy; 2026 LearnNepal &mdash; Free digital study resources for NEB &amp; SEE students</p>
                 <div class="footer-bottom-links">
                     <a href="../../../../privacy.html">Privacy</a>
                     <span>&bull;</span>
@@ -179,17 +171,16 @@
 <script src="../../../../scripts/app.js"></script>
 <script src="../../../../scripts/search.js"></script>
 <script src="../../../../scripts/transitions.js"></script>
+<script src="../../../../data/question-bank/bundles/computer.js"></script>
 <script src="../../../../scripts/question-bank-engine.js"></script>
 <script>
 (function(){
-    // Reading progress bar
     var b = document.getElementById('reading-progress');
     if(b) window.addEventListener('scroll', function(){
         var e = document.documentElement;
-        b.style.width = Math.min(e.scrollTop / (e.scrollHeight - e.clientHeight) * 100, 100) + '%';
+        b.style.width = Math.min(e.scrollTop / Math.max(1, e.scrollHeight - e.clientHeight) * 100, 100) + '%';
     }, {passive: true});
 
-    // Initialize Universal QB Engine
     QBEngine.init({
         dataUrl: '../../../../data/question-bank/computer.json',
         contentSelector: '#qbe-content',

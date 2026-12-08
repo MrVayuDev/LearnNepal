@@ -208,8 +208,22 @@
       // Legacy fields
       _section: q.section || '',
       _subCategory: q.subCategory || '',
-      _literatureWork: q.literatureWork || ''
+      _literatureWork: q.literatureWork || '',
+      _topicId: '',
+      _topicName: ''
     };
+
+    // Derive unified chapter/topic identifier for cross-paper Chapter Browsing
+    if (nq.chapterId) {
+      nq._topicId = nq.chapterId;
+      nq._topicName = formatChapterId(nq.chapterId);
+    } else if (nq._subCategory) {
+      nq._topicId = 'topic-' + nq._subCategory.toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, '-').replace(/(^-|-$)/g, '');
+      nq._topicName = nq._subCategory;
+    } else if (nq._literatureWork) {
+      nq._topicId = 'lit-' + nq._literatureWork.toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, '-').replace(/(^-|-$)/g, '');
+      nq._topicName = nq._literatureWork;
+    }
 
     // Normalize question content
     nq.question = normalizeQuestionContent(q.question || q.questionText || q);
@@ -549,7 +563,21 @@
         var parts = s.split('|');
         return { id: parts[0], name: parts[1] };
       }),
-      chapters: unique(questions.filter(function (q) { return q.chapterId; }).map(function (q) { return q.chapterId; })),
+      chapters: (function () {
+        var map = {};
+        var order = [];
+        questions.forEach(function (q) {
+          var cid = q._topicId || q.chapterId || '';
+          var cname = q._topicName || (q.chapterId ? formatChapterId(q.chapterId) : '');
+          if (!cid) return;
+          if (!map[cid]) {
+            map[cid] = { id: cid, name: cname || cid, count: 0 };
+            order.push(cid);
+          }
+          map[cid].count++;
+        });
+        return order.map(function (id) { return map[id]; });
+      })(),
       questionTypes: unique(questions.map(function (q) { return q._questionType; }).filter(Boolean))
     };
   }
@@ -560,7 +588,10 @@
       if (filters.examType && filters.examType !== 'all' && q._examTypeId !== filters.examType) return false;
       if (filters.set && filters.set !== 'all' && q._setId !== filters.set) return false;
       if (filters.group && filters.group !== 'all' && q._groupId !== filters.group) return false;
-      if (filters.chapter && filters.chapter !== 'all' && q.chapterId !== filters.chapter) return false;
+      if (filters.chapter && filters.chapter !== 'all') {
+        var qTopic = q._topicId || q.chapterId || '';
+        if (qTopic !== filters.chapter && q.chapterId !== filters.chapter) return false;
+      }
       if (filters.questionType && filters.questionType !== 'all' && q._questionType !== filters.questionType) return false;
       if (filters.search) {
         var s = filters.search.toLowerCase();
@@ -618,6 +649,7 @@
     read: function () {
       var params = new URLSearchParams(window.location.search);
       return {
+        mode: params.get('mode') === 'chapter' ? 'chapter' : 'exam',
         year: params.get('year') || 'all',
         examType: params.get('exam') || 'all',
         set: params.get('set') || 'all',
@@ -629,6 +661,7 @@
     },
     write: function (filters) {
       var params = new URLSearchParams();
+      if (filters.mode === 'chapter') params.set('mode', 'chapter');
       if (filters.year && filters.year !== 'all') params.set('year', filters.year);
       if (filters.examType && filters.examType !== 'all') params.set('exam', filters.examType);
       if (filters.set && filters.set !== 'all') params.set('set', filters.set);
@@ -675,33 +708,54 @@
     }
   }
 
+  function cleanLangString(str) {
+    if (!str) return '';
+    var s = String(str).trim();
+    return /^not available$/i.test(s) ? '' : s;
+  }
+
+  function getLocalizedPair(obj) {
+    if (!obj) return { en: '', np: '', val: '' };
+    if (typeof obj === 'string') return { en: '', np: '', val: obj };
+    if (obj.value !== undefined) return { en: '', np: '', val: obj.value };
+    var en = cleanLangString(obj.english);
+    var np = cleanLangString(obj.nepali);
+    return { en: en, np: np, val: obj.english || obj.nepali || '' };
+  }
+
   function getLocalizedText(block, lang) {
-    if (!block) return '';
-    // Direct value
-    if (block.value !== undefined) return block.value;
-    // Bilingual
-    if (lang === 'nepali' && block.nepali) return block.nepali;
-    if (lang === 'english' && block.english) return block.english;
-    // Fallback order
-    return block.english || block.nepali || block.value || '';
+    var p = getLocalizedPair(block);
+    if (p.val !== '' && block && block.value !== undefined) return p.val;
+    if (lang === 'both') {
+      if (p.np && p.en && p.np !== p.en) return p.np + '\n' + p.en;
+      return p.np || p.en || p.val || '';
+    }
+    if (lang === 'nepali') return p.np || p.en || p.val || '';
+    return p.en || p.np || p.val || '';
   }
 
   function getLocalizedField(field, lang) {
     if (!field) return '';
     if (typeof field === 'string') return field;
-    if (lang === 'nepali' && field.nepali) return field.nepali;
-    if (lang === 'english' && field.english) return field.english;
-    return field.english || field.nepali || field.value || '';
+    var p = getLocalizedPair(field);
+    if (lang === 'both') {
+      if (p.np && p.en && p.np !== p.en) return p.np + ' / ' + p.en;
+      return p.np || p.en || p.val || '';
+    }
+    if (lang === 'nepali') return p.np || p.en || p.val || '';
+    return p.en || p.np || p.val || '';
   }
 
   function renderTextBlock(block, lang) {
+    var p = getLocalizedPair(block);
+    if (lang === 'both' && p.np && p.en && p.np !== p.en && !(block && block._html)) {
+      return '<div class="qbe-text-block qbe-bilingual-block"><div class="qbe-lang-np">' + escHtml(p.np).replace(/\n/g, '<br>') + '</div><div class="qbe-lang-en">' + escHtml(p.en).replace(/\n/g, '<br>') + '</div></div>';
+    }
     var text = getLocalizedText(block, lang);
     if (!text) return '';
-    // If it's raw HTML from legacy data
-    if (block._html) {
+    if (block && block._html) {
       return '<div class="qbe-text-block qbe-html-content">' + text + '</div>';
     }
-    // Preserve line breaks
     return '<div class="qbe-text-block">' + escHtml(text).replace(/\n/g, '<br>') + '</div>';
   }
 
@@ -813,7 +867,8 @@
     }
     if (q.marks) html += '<span class="qbe-badge qbe-badge-marks">' + q.marks + ' Mark' + (q.marks > 1 ? 's' : '') + '</span>';
     if (q._questionType) html += '<span class="qbe-badge qbe-badge-type">' + escHtml(formatQuestionType(q._questionType)) + '</span>';
-    if (q.chapterId) html += '<span class="qbe-badge qbe-badge-chapter">' + escHtml(formatChapterId(q.chapterId)) + '</span>';
+    if (q._topicName) html += '<span class="qbe-badge qbe-badge-chapter">' + escHtml(q._topicName) + '</span>';
+    else if (q.chapterId) html += '<span class="qbe-badge qbe-badge-chapter">' + escHtml(formatChapterId(q.chapterId)) + '</span>';
     html += '</div>';
     html += '</div>';
 
@@ -868,14 +923,34 @@
   }
 
   function renderMcqOptions(q, lang) {
-    var html = '<div class="qbe-options">';
+    var hasKey = Array.isArray(q.correctAnswer) && q.correctAnswer.length > 0;
+    var correctNorm = hasKey ? q.correctAnswer.map(function (c) { return String(c).toLowerCase().trim(); }) : [];
+    var state = (typeof Engine !== 'undefined' && Engine.quizState) ? Engine.quizState[q.id] : null;
+    var html = '<div class="qbe-options' + (state ? ' is-answered' : '') + '" data-qid="' + escHtml(q.id || '') + '" data-correct="' + escHtml(correctNorm.join(',')) + '">';
     q.options.forEach(function (opt) {
-      var letter = opt.id || '';
-      html += '<div class="qbe-option" data-option="' + escHtml(letter) + '">';
+      var letter = String(opt.id || '');
+      var letterNorm = letter.toLowerCase().trim();
+      var classes = 'qbe-option';
+      if (hasKey) classes += ' qbe-option-interactive';
+      if (state) {
+        if (correctNorm.indexOf(letterNorm) !== -1) classes += ' is-correct';
+        else if (state.selected === letterNorm) classes += ' is-wrong';
+      }
+      var tag = hasKey ? 'button type="button"' : 'div';
+      var endTag = hasKey ? 'button' : 'div';
+      var clickAttr = hasKey ? ' onclick="QBEngine._selectMcq(this)"' + (state ? ' disabled' : '') : '';
+      html += '<' + tag + ' class="' + classes + '" data-option="' + escHtml(letterNorm) + '"' + clickAttr + '>';
       html += '<span class="qbe-option-letter">' + escHtml(letter.toUpperCase()) + '</span>';
       html += '<span class="qbe-option-text">' + renderContentBlocks(opt.content || [], lang) + '</span>';
-      html += '</div>';
+      html += '</' + endTag + '>';
     });
+    if (state) {
+      html += '<div class="qbe-mcq-feedback ' + (state.isCorrect ? 'is-right' : 'is-wrong') + '">' +
+        (state.isCorrect
+          ? 'Correct answer!'
+          : 'Correct answer: <strong>' + correctNorm.join(', ').toUpperCase() + '</strong>') +
+        '</div>';
+    }
     html += '</div>';
     return html;
   }
@@ -992,10 +1067,11 @@
   var Engine = {
     config: null,
     dataset: null,
-    filters: { year: 'all', examType: 'all', set: 'all', group: 'all', chapter: 'all', questionType: 'all', search: '' },
+    filters: { mode: 'exam', year: 'all', examType: 'all', set: 'all', group: 'all', chapter: 'all', questionType: 'all', search: '' },
     lang: 'english',
     containerEl: null,
     filterEl: null,
+    _filtersOpenMobile: false,
 
     init: function (config) {
       Engine.config = config;
@@ -1008,6 +1084,8 @@
         console.error('[QBEngine] Content container not found:', config.contentSelector);
         return;
       }
+
+      Engine.injectSubjectSwitcher();
 
       // Read URL state
       Engine.filters = URLState.read();
@@ -1022,13 +1100,54 @@
       // Listen for popstate (back/forward)
       window.addEventListener('popstate', function () {
         Engine.filters = URLState.read();
+        Engine.buildFilters();
         Engine.render();
-        Engine.syncFilterUI();
       });
+    },
+
+    injectSubjectSwitcher: function () {
+      var pageWrap = $('.qbe-page');
+      if (!pageWrap || $('.qbe-context-nav') || $('.qb-band-tabs')) return;
+
+      var path = window.location.pathname.replace(/\\/g, '/');
+      var parts = path.split('/');
+      var pagesPos = parts.indexOf('pages');
+      var prefix = pagesPos === -1 ? '' : '../'.repeat(parts.length - pagesPos - 1);
+
+      var items = [
+        { label: 'All Question Banks', url: prefix + 'pages/question-bank/index.html', match: '/pages/question-bank/' },
+        { label: 'SEE Compulsory Math (55 Sets)', url: prefix + 'pages/class-10/question-bank/compulsory-math/index.html', match: '/compulsory-math/' },
+        { label: 'SEE Opt. Math (55 Sets)', url: prefix + 'pages/class-10/question-bank/opt-math/index.html', match: '/question-bank/opt-math/' },
+        { label: 'SEE English', url: prefix + 'pages/class-10/question-bank/english/index.html', match: '/class-10/question-bank/english/' },
+        { label: 'SEE Science', url: prefix + 'pages/class-10/question-bank/science/index.html', match: '/class-10/question-bank/science/' },
+        { label: 'Class 12 CS', url: prefix + 'pages/class-12/question-bank/computer/index.html', match: '/class-12/question-bank/computer/' },
+        { label: 'Class 12 English', url: prefix + 'pages/class-12/question-bank/english/index.html', match: '/class-12/question-bank/english/' },
+        { label: 'Class 12 Nepali', url: prefix + 'pages/class-12/question-bank/nepali/index.html', match: '/class-12/question-bank/nepali/' }
+      ];
+
+      var nav = document.createElement('nav');
+      nav.className = 'qbe-context-nav';
+      nav.setAttribute('aria-label', 'Question Bank Subjects');
+      nav.innerHTML = items.map(function (item) {
+        var isActive = path.indexOf(item.match) !== -1;
+        return '<a href="' + escHtml(item.url) + '" class="qbe-ctx-link' + (isActive ? ' active' : '') + '"' + (isActive ? ' aria-current="page"' : '') + '>' + escHtml(item.label) + '</a>';
+      }).join('');
+
+      pageWrap.insertBefore(nav, pageWrap.firstChild);
     },
 
     loadData: function (url) {
       Engine.containerEl.innerHTML = '<div class="qbe-loading"><div class="qbe-loading-spinner"></div><p>Loading questions…</p></div>';
+
+      var fileKey = String(url || '').split('/').pop().split('?')[0];
+      if (window.LN_QB_DATA && window.LN_QB_DATA[fileKey]) {
+        Engine.dataset = normalizeDataset(window.LN_QB_DATA[fileKey]);
+        validateDataset(Engine.dataset);
+        Engine.buildUI();
+        Engine.render();
+        Engine.updateStats();
+        return;
+      }
 
       fetch(url)
         .then(function (r) {
@@ -1068,29 +1187,70 @@
       toggleContainer.innerHTML = '';
       toggleContainer.style.display = '';
 
-      var btnEn = createElement('button', {
-        className: 'qbe-lang-btn' + (Engine.lang === 'english' ? ' active' : ''),
-        textContent: 'English',
-        onClick: function () { Engine.setLanguage('english'); }
+      var opts = [
+        { id: 'both', label: 'Both' },
+        { id: 'english', label: 'English' },
+        { id: 'nepali', label: 'नेपाली' }
+      ];
+      opts.forEach(function (opt) {
+        var btn = createElement('button', {
+          className: 'qbe-lang-btn' + (Engine.lang === opt.id ? ' active' : ''),
+          textContent: opt.label,
+          'data-qbe-lang': opt.id,
+          onClick: function () { Engine.setLanguage(opt.id); }
+        });
+        toggleContainer.appendChild(btn);
       });
-      var btnNp = createElement('button', {
-        className: 'qbe-lang-btn' + (Engine.lang === 'nepali' ? ' active' : ''),
-        textContent: 'नेपाली',
-        onClick: function () { Engine.setLanguage('nepali'); }
-      });
-
-      toggleContainer.appendChild(btnEn);
-      toggleContainer.appendChild(btnNp);
     },
 
     setLanguage: function (lang) {
       Engine.lang = lang;
       localStorage.setItem('qbe-lang', lang);
       Engine.render();
-      // Update toggle UI
       $$('.qbe-lang-btn').forEach(function (btn) {
-        btn.classList.toggle('active', btn.textContent === (lang === 'english' ? 'English' : 'नेपाली'));
+        btn.classList.toggle('active', btn.getAttribute('data-qbe-lang') === lang);
       });
+    },
+
+    // Validate active filters against narrowing cascade pool so dead options never linger
+    sanitizeFiltersForMode: function () {
+      var ds = Engine.dataset;
+      var all = ds ? (ds._allQuestions || []) : [];
+      var f = Engine.filters;
+
+      if (f.mode === 'chapter') {
+        var chapAvail = getAvailableFilters(all).chapters;
+        if (chapAvail.length <= 1) {
+          f.mode = 'exam';
+        } else {
+          if (f.chapter !== 'all' && !chapAvail.some(function (c) { return c.id === f.chapter; })) f.chapter = 'all';
+          var chapPool = f.chapter === 'all' ? all : all.filter(function (q) { return (q._topicId || q.chapterId) === f.chapter; });
+          var yrAvail = getAvailableFilters(chapPool).years;
+          if (f.year !== 'all' && yrAvail.indexOf(f.year) === -1) f.year = 'all';
+          return;
+        }
+      }
+
+      // Contextual cascade: Exam Type -> Year -> Set -> Group -> Type
+      var availRoot = getAvailableFilters(all);
+      if (f.examType !== 'all' && !availRoot.examTypes.some(function (e) { return e.id === f.examType; })) f.examType = 'all';
+
+      var poolExam = f.examType === 'all' ? all : all.filter(function (q) { return q._examTypeId === f.examType; });
+      var availExam = getAvailableFilters(poolExam);
+      if (f.year !== 'all' && availExam.years.indexOf(f.year) === -1) f.year = 'all';
+
+      var poolYear = f.year === 'all' ? poolExam : poolExam.filter(function (q) { return q._year === f.year; });
+      var availYear = getAvailableFilters(poolYear);
+      var realSets = availYear.sets.filter(function (s) { return s.id !== 'single'; });
+      if (f.set !== 'all' && !realSets.some(function (s) { return s.id === f.set; })) f.set = 'all';
+
+      var poolSet = f.set === 'all' ? poolYear : poolYear.filter(function (q) { return q._setId === f.set; });
+      var availSet = getAvailableFilters(poolSet);
+      if (f.group !== 'all' && !availSet.groups.some(function (g) { return g.id === f.group; })) f.group = 'all';
+
+      var poolGroup = f.group === 'all' ? poolSet : poolSet.filter(function (q) { return q._groupId === f.group; });
+      var availGroup = getAvailableFilters(poolGroup);
+      if (f.questionType !== 'all' && availGroup.questionTypes.indexOf(f.questionType) === -1) f.questionType = 'all';
     },
 
     buildFilters: function () {
@@ -1099,61 +1259,91 @@
 
       var ds = Engine.dataset;
       var all = ds._allQuestions || [];
-      var avail = getAvailableFilters(all);
+      Engine.sanitizeFiltersForMode();
+
+      var f = Engine.filters;
+      var rootAvail = getAvailableFilters(all);
+      var hasChapters = rootAvail.chapters.length > 1;
+      var isChapterMode = hasChapters && f.mode === 'chapter';
 
       var html = '';
 
-      // Filter toggle (mobile)
-      html += '<div class="qbe-filter-toggle" id="qbe-filter-toggle">';
-      html += '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>';
+      // Unified Top Bar: Mode Switcher + Search + Mobile Filter Trigger
+      html += '<div class="qbe-workspace-bar">';
+      if (hasChapters) {
+        html += '<div class="qbe-mode-tabs" role="tablist" aria-label="Browse mode">';
+        html += '<button type="button" class="qbe-mode-btn' + (!isChapterMode ? ' active' : '') + '" data-mode="exam" role="tab" aria-selected="' + String(!isChapterMode) + '">Exam Papers</button>';
+        html += '<button type="button" class="qbe-mode-btn' + (isChapterMode ? ' active' : '') + '" data-mode="chapter" role="tab" aria-selected="' + String(isChapterMode) + '">By Chapter / Topic</button>';
+        html += '</div>';
+      }
+
+      html += '<div class="qbe-filter-search">';
+      html += '<svg class="qbe-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+      html += '<input type="text" id="qbe-search" class="qbe-search-input" placeholder="Search questions, keywords, formulas..." value="' + escHtml(f.search) + '" aria-label="Search questions">';
+      if (f.search) {
+        html += '<button type="button" class="qbe-search-clear" id="qbe-search-clear" aria-label="Clear search">&times;</button>';
+      }
+      html += '</div>';
+
+      html += '<button type="button" class="qbe-filter-toggle' + (Engine._filtersOpenMobile ? ' open' : '') + '" id="qbe-filter-toggle" aria-expanded="' + String(Engine._filtersOpenMobile) + '">';
+      html += '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>';
       html += '<span>Filters</span>';
       html += '<span class="qbe-filter-count" id="qbe-filter-count"></span>';
-      html += '<svg class="qbe-filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>';
-      html += '</div>';
+      html += '</button>';
+      html += '</div>'; // end qbe-workspace-bar
 
-      html += '<div class="qbe-filter-body" id="qbe-filter-body">';
+      // Filter Panel Body
+      var filterRowsHtml = '';
 
-      // Search
-      html += '<div class="qbe-filter-search">';
-      html += '<svg class="qbe-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-      html += '<input type="text" id="qbe-search" class="qbe-search-input" placeholder="Search questions…" value="' + escHtml(Engine.filters.search) + '">';
-      html += '</div>';
+      if (isChapterMode) {
+        // Chapter-first browsing: Topic / Chapter + optional Year filter
+        filterRowsHtml += Engine.buildFilterRow('Chapter / Topic', 'chapter', rootAvail.chapters.map(function (c) {
+          return { id: c.id, name: c.name + ' (' + c.count + ')' };
+        }));
 
-      // Year filter
-      if (avail.years.length > 1) {
-        html += Engine.buildFilterRow('Year', 'year', avail.years.map(function (y) { return { id: y, name: y }; }));
+        var chapPool = f.chapter === 'all' ? all : all.filter(function (q) { return (q._topicId || q.chapterId) === f.chapter; });
+        var chapAvail = getAvailableFilters(chapPool);
+        if (chapAvail.years.length > 1) {
+          filterRowsHtml += Engine.buildFilterRow('Exam Year', 'year', chapAvail.years.map(function (y) { return { id: y, name: y }; }));
+        }
+      } else {
+        // Hierarchical Exam Paper Filtering: Exam Type -> Year -> Set/Province -> Group -> Question Type
+        if (rootAvail.examTypes.length > 1) {
+          filterRowsHtml += Engine.buildFilterRow('Exam Type', 'examType', rootAvail.examTypes);
+        }
+
+        var poolExam = f.examType === 'all' ? all : all.filter(function (q) { return q._examTypeId === f.examType; });
+        var availExam = getAvailableFilters(poolExam);
+        if (availExam.years.length > 1) {
+          filterRowsHtml += Engine.buildFilterRow('Year', 'year', availExam.years.map(function (y) { return { id: y, name: y }; }));
+        }
+
+        var poolYear = f.year === 'all' ? poolExam : poolExam.filter(function (q) { return q._year === f.year; });
+        var availYear = getAvailableFilters(poolYear);
+        var realSets = availYear.sets.filter(function (s) { return s.id !== 'single'; });
+        if (realSets.length > 1) {
+          filterRowsHtml += Engine.buildFilterRow('Set / Province', 'set', realSets);
+        }
+
+        var poolSet = f.set === 'all' ? poolYear : poolYear.filter(function (q) { return q._setId === f.set; });
+        var availSet = getAvailableFilters(poolSet);
+        if (availSet.groups.length > 1) {
+          filterRowsHtml += Engine.buildFilterRow('Group / Section', 'group', availSet.groups);
+        }
+
+        var poolGroup = f.group === 'all' ? poolSet : poolSet.filter(function (q) { return q._groupId === f.group; });
+        var availGroup = getAvailableFilters(poolGroup);
+        if (availGroup.questionTypes.length > 1) {
+          filterRowsHtml += Engine.buildFilterRow('Question Type', 'questionType', availGroup.questionTypes.map(function (t) { return { id: t, name: formatQuestionType(t) }; }));
+        }
       }
 
-      // Exam type filter
-      if (avail.examTypes.length > 1) {
-        html += Engine.buildFilterRow('Exam Type', 'examType', avail.examTypes);
+      if (filterRowsHtml) {
+        html += '<div class="qbe-filter-body' + (Engine._filtersOpenMobile ? ' open' : '') + '" id="qbe-filter-body">';
+        html += filterRowsHtml;
+        html += '<div class="qbe-filter-footer"><button type="button" class="qbe-reset-btn" id="qbe-reset">Reset All Filters</button></div>';
+        html += '</div>';
       }
-
-      // Set filter
-      var realSets = avail.sets.filter(function (s) { return s.id !== 'single'; });
-      if (realSets.length > 1) {
-        html += Engine.buildFilterRow('Set', 'set', realSets);
-      }
-
-      // Group filter
-      if (avail.groups.length > 1) {
-        html += Engine.buildFilterRow('Group', 'group', avail.groups);
-      }
-
-      // Question type filter
-      if (avail.questionTypes.length > 1) {
-        html += Engine.buildFilterRow('Question Type', 'questionType', avail.questionTypes.map(function (t) { return { id: t, name: formatQuestionType(t) }; }));
-      }
-
-      // Chapter filter
-      if (avail.chapters.length > 1) {
-        html += Engine.buildFilterRow('Chapter', 'chapter', avail.chapters.map(function (c) { return { id: c, name: formatChapterId(c) }; }));
-      }
-
-      // Reset button
-      html += '<div class="qbe-filter-reset"><button class="qbe-reset-btn" id="qbe-reset">Clear Filters</button></div>';
-
-      html += '</div>'; // end filter-body
 
       // Active filter chips
       html += '<div class="qbe-active-chips" id="qbe-active-chips"></div>';
@@ -1168,41 +1358,56 @@
       var html = '<div class="qbe-filter-group">';
       html += '<span class="qbe-filter-label">' + escHtml(label) + '</span>';
       html += '<div class="qbe-filter-pills">';
-      html += '<button class="qbe-pill' + (Engine.filters[key] === 'all' ? ' active' : '') + '" data-filter="' + key + '" data-value="all">All</button>';
+      html += '<button type="button" class="qbe-pill' + (Engine.filters[key] === 'all' ? ' active' : '') + '" data-filter="' + key + '" data-value="all">All</button>';
       options.forEach(function (opt) {
-        html += '<button class="qbe-pill' + (Engine.filters[key] === opt.id ? ' active' : '') + '" data-filter="' + key + '" data-value="' + escHtml(opt.id) + '">' + escHtml(opt.name) + '</button>';
+        html += '<button type="button" class="qbe-pill' + (Engine.filters[key] === opt.id ? ' active' : '') + '" data-filter="' + key + '" data-value="' + escHtml(opt.id) + '">' + escHtml(opt.name) + '</button>';
       });
       html += '</div></div>';
       return html;
     },
 
     bindFilterEvents: function () {
-      // Filter toggle (mobile)
       var toggle = $('#qbe-filter-toggle');
       var body = $('#qbe-filter-body');
       if (toggle && body) {
         toggle.addEventListener('click', function () {
-          toggle.classList.toggle('open');
-          body.classList.toggle('open');
+          Engine._filtersOpenMobile = !Engine._filtersOpenMobile;
+          toggle.classList.toggle('open', Engine._filtersOpenMobile);
+          toggle.setAttribute('aria-expanded', String(Engine._filtersOpenMobile));
+          body.classList.toggle('open', Engine._filtersOpenMobile);
         });
       }
 
-      // Filter pills
+      // Mode switch tabs
+      $$('.qbe-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextMode = this.dataset.mode === 'chapter' ? 'chapter' : 'exam';
+          if (Engine.filters.mode === nextMode) return;
+          Engine.filters.mode = nextMode;
+          if (nextMode === 'chapter') {
+            Engine.filters.examType = 'all';
+            Engine.filters.set = 'all';
+            Engine.filters.group = 'all';
+            Engine.filters.questionType = 'all';
+          } else {
+            Engine.filters.chapter = 'all';
+          }
+          URLState.write(Engine.filters);
+          Engine.buildFilters();
+          Engine.render();
+        });
+      });
+
+      // Contextual cascade pills (rebinding keeps child filters strictly relevant)
       $$('.qbe-pill').forEach(function (pill) {
         pill.addEventListener('click', function () {
           var key = this.dataset.filter;
           var val = this.dataset.value;
-
-          // Update active state in the row
-          var row = this.closest('.qbe-filter-pills');
-          if (row) $$('.qbe-pill', row).forEach(function (p) { p.classList.remove('active'); });
-          this.classList.add('active');
-
           Engine.filters[key] = val;
+          Engine.sanitizeFiltersForMode();
           URLState.write(Engine.filters);
+          Engine.buildFilters();
           Engine.render();
-          Engine.updateChips();
-          Engine.updateFilterCount();
         });
       });
 
@@ -1215,37 +1420,39 @@
           Engine.render();
           Engine.updateChips();
           Engine.updateFilterCount();
-        }, 280));
+        }, 240));
+      }
+
+      var searchClear = $('#qbe-search-clear');
+      if (searchClear) {
+        searchClear.addEventListener('click', function () {
+          Engine.filters.search = '';
+          URLState.write(Engine.filters);
+          Engine.buildFilters();
+          Engine.render();
+          var si = $('#qbe-search');
+          if (si) si.focus();
+        });
       }
 
       // Reset
       var resetBtn = $('#qbe-reset');
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
-          Engine.filters = { year: 'all', examType: 'all', set: 'all', group: 'all', chapter: 'all', questionType: 'all', search: '' };
-          var si = $('#qbe-search');
-          if (si) si.value = '';
+          var curMode = Engine.filters.mode || 'exam';
+          Engine.filters = { mode: curMode, year: 'all', examType: 'all', set: 'all', group: 'all', chapter: 'all', questionType: 'all', search: '' };
           URLState.write(Engine.filters);
-          Engine.syncFilterUI();
+          Engine.buildFilters();
           Engine.render();
-          Engine.updateChips();
-          Engine.updateFilterCount();
         });
       }
 
-      // Initial state
       Engine.updateChips();
       Engine.updateFilterCount();
     },
 
     syncFilterUI: function () {
-      $$('.qbe-pill').forEach(function (pill) {
-        var key = pill.dataset.filter;
-        var val = pill.dataset.value;
-        pill.classList.toggle('active', Engine.filters[key] === val);
-      });
-      var si = $('#qbe-search');
-      if (si) si.value = Engine.filters.search || '';
+      Engine.buildFilters();
     },
 
     updateChips: function () {
@@ -1254,22 +1461,26 @@
 
       var html = '';
       var labels = { year: 'Year', examType: 'Exam', set: 'Set', group: 'Group', chapter: 'Chapter', questionType: 'Type' };
+      var rootChapters = Engine.dataset ? getAvailableFilters(Engine.dataset._allQuestions || []).chapters : [];
 
       Object.keys(labels).forEach(function (key) {
         if (Engine.filters[key] && Engine.filters[key] !== 'all') {
           var val = Engine.filters[key];
-          if (key === 'chapter') val = formatChapterId(val);
+          if (key === 'chapter') {
+            var foundChap = rootChapters.find(function (c) { return c.id === val; });
+            val = foundChap ? foundChap.name : formatChapterId(val);
+          }
           if (key === 'questionType') val = formatQuestionType(val);
-          html += '<span class="qbe-chip" data-chip-key="' + key + '">' + labels[key] + ': ' + escHtml(val) + ' <button class="qbe-chip-x" onclick="QBEngine._clearFilter(\'' + key + '\')" aria-label="Remove">&times;</button></span>';
+          html += '<span class="qbe-chip" data-chip-key="' + key + '">' + labels[key] + ': ' + escHtml(val) + ' <button type="button" class="qbe-chip-x" onclick="QBEngine._clearFilter(\'' + key + '\')" aria-label="Remove">&times;</button></span>';
         }
       });
 
       if (Engine.filters.search) {
-        html += '<span class="qbe-chip" data-chip-key="search">"' + escHtml(Engine.filters.search) + '" <button class="qbe-chip-x" onclick="QBEngine._clearFilter(\'search\')" aria-label="Remove">&times;</button></span>';
+        html += '<span class="qbe-chip" data-chip-key="search">"' + escHtml(Engine.filters.search) + '" <button type="button" class="qbe-chip-x" onclick="QBEngine._clearFilter(\'search\')" aria-label="Remove">&times;</button></span>';
       }
 
       if (html) {
-        html += '<button class="qbe-chip-clear" onclick="QBEngine._clearAllFilters()">Clear all</button>';
+        html += '<button type="button" class="qbe-chip-clear" onclick="QBEngine._clearAllFilters()">Clear all</button>';
       }
 
       container.innerHTML = html;
@@ -1278,6 +1489,7 @@
     updateFilterCount: function () {
       var count = 0;
       Object.keys(Engine.filters).forEach(function (k) {
+        if (k === 'mode') return;
         if (k === 'search') { if (Engine.filters[k]) count++; }
         else { if (Engine.filters[k] !== 'all') count++; }
       });
@@ -1302,17 +1514,90 @@
       if (countEl) countEl.innerHTML = 'Showing <strong>' + filtered.length + '</strong> of ' + allQs.length + ' questions';
 
       if (!filtered.length) {
-        Engine.containerEl.innerHTML = '<div class="qbe-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="8" x2="14" y2="14"/><line x1="14" y1="8" x2="8" y2="14"/></svg><h3>No questions found</h3><p>Try adjusting your filters or search term.</p></div>';
+        Engine.containerEl.innerHTML = '<div class="qbe-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="8" x2="14" y2="14"/><line x1="14" y1="8" x2="8" y2="14"/></svg><h3>No questions found</h3><p>Try adjusting your filters or search term.</p><button type="button" class="qbe-retry-btn" style="margin-top:0.75rem" onclick="QBEngine._clearAllFilters()">Reset Filters</button></div>';
+        Engine.updateQuizScoreBar([]);
         return;
       }
 
-      // Render in exam/group structure if no cross-exam filter active
-      var viewMode = Engine.getViewMode();
-
-      if (viewMode === 'structured') {
+      if (Engine.filters.mode === 'chapter') {
+        Engine.renderByChapter(filtered);
+      } else if (Engine.getViewMode() === 'structured') {
         Engine.renderStructured(filtered);
       } else {
         Engine.renderFlat(filtered);
+      }
+      Engine.updateQuizScoreBar(filtered);
+    },
+
+    renderByChapter: function (filtered) {
+      var html = '';
+      var seqNum = 0;
+      var byChapter = {};
+      var chapterOrder = [];
+
+      filtered.forEach(function (q) {
+        var cid = q._topicId || q.chapterId || 'general';
+        var cname = q._topicName || (q.chapterId ? formatChapterId(q.chapterId) : (q._groupName || 'General Topics'));
+        if (!byChapter[cid]) {
+          byChapter[cid] = { name: cname, questions: [] };
+          chapterOrder.push(cid);
+        }
+        byChapter[cid].questions.push(q);
+      });
+
+      chapterOrder.forEach(function (cid) {
+        var bucket = byChapter[cid];
+        html += '<section class="qbe-chapter-section">';
+        html += '<header class="qbe-chapter-header">';
+        html += '<h3>' + escHtml(bucket.name) + '</h3>';
+        html += '<span class="qbe-chapter-count">' + bucket.questions.length + ' question' + (bucket.questions.length > 1 ? 's' : '') + '</span>';
+        html += '</header>';
+        bucket.questions.forEach(function (q) {
+          seqNum++;
+          html += renderQuestion(q, Engine.lang, seqNum);
+        });
+        html += '</section>';
+      });
+
+      Engine.containerEl.innerHTML = html;
+    },
+
+    quizState: {},
+    lastFiltered: [],
+
+    updateQuizScoreBar: function (filtered) {
+      if (filtered) Engine.lastFiltered = filtered;
+      var list = Engine.lastFiltered || [];
+      var mcqs = list.filter(function (q) {
+        return q.options && q.options.length && Array.isArray(q.correctAnswer) && q.correctAnswer.length;
+      });
+      var existing = document.getElementById('qbe-quiz-scorebar');
+      if (!mcqs.length) {
+        if (existing) existing.remove();
+        return;
+      }
+      var attempted = 0;
+      var score = 0;
+      mcqs.forEach(function (q) {
+        var st = Engine.quizState[q.id];
+        if (st) {
+          attempted++;
+          if (st.isCorrect) score++;
+        }
+      });
+      if (!existing && Engine.containerEl && Engine.containerEl.parentNode) {
+        existing = document.createElement('div');
+        existing.id = 'qbe-quiz-scorebar';
+        existing.className = 'qbe-quiz-scorebar';
+        Engine.containerEl.parentNode.insertBefore(existing, Engine.containerEl);
+      }
+      if (existing) {
+        existing.innerHTML =
+          '<div class="qbe-quiz-score-left">' +
+            '<span class="qbe-quiz-pill">Interactive Practice</span>' +
+            '<span class="qbe-quiz-stats">Answered: <strong>' + attempted + ' / ' + mcqs.length + '</strong> &middot; Score: <strong class="score-val">' + score + '</strong></span>' +
+          '</div>' +
+          (attempted > 0 ? '<button type="button" class="qbe-quiz-reset" onclick="QBEngine._resetQuiz()">Reset Quiz</button>' : '<span class="qbe-quiz-hint">Tap an option on any MCQ to check instantly</span>');
       }
     },
 
@@ -1503,6 +1788,53 @@
   window.QBEngine = {
     init: function (config) { Engine.init(config); },
 
+    _selectMcq: function (btn) {
+      var wrap = btn ? btn.closest('.qbe-options') : null;
+      if (!wrap || wrap.classList.contains('is-answered')) return;
+      var qId = wrap.dataset.qid || '';
+      var picked = (btn.dataset.option || '').toLowerCase().trim();
+      var correctList = (wrap.dataset.correct || '').split(',').filter(Boolean);
+      if (!picked || !correctList.length) return;
+
+      var isCorrect = correctList.indexOf(picked) !== -1;
+      if (qId) {
+        Engine.quizState[qId] = { selected: picked, isCorrect: isCorrect };
+      }
+
+      wrap.classList.add('is-answered');
+      $$('.qbe-option', wrap).forEach(function (optBtn) {
+        var optVal = (optBtn.dataset.option || '').toLowerCase().trim();
+        optBtn.disabled = true;
+        if (correctList.indexOf(optVal) !== -1) {
+          optBtn.classList.add('is-correct');
+        } else if (optVal === picked && !isCorrect) {
+          optBtn.classList.add('is-wrong');
+        }
+      });
+
+      var fb = document.createElement('div');
+      fb.className = 'qbe-mcq-feedback ' + (isCorrect ? 'is-right' : 'is-wrong');
+      fb.innerHTML = isCorrect
+        ? 'Correct answer!'
+        : 'Not quite &mdash; Correct answer: <strong>' + correctList.join(', ').toUpperCase() + '</strong>';
+      wrap.appendChild(fb);
+
+      // Reveal detailed explanation if present and still collapsed
+      if (qId) {
+        var ansBody = document.getElementById('ans-' + qId);
+        if (ansBody && ansBody.hidden) {
+          window.QBEngine._toggleAnswer(qId);
+        }
+      }
+
+      Engine.updateQuizScoreBar();
+    },
+
+    _resetQuiz: function () {
+      Engine.quizState = {};
+      Engine.render();
+    },
+
     // Internal methods (used by onclick in rendered HTML)
     _toggleAnswer: function (qId) {
       var body = document.getElementById('ans-' + qId);
@@ -1540,27 +1872,21 @@
     _clearFilter: function (key) {
       if (key === 'search') {
         Engine.filters.search = '';
-        var si = $('#qbe-search');
-        if (si) si.value = '';
       } else {
         Engine.filters[key] = 'all';
       }
-      Engine.syncFilterUI();
+      Engine.sanitizeFiltersForMode();
       URLState.write(Engine.filters);
+      Engine.buildFilters();
       Engine.render();
-      Engine.updateChips();
-      Engine.updateFilterCount();
     },
 
     _clearAllFilters: function () {
-      Engine.filters = { year: 'all', examType: 'all', set: 'all', group: 'all', chapter: 'all', questionType: 'all', search: '' };
-      var si = $('#qbe-search');
-      if (si) si.value = '';
-      Engine.syncFilterUI();
+      var curMode = Engine.filters.mode || 'exam';
+      Engine.filters = { mode: curMode, year: 'all', examType: 'all', set: 'all', group: 'all', chapter: 'all', questionType: 'all', search: '' };
       URLState.write(Engine.filters);
+      Engine.buildFilters();
       Engine.render();
-      Engine.updateChips();
-      Engine.updateFilterCount();
     },
 
     // Expose for external use
@@ -1568,11 +1894,10 @@
     getFilters: function () { return Engine.filters; },
     setFilter: function (key, val) {
       Engine.filters[key] = val;
+      Engine.sanitizeFiltersForMode();
       URLState.write(Engine.filters);
-      Engine.syncFilterUI();
+      Engine.buildFilters();
       Engine.render();
-      Engine.updateChips();
-      Engine.updateFilterCount();
     }
   };
 

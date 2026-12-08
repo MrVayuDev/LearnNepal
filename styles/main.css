@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   LearnNepal — Main Entry v7 "Vibrant Academic Pulse"
+   LearnNepal — Main Entry v10 "Himalayan Daylight Studio"
    ═══════════════════════════════════════════════════════════ */
 
 @import "reset.css";
@@ -31,68 +31,78 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
-  padding: 0.875rem 1.75rem;
-  border-radius: var(--radius-xl);
+  gap: 0.45em;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: all 0.3s var(--ease-spring);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  transition: transform 0.2s var(--ease-out), background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   text-decoration: none;
   white-space: nowrap;
   position: relative;
-  overflow: hidden;
 }
 
 .btn-primary {
   background: var(--grad-primary);
-  background-size: 200% auto;
-  color: var(--on-primary);
+  color: #ffffff;
   border-color: transparent;
   box-shadow: var(--shadow-accent);
 }
 .btn-primary:hover {
-  background-position: right center;
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: var(--shadow-xl);
-  color: var(--on-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(2, 132, 199, 0.36);
+  color: #ffffff;
+  filter: brightness(1.06);
 }
-.btn-primary:active { transform: translateY(0) scale(0.98); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border-color: rgba(5, 150, 105, 0.22);
+}
+.btn-secondary:hover {
+  background: var(--secondary);
+  color: #ffffff;
+  border-color: var(--secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px rgba(5, 150, 105, 0.35);
+}
 
 .btn-outline {
-  background: transparent;
-  border-color: var(--outline-variant);
+  background: var(--surface-container-lowest);
+  border-color: var(--border-hover);
   color: var(--on-surface);
+  box-shadow: var(--shadow-xs);
 }
 .btn-outline:hover {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--accent-muted);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-ghost {
-  background: var(--bg-glass);
+  background: var(--surface-container-low);
   border-color: var(--outline-variant);
   color: var(--on-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .btn-ghost:hover {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--accent-muted);
-  transform: translateY(-2px);
 }
 
 .btn-text {
   padding: 0;
   background: none;
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 700;
   border: none;
 }
 .btn-text:hover { color: var(--accent-hover); }
@@ -101,61 +111,62 @@
 .btn-yt {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  background: var(--color-yt-red);
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-xl);
+  background: #dc2626;
+  color: #ffffff;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-md);
   font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+  letter-spacing: -0.005em;
   text-decoration: none;
-  transition: all 0.3s var(--ease-spring);
-  box-shadow: 0 4px 12px rgba(229, 45, 39, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px -2px rgba(220, 38, 38, 0.28);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s ease;
 }
 .btn-yt:hover {
-  background: var(--color-yt-red-hover);
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 24px rgba(229, 45, 39, 0.45);
-  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -4px rgba(220, 38, 38, 0.45);
+  color: #ffffff;
+  filter: brightness(1.06);
 }
 
-/* Accent button (secondary action) */
+/* Accent button */
 .btn-accent {
   background: var(--tertiary-fixed);
   color: var(--on-tertiary-fixed);
-  border-color: transparent;
+  border-color: rgba(217, 119, 6, 0.22);
 }
 .btn-accent:hover {
   background: var(--tertiary-fixed-dim);
-  transform: translateY(-2px);
 }
 
 /* Sizes */
-.btn-sm { padding: 0.5rem 1rem; font-size: 0.82rem; }
-.btn-lg { padding: 1rem 2.25rem; font-size: 1rem; }
+.btn-sm { padding: 0.46rem 0.95rem; font-size: 0.82rem; }
+.btn-lg { padding: 0.85rem 1.65rem; font-size: 0.98rem; }
 
-/* ── Glass Panel Utility ─────────────────────────────────── */
+/* ── Panel Utility ───────────────────────────────────────── */
 .glass-panel {
   background: var(--bg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--outline-variant);
 }
 
 /* ── Card Hover Utility ──────────────────────────────────── */
 .card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: border-color 0.22s var(--ease-out), box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 .card-hover:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
 }
 
 /* ── Misc Utilities ──────────────────────────────────────── */
 .text-lead {
   font-size: 1.125rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--on-surface-variant);
 }
 
@@ -165,32 +176,32 @@
 .section {
   padding: var(--space-section) 0;
 }
-.section-sm { padding: var(--space-xl) 0; }
+.section-sm { padding: var(--space-2xl) 0; }
 
 .bg-alt { background: var(--surface-container-low); }
 .bg-dark { background: var(--surface); color: var(--on-surface); }
 
 /* Section header */
 .section-title {
-  text-align: center;
-  margin-bottom: var(--space-3xl);
+  text-align: left;
+  margin-bottom: var(--space-xl);
 }
 .section-title h2 {
-  margin-top: var(--space-sm);
+  margin-top: var(--space-xs);
   color: var(--on-background);
 }
 .section-subtitle {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--primary);
-  padding: 0.4rem 1rem;
-  background: var(--primary-fixed);
-  border: 1px solid var(--outline-variant);
+  background: var(--accent-muted);
+  border: 1px solid var(--accent-border);
+  padding: 0.28rem 0.72rem;
   border-radius: var(--radius-full);
 }
 
@@ -211,28 +222,28 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.9rem;
+  gap: 0.35rem;
+  padding: 0.28rem 0.75rem;
   background: var(--primary-fixed);
   color: var(--primary);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 /* ── Scrollbar ───────────────────────────────────────────── */
-::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar       { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: var(--surface-container-low); }
-::-webkit-scrollbar-thumb { background: var(--outline-variant); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb { background: var(--surface-container-highest); border-radius: var(--radius-full); }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
 /* ── Selection ───────────────────────────────────────────── */
 ::selection {
   background: var(--primary-container);
-  color: var(--on-primary-container);
+  color: #ffffff;
 }
 
 /* ── Material Symbols ────────────────────────────────────── */
@@ -241,21 +252,19 @@
   vertical-align: middle;
 }
 
-/* ── Anti-FOUC: prevent transition flash on page load ─────── */
+/* ── Anti-FOUC ────────────────────────────────────────────── */
 html.no-transitions * {
-    transition: none !important;
-    animation: none !important;
+  transition: none !important;
+  animation: none !important;
 }
 
-/* ── Spin animation for loading states ─────────────────────── */
+/* ── Spin animation ──────────────────────────────────────── */
 @keyframes spin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
-/* ── iOS Safe Area Insets ────────────────────────────────────── */
-/* Prevents content from being hidden behind notches/home indicators
-   on iPhones with Face ID. Falls back to 0px on non-notched devices. */
+/* ── iOS Safe Area Insets ────────────────────────────────── */
 :root {
   --safe-inset-top:    env(safe-area-inset-top, 0px);
   --safe-inset-bottom: env(safe-area-inset-bottom, 0px);
@@ -263,32 +272,24 @@ html.no-transitions * {
   --safe-inset-right:  env(safe-area-inset-right, 0px);
 }
 
-/* ── dvh Viewport Height ────────────────────────────────────── */
-/* 100dvh = "dynamic viewport height" — accounts for mobile browser
-   address bars that resize the viewport. 100vh fallback for older browsers. */
 .hero {
-  min-height: calc(100vh - var(--header-height));
-  min-height: calc(100dvh - var(--header-height));
+  min-height: auto;
 }
 
-/* ── Focus-Visible Keyboard Navigation ──────────────────────── */
-/* Show focus rings only when navigating via keyboard, not mouse */
+/* ── Focus-Visible Keyboard Navigation ───────────────────── */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
 
-/* Elements that manage their own focus state via box-shadow */
 .input-field:focus,
 .cmd-input:focus,
 .courses-search input:focus {
   outline: none;
 }
 
-/* ── Prefers Reduced Motion ──────────────────────────────────── */
-/* Accessibility: disable all CSS animations/transitions for users
-   who have enabled "Reduce Motion" in their OS settings */
+/* ── Prefers Reduced Motion ──────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -297,16 +298,13 @@ html.no-transitions * {
     scroll-behavior: auto !important;
   }
 
-  /* Preserve immediate visibility of overlays (don't freeze them invisible) */
   .nav-backdrop,
   .sidebar-overlay {
     transition: opacity 0.01ms, visibility 0.01ms !important;
   }
 }
 
-/* ── Flex / Grid Child Overflow Prevention ───────────────────── */
-/* Without min-width: 0, flex/grid children can overflow their container
-   because their default min-size is their content size. */
+/* ── Flex / Grid Child Overflow Prevention ───────────────── */
 .header-container,
 .nav-menu,
 .footer-top,
@@ -317,5 +315,3 @@ html.no-transitions * {
 .docs-layout {
   min-width: 0;
 }
-
-
