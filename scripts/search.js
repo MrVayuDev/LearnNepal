@@ -7,6 +7,11 @@
         // Navigation
         { name: "Home — LearnNepal", desc: "NEB & SEE study archive homepage", url: "index.html", cat: "Navigation", icon: "globe" },
         { name: "All Courses Directory", desc: "Explore Class 8, 10 (SEE), 11 & 12 subjects and notes", url: "pages/courses.html", cat: "Navigation", icon: "globe" },
+        { name: "Video Lessons & YouTube Playlists (@OfficialLearnNepal)", desc: "Class 10 Economics (Unit 1–5) & Class 10 Account full 2083 video playlists", url: "pages/videos/index.html", cat: "YouTube Videos", icon: "chart" },
+        { name: "Class 10 Account Ch 5: व्यावसायिक लेखा (Business Accounting Video)", desc: "SEE 2083 Business Accounting complete exercise solution video lesson", url: "pages/videos/index.html?v=LDxj9RebdeE", cat: "YouTube Videos", icon: "chart" },
+        { name: "Class 10 Economics Unit 1 All Chapters Video Solution (2083)", desc: "Combined Unit 1 complete video walkthrough for SEE Economics", url: "pages/videos/index.html?v=jzj0yDB-yEk", cat: "YouTube Videos", icon: "chart" },
+        { name: "Class 10 Economics Full YouTube Playlist (PLExWi2B7dUMA)", desc: "Complete New Course 2083 Class 10 Economics exercise solution playlist", url: "pages/videos/index.html#playlists", cat: "YouTube Videos", icon: "chart" },
+        { name: "Class 10 Account Full YouTube Playlist (PLY13vEFWjDpA)", desc: "Complete SEE Class 10 Account Business Accounting & exercise playlist", url: "pages/videos/index.html#playlists", cat: "YouTube Videos", icon: "chart" },
         { name: "Question Bank Portal", desc: "Solved past board papers for Class 10 (SEE), 11 & 12 (NEB)", url: "pages/question-bank/index.html", cat: "Navigation", icon: "quiz" },
         { name: "About LearnNepal", desc: "Our educational mission and curriculum structure", url: "about.html", cat: "Navigation", icon: "book" },
         { name: "Contact Support", desc: "Request notes, report errors, or connect with us", url: "contact.html", cat: "Navigation", icon: "mail" },

@@ -4,21 +4,25 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LearnNepal | Modern NEB Class 10, 11 &amp; 12 Study Platform</title>
+    <title>LearnNepal | Free NEB Class 10, 11 &amp; 12 Notes, Past Papers &amp; Video Lessons</title>
     <meta name="description"
-        content="Free, structured study notes, exercise solutions, and interactive past question banks for NEB Class 8, 10 (SEE), 11 &amp; 12 in English, Nepali, Computer Science, Economics, and Optional Math." />
+        content="Free, structured study notes, exercise solutions, video lessons, and interactive past question banks for NEB Class 8, 10 (SEE), 11 &amp; 12 in English, Nepali, Computer Science, Economics, Account, and Optional Math." />
+    <meta name="keywords"
+        content="LearnNepal, SEE Class 10 Notes Nepal, Class 10 Economics Solutions 2083, Class 10 Account SEE 2083, Class 10 Optional Math 55 Sets, NEB Class 11 Class 12 Notes, OfficialLearnNepal YouTube" />
+    <link rel="canonical" href="https://learnnepal.com/" />
 
     <!-- Favicon -->
     <link rel="icon" href="assets/images/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/logo.png" />
 
     <!-- Open Graph / Social -->
+    <meta property="og:site_name" content="LearnNepal" />
     <meta property="og:title" content="LearnNepal — Free NEB Class 8, 10, 11 &amp; 12 Study Platform" />
     <meta property="og:description"
-        content="Structured chapter notes, exercise solutions, and interactive solved board question banks for Nepal's NEB &amp; SEE students." />
+        content="Structured chapter notes, exercise solutions, video playlists, and interactive solved board question banks for Nepal's NEB &amp; SEE students." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/images/logo.png" />
-    <meta property="og:url" content="https://learnnepal.com" />
+    <meta property="og:url" content="https://learnnepal.com/" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Preconnect & Fonts -->
@@ -35,6 +39,28 @@
     <script src="scripts/theme.js"></script>
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/popup.css" />
+    <link rel="stylesheet" href="styles/videos.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "name": "LearnNepal",
+          "url": "https://learnnepal.com/",
+          "logo": "https://learnnepal.com/assets/images/logo.png",
+          "sameAs": [
+            "https://www.youtube.com/@OfficialLearnNepal"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "LearnNepal",
+          "url": "https://learnnepal.com/"
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -350,8 +376,11 @@
                             Browse All Courses
                             <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_forward</span>
                         </a>
-                        <a href="https://www.youtube.com/@OfficialLearnNepal" target="_blank" rel="noopener" class="btn-yt">
-                            YouTube Channel
+                        <a href="pages/videos/index.html" class="btn-cta-light">
+                            Video Library
+                        </a>
+                        <a href="https://www.youtube.com/@OfficialLearnNepal?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-yt">
+                            Subscribe on YouTube
                         </a>
                     </div>
                 </div>
@@ -413,6 +442,7 @@
                     <h5 class="footer-heading">Resources</h5>
                     <ul class="footer-links">
                         <li><a href="pages/courses.html">All Courses</a></li>
+                        <li><a href="pages/videos/index.html">Video Lessons (YT)</a></li>
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="contact.html">Contact</a></li>
                         <li><a href="privacy.html">Privacy Policy</a></li>
@@ -436,6 +466,8 @@
     <script src="scripts/app.js"></script>
     <script src="scripts/search.js"></script>
     <script src="scripts/transitions.js"></script>
+    <script src="data/youtube-library.js" defer></script>
+    <script src="scripts/yt-embed.js" defer></script>
     <script src="scripts/popup.js" defer></script>
     <script src="scripts/latest-video-section.js" defer></script>
     <script>

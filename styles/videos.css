@@ -1,0 +1,443 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   LearnNepal — YouTube Ecosystem & Inline Video Player Component
+   Daylight Studio · Fast Lazy Thumbnail Facade (Core Web Vitals Safe)
+   Zero gradients · Zero container stripes · Zero purple
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Inline Video Lesson Box inside Chapters & Syllabus Pages */
+.yt-lesson-box {
+  margin: 1.25rem 0 1.75rem;
+  background: var(--surface-container-lowest, #ffffff);
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.yt-lesson-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.2rem;
+  background: var(--surface-container-low, #f1f4fa);
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.yt-lesson-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.yt-lesson-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.yt-lesson-heading {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.yt-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.yt-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.yt-action-link:hover {
+  border-color: #004A75;
+  color: #004A75;
+  background: #eff6fc;
+}
+
+.yt-action-link.yt-red {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.yt-action-link.yt-red:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.yt-facade-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.yt-facade-grid.single-col {
+  grid-template-columns: 1fr;
+}
+
+.yt-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+}
+
+.yt-player-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-player-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-facade-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.yt-facade-trigger:hover {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.yt-play-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.yt-play-label {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.yt-facade-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.yt-facade-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: #334155;
+}
+
+.yt-companion-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+/* Homepage Curated Video Ecosystem Strip below Latest Video */
+.yt-playlist-ecosystem {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.yt-eco-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md, 10px);
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.yt-eco-card:hover {
+  border-color: #004A75;
+  box-shadow: var(--shadow-sm);
+}
+
+.yt-eco-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #004A75;
+  margin-bottom: 0.3rem;
+}
+
+.yt-eco-card h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.38;
+}
+
+.yt-eco-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.yt-eco-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Dedicated Video Hub (pages/videos/index.html) */
+.vhub-hero {
+  background: var(--surface-container-low, #f1f4fa);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: 1.75rem var(--margin-desktop);
+}
+
+.vhub-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vhub-hero h1 {
+  margin: 0.35rem 0 0.45rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.vhub-hero p {
+  margin: 0;
+  max-width: 680px;
+  color: #334155;
+  font-size: 0.96rem;
+}
+
+.vhub-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.vhub-main {
+  max-width: 1200px;
+  margin: 1.75rem auto 3.5rem;
+  padding: 0 var(--margin-desktop);
+}
+
+.vhub-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.vhub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.vhub-pill {
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vhub-pill.active {
+  background: #004A75;
+  border-color: #004A75;
+  color: #ffffff;
+}
+
+.vhub-theater {
+  margin-bottom: 2rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+}
+
+.vhub-playlists-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.vhub-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.vhub-video-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vhub-video-card:hover {
+  border-color: #004A75;
+  box-shadow: var(--shadow-sm);
+}
+
+.vhub-video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.vhub-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vhub-video-body {
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.vhub-video-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #004A75;
+}
+
+.vhub-video-body h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.42;
+}
+
+.vhub-video-body p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.vhub-video-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.7rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 960px) {
+  .yt-facade-grid,
+  .vhub-playlists-grid,
+  .yt-playlist-ecosystem {
+    grid-template-columns: 1fr;
+  }
+  .vhub-videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .vhub-hero,
+  .vhub-main {
+    padding-left: var(--margin-mobile);
+    padding-right: var(--margin-mobile);
+  }
+  .vhub-videos-grid {
+    grid-template-columns: 1fr;
+  }
+}
