@@ -8,6 +8,7 @@
         { name: "Home — LearnNepal", desc: "NEB & SEE study archive homepage", url: "index.html", cat: "Navigation", icon: "globe" },
         { name: "All Courses Directory", desc: "Explore Class 8, 10 (SEE), 11 & 12 subjects and notes", url: "pages/courses.html", cat: "Navigation", icon: "globe" },
         { name: "Video Lessons & YouTube Playlists (@OfficialLearnNepal)", desc: "Class 10 Economics (Unit 1–5) & Class 10 Account full 2083 video playlists", url: "pages/videos/index.html", cat: "YouTube Videos", icon: "chart" },
+        { name: "Class 10 Economics Unit 5 Ch 2: उद्योग (Industry) Exercise Video (2083)", desc: "Complete SEE 2083 Class 10 Economics Lesson 5.2 Industry exercise solution video", url: "pages/videos/index.html?v=oj_pIfRRZ3I", cat: "YouTube Videos", icon: "chart" },
         { name: "Class 10 Account Ch 5: व्यावसायिक लेखा (Business Accounting Video)", desc: "SEE 2083 Business Accounting complete exercise solution video lesson", url: "pages/videos/index.html?v=LDxj9RebdeE", cat: "YouTube Videos", icon: "chart" },
         { name: "Class 10 Economics Unit 1 All Chapters Video Solution (2083)", desc: "Combined Unit 1 complete video walkthrough for SEE Economics", url: "pages/videos/index.html?v=jzj0yDB-yEk", cat: "YouTube Videos", icon: "chart" },
         { name: "Class 10 Economics Full YouTube Playlist (PLExWi2B7dUMA)", desc: "Complete New Course 2083 Class 10 Economics exercise solution playlist", url: "pages/videos/index.html#playlists", cat: "YouTube Videos", icon: "chart" },

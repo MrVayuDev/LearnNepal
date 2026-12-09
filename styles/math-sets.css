@@ -1090,6 +1090,11 @@
   margin-right: 0.25rem;
 }
 
+.sol-ind {
+  display: inline-block;
+  width: 1.45rem;
+}
+
 .math-solution-box p {
   margin: 0 0 0.55rem;
 }

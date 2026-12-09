@@ -656,6 +656,75 @@
   color: var(--on-surface-variant);
 }
 
+/* Linear Programming Tables & Split Text+Graph Rows */
+.guide-lp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 330px);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.guide-lp-text {
+  min-width: 0;
+}
+
+.guide-lp-graph {
+  padding: 0.75rem;
+  background: #fafbfd;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+svg.guide-lp-svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.guide-table-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin: 0.55rem 0;
+}
+
+.guide-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.55rem 0;
+}
+
+table.guide-table {
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 0.92em;
+  text-align: center;
+}
+
+table.guide-table th,
+table.guide-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.42rem 0.85rem;
+  color: #0f172a;
+}
+
+table.guide-table th {
+  background: var(--surface-container-low);
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .guide-lp-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .guide-bottom-nav {
   display: flex;
   flex-wrap: wrap;

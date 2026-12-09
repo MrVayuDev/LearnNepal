@@ -39,6 +39,17 @@
     ],
     videos: [
       {
+        id: 'oj_pIfRRZ3I',
+        subject: 'Class 10 Economics',
+        unit: 'Unit 5 · Chapter 2',
+        title: 'Class 10 Economics | उद्योग (Industry) All Exercise Solutions | New Course 2083 | SEE',
+        desc: 'Complete exercise solutions for Nepal industries classification, importance, problems, and solutions (New Course 2083).',
+        watchUrl: 'https://youtu.be/oj_pIfRRZ3I',
+        embedUrl: 'https://www.youtube.com/embed/oj_pIfRRZ3I?rel=0',
+        noteUrl: 'pages/class-10/economics/unit-5-chapter-2.html',
+        noteLabel: 'Read Unit 5 Ch 2 Notes'
+      },
+      {
         id: 'ySsdS-em2EU',
         subject: 'Class 10 Economics',
         unit: 'Unit 5 · Chapter 1',

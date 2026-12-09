@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise 3 &mdash; Linear Programming (Class 10 Opt. Math) | LearnNepal</title>
+    <meta name="description" content="Complete step-by-step English book solutions for Class 10 Optional Mathematics Unit 3 Exercise 3: Linear Programming, Inequalities, Feasible Regions with precision graphs, and Optimization." />
+    <link rel="icon" href="../../../assets/images/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../assets/images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+        onload="if(window.LNOptMathGuide){window.LNOptMathGuide.renderMath();}"></script>
+    <script src="../../../scripts/theme.js"></script>
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <link rel="stylesheet" href="opt-math-guide.css" />
+    <link rel="canonical" href="https://learnnepal.com/pages/class-10/opt-math/exercise-3.html" />
+    <meta property="og:title" content="Exercise 3 &mdash; Linear Programming (Class 10 Opt. Math) | LearnNepal" />
+    <meta property="og:description" content="Complete step-by-step English book solutions for Class 10 Optional Mathematics Unit 3 Exercise 3: Linear Programming with precision graphs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://learnnepal.com/pages/class-10/opt-math/exercise-3.html" />
+    <meta property="og:site_name" content="LearnNepal" />
+    <meta property="og:image" content="https://learnnepal.com/assets/images/logo.png" />
+    <meta name="twitter:card" content="summary" />
+</head>
+<body>
+<div id="reading-progress"></div>
+
+    <header class="header" id="site-header">
+        <div class="header-container">
+            <a href="../../../index.html" class="logo">
+                <img src="../../../assets/images/logo.png" alt="LearnNepal" />
+                LearnNepal
+            </a>
+
+            <button class="mobile-toggle" aria-label="Toggle Navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" aria-label="Main navigation">
+                <a href="../../../index.html" class="nav-link">Home</a>
+                <a href="../../../pages/courses.html" class="nav-link active">Courses</a>
+                <a href="../../../pages/question-bank/index.html" class="nav-link">Question Bank</a>
+                <a href="../../../about.html" class="nav-link">About</a>
+
+                <button type="button" class="search-trigger btn-search" aria-label="Search">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span>Search</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <a href="../../../contact.html" class="btn btn-primary btn-sm">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+<main>
+    <section class="guide-band">
+        <div class="guide-band-inner">
+            <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+                <a href="../../../index.html">Home</a>
+                <span class="sep">&rsaquo;</span>
+                <a href="../../../pages/courses.html">Courses</a>
+                <span class="sep">&rsaquo;</span>
+                <a href="index.html">Class 10 Opt. Math</a>
+                <span class="sep">&rsaquo;</span>
+                <span class="current">Exercise 3: Linear Programming</span>
+            </nav>
+            <div class="guide-band-row">
+                <h1 class="guide-band-title">Class 10 Optional Mathematics &mdash; Book Solutions</h1>
+                <span class="guide-band-meta">Unit III: Linear Programming &middot; English Edition</span>
+            </div>
+            <nav class="guide-band-tabs" aria-label="Exercise switcher">
+                <a class="guide-band-tab" href="index.html">All Units</a>
+                <a class="guide-band-tab" href="exercise-1-1.html">Ex. 1.1</a>
+                <a class="guide-band-tab" href="exercise-1-2.html">Ex. 1.2</a>
+                <a class="guide-band-tab" href="exercise-2-1.html">Ex. 2.1: Remainder</a>
+                <a class="guide-band-tab" href="exercise-2-2.html">Ex. 2.2: Factor</a>
+                <a class="guide-band-tab" href="exercise-2-3.html">Ex. 2.3: Rational Root</a>
+                <a class="guide-band-tab active" href="exercise-3.html">Ex. 3: Linear Prog.</a>
+                <a class="guide-band-tab" href="../question-bank/opt-math/index.html">SEE 55 Solved Sets</a>
+            </nav>
+        </div>
+    </section>
+
+    <div class="guide-shell">
+        <div class="guide-mobile-bar">
+            <button type="button" class="guide-btn" id="guide-mobile-drawer-btn" aria-expanded="false" aria-controls="guide-mobile-drawer">Show Chapters &amp; Questions</button>
+            <div style="display:flex;gap:0.4rem;align-items:center;">
+                <div class="guide-font-ctrl" aria-label="Text size">
+                    <button type="button" class="guide-font-dec">A-</button>
+                    <span class="guide-font-readout">100%</span>
+                    <button type="button" class="guide-font-inc">A+</button>
+                </div>
+                <button type="button" class="guide-btn guide-print-btn">Print</button>
+            </div>
+            <div class="guide-mobile-drawer" id="guide-mobile-drawer">
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Unit 3: Linear Programming</span>
+                    <div class="guide-lesson-nav">
+                        <a class="guide-lesson-link active" href="exercise-3.html"><span>Ex. 3 &middot; Linear Programming</span><span>6 Qs</span></a>
+                    </div>
+                </div>
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Unit 1 &amp; Unit 2</span>
+                    <div class="guide-lesson-nav">
+                        <a class="guide-lesson-link" href="exercise-1-1.html"><span>Ex. 1.1 &middot; Composite Functions</span></a>
+                        <a class="guide-lesson-link" href="exercise-1-2.html"><span>Ex. 1.2 &middot; Inverse Functions</span></a>
+                        <a class="guide-lesson-link" href="exercise-2-1.html"><span>Ex. 2.1 &middot; Remainder Theorem</span></a>
+                        <a class="guide-lesson-link" href="exercise-2-2.html"><span>Ex. 2.2 &middot; Factor Theorem</span></a>
+                        <a class="guide-lesson-link" href="exercise-2-3.html"><span>Ex. 2.3 &middot; Rational Root</span></a>
+                    </div>
+                </div>
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Jump to Question</span>
+                    <div class="guide-qmap"><a href="#q1">Question 1</a><a href="#q2">Question 2</a><a href="#q3">Question 3</a><a href="#q4">Question 4</a><a href="#q5">Question 5</a><a href="#q6">Question 6</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-workspace">
+            <aside class="guide-rail" aria-label="Chapters and reading controls">
+                <div class="guide-rail-block">
+                    <a href="index.html" class="guide-btn">&larr; All Units Overview</a>
+                    <a href="../question-bank/opt-math/index.html" class="guide-btn guide-btn-primary">SEE Opt. Math (55 Sets)</a>
+                </div>
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Unit 3: Linear Programming</span>
+                    <nav class="guide-lesson-nav" aria-label="Lesson navigation">
+                        <a class="guide-lesson-link active" href="exercise-3.html"><span>Ex. 3: Linear Programming</span></a>
+                    </nav>
+                </div>
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Unit 1 &amp; Unit 2</span>
+                    <nav class="guide-lesson-nav" aria-label="Other chapters">
+                        <a class="guide-lesson-link" href="exercise-1-1.html"><span>Ex. 1.1: Composite Functions</span></a>
+                        <a class="guide-lesson-link" href="exercise-1-2.html"><span>Ex. 1.2: Inverse Functions</span></a>
+                        <a class="guide-lesson-link" href="exercise-2-1.html"><span>Ex. 2.1: Remainder Theorem</span></a>
+                        <a class="guide-lesson-link" href="exercise-2-2.html"><span>Ex. 2.2: Factor Theorem</span></a>
+                        <a class="guide-lesson-link" href="exercise-2-3.html"><span>Ex. 2.3: Rational Root</span></a>
+                    </nav>
+                </div>
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Reading Controls</span>
+                    <div class="guide-font-ctrl" aria-label="Text size">
+                        <button type="button" class="guide-font-dec">A-</button>
+                        <span class="guide-font-readout">100%</span>
+                        <button type="button" class="guide-font-inc">A+</button>
+                    </div>
+                    <button type="button" class="guide-btn guide-print-btn">Print / Save PDF</button>
+                </div>
+                <div class="guide-rail-block">
+                    <span class="guide-rail-label">Questions</span>
+                    <nav class="guide-qmap" aria-label="Jump to question"><a href="#q1">Question 1</a><a href="#q2">Question 2</a><a href="#q3">Question 3</a><a href="#q4">Question 4</a><a href="#q5">Question 5</a><a href="#q6">Question 6</a></nav>
+                </div>
+            </aside>
+
+            <div class="guide-sheet" id="guide-sheet">
+                <div class="guide-masthead">
+                    <div class="guide-mh-badges">
+                        <span class="guide-mh-badge primary">Unit 3 &middot; Linear Programming</span>
+                        <span class="guide-mh-badge secondary">Exercise 3 &middot; 6 Questions &middot; 12 Graphs</span>
+                    </div>
+                    <h2 class="guide-mh-title">Exercise 3 &mdash; Linear Programming Complete Solutions</h2>
+                    <p class="guide-mh-sub">Optional Mathematics, Grade 10 &middot; Step-by-step solutions with precision feasible-region SVG graphs and optimization tables.</p>
+                    <div class="guide-mh-jumps"><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a></div>
+                </div>
+                <div class="guide-body">
+
+<!-- Question 1 -->
+<section class="guide-question" id="q1">
+  <div class="guide-q-head"><span class="guide-q-num">1.</span><div class="guide-q-text">Tick ($\checkmark$) the correct option for the given questions:</div></div>
+
+  <!-- 1.A -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">A.</span><div>Hari earns more than Rs. 600 in a day. If Hari's one day earning is denoted by $x$, which one of the following inequalities is correct?</div></div>
+    <div class="guide-mcq-grid">
+      <div class="guide-mcq-option"><strong>a. $x &gt; 600$ ($\checkmark$)</strong></div>
+      <div class="guide-mcq-option">b. $x \ge 600$</div>
+      <div class="guide-mcq-option">c. $x &lt; 600$</div>
+      <div class="guide-mcq-option">d. $x \le 600$</div>
+    </div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>"More than Rs. 600" means strictly greater than 600 ($x &gt; 600$).</p>
+      <p class="guide-answer">Correct Option: <strong>a. $x &gt; 600$</strong> ($\checkmark$)</p>
+    </div>
+  </div>
+
+  <!-- 1.B -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">B.</span><div>In the winter season of Kathmandu, the temperature becomes at least $-3^\circ\text{C}$. If the winter temperature of Kathmandu is denoted by $x$, which one of the following inequalities represents the given statement?</div></div>
+    <div class="guide-mcq-grid">
+      <div class="guide-mcq-option">a. $x &gt; -3^\circ\text{C}$</div>
+      <div class="guide-mcq-option"><strong>b. $x \ge -3^\circ\text{C}$ ($\checkmark$)</strong></div>
+      <div class="guide-mcq-option">c. $x &lt; -3^\circ\text{C}$</div>
+      <div class="guide-mcq-option">d. $x \le -3^\circ\text{C}$</div>
+    </div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>"At least $-3^\circ\text{C}$" means greater than or equal to $-3^\circ\text{C}$ ($x \ge -3^\circ\text{C}$).</p>
+      <p class="guide-answer">Correct Option: <strong>b. $x \ge -3^\circ\text{C}$</strong> ($\checkmark$)</p>
+    </div>
+  </div>
+
+  <!-- 1.C -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">C.</span><div>Which one of the following points satisfies the inequality $2x - 3y &gt; 5$?</div></div>
+    <div class="guide-mcq-grid">
+      <div class="guide-mcq-option">a. $(0, 0)$</div>
+      <div class="guide-mcq-option">b. $(1, 1)$</div>
+      <div class="guide-mcq-option">c. $(4, 3)$</div>
+      <div class="guide-mcq-option"><strong>d. $(5, 1)$ ($\checkmark$)</strong></div>
+    </div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>Testing each point in $2x - 3y &gt; 5$:</p>
+      <div class="guide-chain-line">&bull; For $(0, 0)$: $2(0) - 3(0) = 0 &gt; 5$ (False)</div>
+      <div class="guide-chain-line">&bull; For $(1, 1)$: $2(1) - 3(1) = -1 &gt; 5$ (False)</div>
+      <div class="guide-chain-line">&bull; For $(4, 3)$: $2(4) - 3(3) = -1 &gt; 5$ (False)</div>
+      <div class="guide-chain-line">&bull; For $(5, 1)$: $2(5) - 3(1) = 10 - 3 = 7 &gt; 5$ (True)</div>
+      <p class="guide-answer">Correct Option: <strong>d. $(5, 1)$</strong> ($\checkmark$)</p>
+    </div>
+  </div>
+
+  <!-- 1.D -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">D.</span><div>If the objective function $Z = 3x + 4y$, among the points of the feasible region $O(0, 0), A(9, 0), B(7, 3)$ and $C(0, 8)$, at which point will the maximum value occur?</div></div>
+    <div class="guide-mcq-grid">
+      <div class="guide-mcq-option">a. $O(0, 0)$</div>
+      <div class="guide-mcq-option">b. $A(9, 0)$</div>
+      <div class="guide-mcq-option"><strong>c. $B(7, 3)$ ($\checkmark$)</strong></div>
+      <div class="guide-mcq-option">d. $C(0, 8)$</div>
+    </div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>Evaluating $Z = 3x + 4y$ at each vertex:</p>
+      <div class="guide-chain-line">&bull; At $O(0, 0)$: $Z = 3(0) + 4(0) = 0$</div>
+      <div class="guide-chain-line">&bull; At $A(9, 0)$: $Z = 3(9) + 4(0) = 27$</div>
+      <div class="guide-chain-line">&bull; At $B(7, 3)$: $Z = 3(7) + 4(3) = 21 + 12 = 33$</div>
+      <div class="guide-chain-line">&bull; At $C(0, 8)$: $Z = 3(0) + 4(8) = 32$</div>
+      <p>The maximum value is $33$, which occurs at $B(7, 3)$.</p>
+      <p class="guide-answer">Correct Option: <strong>c. $B(7, 3)$</strong> ($\checkmark$)</p>
+    </div>
+  </div>
+
+  <!-- 1.E -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">E.</span><div>Which one of the following inequalities represents the given graph?</div></div>
+    <div class="guide-mcq-grid">
+      <div class="guide-mcq-option">a. $x + y &gt; 2$</div>
+      <div class="guide-mcq-option"><strong>b. $x + 2y &gt; 2$ ($\checkmark$)</strong></div>
+      <div class="guide-mcq-option">c. $2x + y &lt; 2$</div>
+      <div class="guide-mcq-option"><strong>d. $x + 2y &gt; 2$ ($\checkmark$)</strong></div>
+    </div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>The dashed boundary line passes through $(2, 0)$ and $(0, 1)$.</p>
+      <div class="guide-chain-line">Equation of boundary line: $\dfrac{x}{2} + \dfrac{y}{1} = 1 \implies x + 2y = 2$.</div>
+      <p>Since the line is dashed and shaded away from $O(0, 0)$, testing $(0,0)$ must be false: $0 + 2(0) &gt; 2 \implies 0 &gt; 2$ (False).</p>
+      <p><em>(Note: Options b and d are printed identically as $x + 2y &gt; 2$ in the textbook.)</em></p>
+      <p class="guide-answer">Correct Option: <strong>b. $x + 2y &gt; 2$</strong> ($\checkmark$) (also printed as d. $x + 2y &gt; 2$)</p>
+    </div>
+  </div>
+</section>
+
+<!-- Question 2 -->
+<section class="guide-question" id="q2">
+  <div class="guide-q-head"><span class="guide-q-num">2.</span><div class="guide-q-text">Draw the graphs of the following inequalities:</div></div>
+
+  <!-- 2.a -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">a.</span><div>$x + y \ge 3$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution: Here,</div>
+          <p>The given inequality is $x + y \ge 3$.</p>
+          <p>The equation of the boundary line related to $x + y \ge 3$ is:</p>
+          <div class="guide-chain-line">$x + y = 3 \quad \dots \text{ (i)}$</div>
+          <p>To draw the line of equation (i) in the graph, let us find two points that satisfy this line:</p>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$0$</td><td>$3$</td></tr><tr><th>$y$</th><td>$3$</td><td>$0$</td></tr></table></div>
+          <p>Therefore, we draw a <strong>solid line</strong> passing through $(0, 3)$ and $(3, 0)$ since the inequality sign is $\ge$.</p>
+          <p>Taking test point $O(0, 0)$ and substituting in $x + y \ge 3$:</p>
+          <div class="guide-chain-line">$0 + 0 \ge 3 \implies 0 \ge 3$ (which is false).</div>
+          <p class="guide-answer">Hence, the solution region lies on the side <strong>away from the origin $O(0, 0)$</strong>, which is shaded in the adjoining graph.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-2a"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.b -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">b.</span><div>$x - y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution: Here,</div>
+          <p>The given inequality is $x - y \ge 0$.</p>
+          <p>The equation of the boundary line related to $x - y \ge 0$ is:</p>
+          <div class="guide-chain-line">$x - y = 0 \implies x = y \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$0$</td><td>$3$</td></tr><tr><th>$y$</th><td>$0$</td><td>$3$</td></tr></table></div>
+          <p>Therefore, we draw a <strong>solid line</strong> passing through $(0, 0)$ and $(3, 3)$.</p>
+          <p>Since the line passes through $(0, 0)$, we take a test point not on the line, say $(2, 0)$, and substitute in $x - y \ge 0$:</p>
+          <div class="guide-chain-line">$2 - 0 \ge 0 \implies 2 \ge 0$ (which is true).</div>
+          <p class="guide-answer">Hence, the solution region lies on the side <strong>containing $(2, 0)$</strong> (below/right of the line), as shaded in the graph.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-2b"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.c -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">c.</span><div>$2x + 3y \le 6$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution: Here,</div>
+          <p>The given inequality is $2x + 3y \le 6$.</p>
+          <p>The equation of the boundary line is:</p>
+          <div class="guide-chain-line">$2x + 3y = 6 \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$0$</td><td>$3$</td></tr><tr><th>$y$</th><td>$2$</td><td>$0$</td></tr></table></div>
+          <p>We draw a <strong>solid line</strong> passing through $(0, 2)$ and $(3, 0)$.</p>
+          <p>Substituting test point $O(0, 0)$ in $2x + 3y \le 6$:</p>
+          <div class="guide-chain-line">$2(0) + 3(0) \le 6 \implies 0 \le 6$ (which is true).</div>
+          <p class="guide-answer">Hence, the solution region lies on the side <strong>containing $O(0, 0)$</strong>, as shaded in the adjoining graph.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-2c"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.d -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">d.</span><div>$3x + 4y \ge 12$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution: Here,</div>
+          <p>The given inequality is $3x + 4y \ge 12$.</p>
+          <p>The equation of the boundary line is:</p>
+          <div class="guide-chain-line">$3x + 4y = 12 \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$0$</td><td>$4$</td></tr><tr><th>$y$</th><td>$3$</td><td>$0$</td></tr></table></div>
+          <p>We draw a <strong>solid line</strong> passing through $(0, 3)$ and $(4, 0)$.</p>
+          <p>Substituting test point $O(0, 0)$ in $3x + 4y \ge 12$:</p>
+          <div class="guide-chain-line">$3(0) + 4(0) \ge 12 \implies 0 \ge 12$ (which is false).</div>
+          <p class="guide-answer">Hence, the solution region lies on the side <strong>opposite to $O(0, 0)$</strong>, as shaded in the graph.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-2d"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.e -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">e.</span><div>$x - 2y \ge 3$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution: Here,</div>
+          <p>The given inequality is $x - 2y \ge 3$.</p>
+          <p>The equation of the boundary line is:</p>
+          <div class="guide-chain-line">$x - 2y = 3 \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$3$</td><td>$1$</td></tr><tr><th>$y$</th><td>$0$</td><td>$-1$</td></tr></table></div>
+          <p>We draw a <strong>solid line</strong> passing through $(3, 0)$ and $(1, -1)$ (as well as $(0, -1.5)$).</p>
+          <p>Substituting test point $O(0, 0)$ in $x - 2y \ge 3$:</p>
+          <div class="guide-chain-line">$0 - 2(0) \ge 3 \implies 0 \ge 3$ (which is false).</div>
+          <p class="guide-answer">Hence, the solution region lies on the side <strong>opposite to $O(0, 0)$</strong>, as shaded in the graph.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-2e"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.f -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">f.</span><div>$3x - 2y \ge 4$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution: Here,</div>
+          <p>The given inequality is $3x - 2y \ge 4$.</p>
+          <p>The equation of the boundary line is:</p>
+          <div class="guide-chain-line">$3x - 2y = 4 \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$0$</td><td>$2$</td></tr><tr><th>$y$</th><td>$-2$</td><td>$1$</td></tr></table></div>
+          <p>We draw a <strong>solid line</strong> passing through $(0, -2)$ and $(2, 1)$.</p>
+          <p>Substituting test point $O(0, 0)$ in $3x - 2y \ge 4$:</p>
+          <div class="guide-chain-line">$3(0) - 2(0) \ge 4 \implies 0 \ge 4$ (which is false).</div>
+          <p class="guide-answer">Hence, the solution region lies on the side <strong>opposite to $O(0, 0)$</strong>, as shaded in the graph.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-2f"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Question 3 -->
+<section class="guide-question" id="q3">
+  <div class="guide-q-head"><span class="guide-q-num">3.</span><div class="guide-q-text">Draw the graphs of the following systems of inequalities and find the common solution region (feasible region):</div></div>
+
+  <!-- 3.a -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">a.</span><div>$x + 2y \le 6, \; x \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution:</div>
+          <p>Given inequalities: $x + 2y \le 6$ and $x \ge 0$.</p>
+          <p>Boundary equation for $x + 2y \le 6$:</p>
+          <div class="guide-chain-line">$x + 2y = 6 \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$0$</td><td>$6$</td></tr><tr><th>$y$</th><td>$3$</td><td>$0$</td></tr></table></div>
+          <div class="guide-chain-line">&bull; Substituting $O(0, 0)$ in $x + 2y \le 6$: $0 + 2(0) \le 6 \implies 0 \le 6$ (True). So, it shades toward $O(0, 0)$.</div>
+          <div class="guide-chain-line">&bull; The inequality $x \ge 0$ represents the region on and to the right of the $Y$-axis.</div>
+          <p class="guide-answer">Conclusion: The common shaded region is the unbounded region to the right of the $Y$-axis and below the line $x + 2y = 6$, bounded by the corner point $(0, 3)$.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-3a"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.b -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">b.</span><div>$2x - y \ge 4, \; y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution:</div>
+          <p>Given inequalities: $2x - y \ge 4$ and $y \ge 0$.</p>
+          <p>Boundary equation for $2x - y \ge 4$:</p>
+          <div class="guide-chain-line">$2x - y = 4 \quad \dots \text{ (i)}$</div>
+          <div class="guide-table-wrap"><table class="guide-table"><tr><th>$x$</th><td>$2$</td><td>$0$</td></tr><tr><th>$y$</th><td>$0$</td><td>$-4$</td></tr></table></div>
+          <div class="guide-chain-line">&bull; Substituting $O(0, 0)$ in $2x - y \ge 4$: $2(0) - 0 \ge 4 \implies 0 \ge 4$ (False). So, it shades away from $O(0, 0)$.</div>
+          <div class="guide-chain-line">&bull; The inequality $y \ge 0$ represents the region on and above the $X$-axis.</div>
+          <p class="guide-answer">Conclusion: The common shaded region is the unbounded region in the first quadrant below/right of the line $2x - y = 4$, with vertex $(2, 0)$.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-3b"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.c -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">c.</span><div>$x + y \le 1, \; x - y \ge 1$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution:</div>
+          <p>Given inequalities: $x + y \le 1$ and $x - y \ge 1$.</p>
+          <div class="guide-chain-line">Boundary equations: $x + y = 1 \;\dots\text{(i)}$ and $x - y = 1 \;\dots\text{(ii)}$</div>
+          <div class="guide-table-row">
+            <table class="guide-table"><tr><th colspan="3">Line (i): $x+y=1$</th></tr><tr><th>$x$</th><td>$0$</td><td>$1$</td></tr><tr><th>$y$</th><td>$1$</td><td>$0$</td></tr></table>
+            <table class="guide-table"><tr><th colspan="3">Line (ii): $x-y=1$</th></tr><tr><th>$x$</th><td>$1$</td><td>$0$</td></tr><tr><th>$y$</th><td>$0$</td><td>$-1$</td></tr></table>
+          </div>
+          <div class="guide-chain-line">&bull; Testing $O(0, 0)$ in $x + y \le 1 \implies 0 \le 1$ (True: shades toward origin).</div>
+          <div class="guide-chain-line">&bull; Testing $O(0, 0)$ in $x - y \ge 1 \implies 0 \ge 1$ (False: shades away from origin).</div>
+          <p class="guide-answer">Conclusion: The common shaded region is the unbounded wedge-shaped region to the right of their intersection point $A(1, 0)$.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-3c"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.d -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">d.</span><div>$3x + 4y \le 12, \; 2x - y \le 0, \; x - y \le 2, \; x \ge 0 \text{ and } y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution:</div>
+          <div class="guide-chain-line">Boundary equations: $3x + 4y = 12 \;\dots\text{(i)}$, $2x - y = 0 \;\dots\text{(ii)}$, $x - y = 2 \;\dots\text{(iii)}$</div>
+          <div class="guide-table-row">
+            <table class="guide-table"><tr><th colspan="3">Line (i)</th></tr><tr><th>$x$</th><td>$0$</td><td>$4$</td></tr><tr><th>$y$</th><td>$3$</td><td>$0$</td></tr></table>
+            <table class="guide-table"><tr><th colspan="3">Line (ii)</th></tr><tr><th>$x$</th><td>$0$</td><td>$2$</td></tr><tr><th>$y$</th><td>$0$</td><td>$4$</td></tr></table>
+            <table class="guide-table"><tr><th colspan="3">Line (iii)</th></tr><tr><th>$x$</th><td>$2$</td><td>$0$</td></tr><tr><th>$y$</th><td>$0$</td><td>$-2$</td></tr></table>
+          </div>
+          <div class="guide-chain-line">&bull; For $3x + 4y \le 12$: $0 \le 12$ (True $\rightarrow$ toward origin).</div>
+          <div class="guide-chain-line">&bull; For $2x - y \le 0$: testing $(0, 2)$ gives $-2 \le 0$ (True $\rightarrow$ above/left of $y = 2x$).</div>
+          <div class="guide-chain-line">&bull; For $x - y \le 2$: $0 \le 2$ (True $\rightarrow$ above/left of $x - y = 2$, automatically satisfied in the upper-left first-quadrant wedge).</div>
+          <div class="guide-chain-line">&bull; $x \ge 0, y \ge 0$: first quadrant.</div>
+          <p class="guide-answer">Conclusion: Solving (i) and (ii): $3x + 4(2x) = 12 \implies x = \dfrac{12}{11}, y = \dfrac{24}{11}$. The feasible region is triangle $OBC$ with vertices $O(0, 0)$, $B\left(\dfrac{12}{11}, \dfrac{24}{11}\right)$, and $C(0, 3)$.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-3d"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.e -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">e.</span><div>$2x + 3y \le 6, \; 3x - y \le 0, \; x \ge 0 \text{ and } y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution:</div>
+          <div class="guide-chain-line">Boundary equations: $2x + 3y = 6 \;\dots\text{(i)}$ and $3x - y = 0 \;\dots\text{(ii)}$</div>
+          <div class="guide-table-row">
+            <table class="guide-table"><tr><th colspan="3">Line (i): $2x+3y=6$</th></tr><tr><th>$x$</th><td>$0$</td><td>$3$</td></tr><tr><th>$y$</th><td>$2$</td><td>$0$</td></tr></table>
+            <table class="guide-table"><tr><th colspan="3">Line (ii): $3x-y=0$</th></tr><tr><th>$x$</th><td>$0$</td><td>$1$</td></tr><tr><th>$y$</th><td>$0$</td><td>$3$</td></tr></table>
+          </div>
+          <div class="guide-chain-line">&bull; For $2x + 3y \le 6$: $0 \le 6$ (True $\rightarrow$ toward origin).</div>
+          <div class="guide-chain-line">&bull; For $3x - y \le 0$: testing $(0, 2)$ gives $-2 \le 0$ (True $\rightarrow$ above/left of $y = 3x$).</div>
+          <div class="guide-chain-line">&bull; $x \ge 0, y \ge 0$: first quadrant.</div>
+          <p class="guide-answer">Conclusion: Solving (i) and (ii): $2x + 3(3x) = 6 \implies x = \dfrac{6}{11}, y = \dfrac{18}{11}$. The feasible region is triangle $OBC$ with vertices $O(0, 0)$, $B\left(\dfrac{6}{11}, \dfrac{18}{11}\right)$, and $C(0, 2)$.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-3e"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.f -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">f.</span><div>$x + y \le 2, \; 2x - 3y \le 6, \; x \ge 0 \text{ and } y \le 2$</div></div>
+    <div class="guide-solution">
+      <div class="guide-lp-row">
+        <div class="guide-lp-text">
+          <div class="guide-solution-heading">Solution:</div>
+          <div class="guide-chain-line">Boundary equations: $x + y = 2 \;\dots\text{(i)}$, $2x - 3y = 6 \;\dots\text{(ii)}$, $x = 0$, $y = 2$</div>
+          <div class="guide-table-row">
+            <table class="guide-table"><tr><th colspan="3">Line (i): $x+y=2$</th></tr><tr><th>$x$</th><td>$0$</td><td>$2$</td></tr><tr><th>$y$</th><td>$2$</td><td>$0$</td></tr></table>
+            <table class="guide-table"><tr><th colspan="3">Line (ii): $2x-3y=6$</th></tr><tr><th>$x$</th><td>$3$</td><td>$0$</td></tr><tr><th>$y$</th><td>$0$</td><td>$-2$</td></tr></table>
+          </div>
+          <div class="guide-chain-line">&bull; For $x + y \le 2$: $0 \le 2$ (True $\rightarrow$ below/left of line (i)).</div>
+          <div class="guide-chain-line">&bull; For $2x - 3y \le 6$: $0 \le 6$ (True $\rightarrow$ above/left of line (ii)).</div>
+          <div class="guide-chain-line">&bull; $x \ge 0$: right of $Y$-axis; $y \le 2$: on and below $y = 2$.</div>
+          <p class="guide-answer">Conclusion: Solving (i) and (ii): $2(2 - y) - 3y = 6 \implies y = -0.4, x = 2.4$. The common feasible region is triangle $ABC$ with vertices $A(0, -2)$, $B(2.4, -0.4)$, and $C(0, 2)$.</p>
+        </div>
+        <div class="guide-lp-graph" id="graph-3f"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Question 4 -->
+<section class="guide-question" id="q4">
+  <div class="guide-q-head"><span class="guide-q-num">4.</span><div class="guide-q-text">Find the inequalities represented by the shaded region from the given graphs:</div></div>
+
+  <!-- 4.a -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">a.</span><div>Graph 4(a)</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>From the given graph, the solid boundary line passes through the $X$-intercept $A(2, 0)$ and $Y$-intercept $B(0, 3)$ (and also passes through $(4, -3)$).</p>
+      <div class="guide-chain-line">The equation of the boundary line is: $\dfrac{x}{2} + \dfrac{y}{3} = 1 \implies 3x + 2y = 6$</div>
+      <p>Taking $O(0, 0)$ inside the shaded region as a test point: $3(0) + 2(0) = 0 \le 6$ (True).</p>
+      <p class="guide-answer">Therefore, the required inequality is $3x + 2y \le 6$.</p>
+    </div>
+  </div>
+
+  <!-- 4.b -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">b.</span><div>Graph 4(b)</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>From the given graph, there are two solid boundary lines:</p>
+      <div class="guide-chain-line"><strong>Line 1:</strong> Passes through $(0, 0)$ and $(1, 1)$ (also $(-1, -1)$). Equation: $y = x \implies x - y = 0$.</div>
+      <div class="guide-chain-line">Testing $(2, -2)$ in the shaded region: $2 - (-2) = 4 \ge 0$ (True) $\implies x - y \ge 0$.</div>
+      <div class="guide-chain-line" style="margin-top:0.5rem;"><strong>Line 2:</strong> Passes through $(2, 0)$ and $(-1, 1)$. Slope $m = \dfrac{1 - 0}{-1 - 2} = -\dfrac{1}{3}$. Equation: $y - 0 = -\dfrac{1}{3}(x - 2) \implies x + 3y = 2$.</div>
+      <div class="guide-chain-line">Testing $(0, -1)$ inside the shaded region: $0 + 3(-1) = -3 \le 2$ (True) $\implies x + 3y \le 2$.</div>
+      <p class="guide-answer">Therefore, the required inequalities are $x - y \ge 0$ and $x + 3y \le 2$.</p>
+    </div>
+  </div>
+
+  <!-- 4.c -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">c.</span><div>Graph 4(c)</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>From the given graph, there are two solid boundary lines intersecting at $(-1, -1)$:</p>
+      <div class="guide-chain-line"><strong>Line 1 (steeper line):</strong> Passes through $(0, 1)$ and $(-1, -1)$. Slope $m = \dfrac{1 - (-1)}{0 - (-1)} = 2$. Equation: $y = 2x + 1 \implies 2x - y = -1$.</div>
+      <div class="guide-chain-line">Testing $(2, 2)$ inside the shaded region: $2(2) - 2 = 2 \ge -1$ (True) $\implies 2x - y \ge -1$.</div>
+      <div class="guide-chain-line" style="margin-top:0.5rem;"><strong>Line 2 (flatter line):</strong> Passes through $(2, 0)$ and $(-1, -1)$. Slope $m = \dfrac{0 - (-1)}{2 - (-1)} = \dfrac{1}{3}$. Equation: $y - 0 = \dfrac{1}{3}(x - 2) \implies x - 3y = 2$.</div>
+      <div class="guide-chain-line">Testing $(2, 2)$ inside the shaded region: $2 - 3(2) = -4 \le 2$ (True) $\implies x - 3y \le 2$.</div>
+      <p class="guide-answer">Therefore, the required inequalities are $2x - y \ge -1$ and $x - 3y \le 2$.</p>
+    </div>
+  </div>
+
+  <!-- 4.d -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">d.</span><div>Graph 4(d)</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>The shaded region is a triangle in the first quadrant bounded by the $X$-axis, $Y$-axis, and two slanted lines:</p>
+      <div class="guide-chain-line">&bull; <strong>Axes boundaries:</strong> $x \ge 0$ and $y \ge 0$.</div>
+      <div class="guide-chain-line">&bull; <strong>Line 1:</strong> Passes through $(4, 0)$ and $(0, 3) \implies \dfrac{x}{4} + \dfrac{y}{3} = 1 \implies 3x + 4y = 12$. Testing $(1, 1)$: $3(1) + 4(1) = 7 \le 12 \implies 3x + 4y \le 12$.</div>
+      <div class="guide-chain-line">&bull; <strong>Line 2:</strong> Passes through $(-1, 0)$ and $(0, 2) \implies \dfrac{x}{-1} + \dfrac{y}{2} = 1 \implies 2x - y = -2$. Testing $(1, 1)$: $2(1) - 1 = 1 \ge -2 \implies 2x - y \ge -2$.</div>
+      <p class="guide-answer">Therefore, the required inequalities are $3x + 4y \le 12, \; 2x - y \ge -2, \; x \ge 0$ and $y \ge 0$.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Question 5 -->
+<section class="guide-question" id="q5">
+  <div class="guide-q-head"><span class="guide-q-num">5.</span><div class="guide-q-text">Find the maximum and minimum value of the given condition:</div></div>
+
+  <!-- 5.a -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">a.</span><div>Objective Function: $Z = 3x + 2y$, subject to $x + y \ge 6, \; x - y \le 4, \; x \ge 0, \; y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution: Here,</div>
+      <p>The boundary equations are $x + y = 6 \;\dots\text{(i)}$ and $x - y = 4 \;\dots\text{(ii)}$, along with $x \ge 0, y \ge 0$.</p>
+      <div class="guide-chain-line">&bull; Line (i) passes through $(0, 6)$ and $(6, 0)$; testing $(0,0) \implies 0 \ge 6$ (False $\rightarrow$ shades away from origin).</div>
+      <div class="guide-chain-line">&bull; Line (ii) passes through $(4, 0)$ and $(0, -4)$; testing $(0,0) \implies 0 \le 4$ (True $\rightarrow$ shades toward origin).</div>
+      <div class="guide-chain-line">&bull; Solving (i) and (ii): $(x + y) + (x - y) = 6 + 4 \implies 2x = 10 \implies x = 5, y = 1$.</div>
+      <p>The common feasible region is an <strong>unbounded region</strong> in the first quadrant with corner points $A(6, 0)$, $B(5, 1)$, and $C(0, 6)$.</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <tr><th>Vertex</th><th>$Z = 3x + 2y$</th><th>Value of $Z$</th></tr>
+        <tr><td>$A(6, 0)$</td><td>$3(6) + 2(0)$</td><td>$18$</td></tr>
+        <tr><td>$B(5, 1)$</td><td>$3(5) + 2(1)$</td><td>$17$</td></tr>
+        <tr><td>$C(0, 6)$</td><td>$3(0) + 2(6)$</td><td>$12$</td></tr>
+      </table></div>
+      <p>Since the feasible region is unbounded in the first quadrant, $Z$ can increase infinitely (no finite maximum exists; at the extreme corner $A(6,0)$ it is $18$). Checking $3x + 2y &lt; 12$ shows no overlap with the feasible region.</p>
+      <p class="guide-answer">Therefore, the minimum value of $Z$ is $12$ at $C(0, 6)$, and there is no maximum value (unbounded).</p>
+    </div>
+  </div>
+
+  <!-- 5.b -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">b.</span><div>Objective Function: $P(x, y) = 3x + 5y$, subject to $x + y \le 6, \; x - y \ge 2, \; x \ge 0, \; y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>Boundary equations: $x + y = 6 \;\dots\text{(i)}$ and $x - y = 2 \;\dots\text{(ii)}$, with $x \ge 0, y \ge 0$.</p>
+      <div class="guide-chain-line">&bull; Line (i) passes through $(0, 6)$ and $(6, 0)$; $0 \le 6$ (True $\rightarrow$ toward origin).</div>
+      <div class="guide-chain-line">&bull; Line (ii) passes through $(2, 0)$ and $(0, -2)$; $0 \ge 2$ (False $\rightarrow$ away from origin).</div>
+      <div class="guide-chain-line">&bull; Solving (i) and (ii): $2x = 8 \implies x = 4, y = 2$.</div>
+      <p>The common feasible region is the bounded triangle $ABC$ with vertices $A(2, 0)$, $B(6, 0)$, and $C(4, 2)$.</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <tr><th>Vertex</th><th>$P(x, y) = 3x + 5y$</th><th>Value of $P$</th></tr>
+        <tr><td>$A(2, 0)$</td><td>$3(2) + 5(0)$</td><td>$6$</td></tr>
+        <tr><td>$B(6, 0)$</td><td>$3(6) + 5(0)$</td><td>$18$</td></tr>
+        <tr><td>$C(4, 2)$</td><td>$3(4) + 5(2)$</td><td>$22$</td></tr>
+      </table></div>
+      <p class="guide-answer">Therefore, the maximum value of $P$ is $22$ at $C(4, 2)$, and the minimum value is $6$ at $A(2, 0)$.</p>
+    </div>
+  </div>
+
+  <!-- 5.c -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">c.</span><div>Objective Function: $Z = 3x + 5y$, subject to $x - 2y \le 1, \; x + y \le 4, \; x \ge 0, \; y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>Boundary equations: $x - 2y = 1 \;\dots\text{(i)}$ and $x + y = 4 \;\dots\text{(ii)}$, with $x \ge 0, y \ge 0$.</p>
+      <div class="guide-chain-line">&bull; Line (i) passes through $(1, 0)$ and $(3, 1)$; $0 \le 1$ (True $\rightarrow$ toward origin).</div>
+      <div class="guide-chain-line">&bull; Line (ii) passes through $(0, 4)$ and $(4, 0)$; $0 \le 4$ (True $\rightarrow$ toward origin).</div>
+      <div class="guide-chain-line">&bull; Solving (i) and (ii): $(x + y) - (x - 2y) = 4 - 1 \implies 3y = 3 \implies y = 1, x = 3$.</div>
+      <p>The common feasible region is the bounded quadrilateral $OABC$ with vertices $O(0, 0)$, $A(1, 0)$, $B(3, 1)$, and $C(0, 4)$.</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <tr><th>Vertex</th><th>$Z = 3x + 5y$</th><th>Value of $Z$</th></tr>
+        <tr><td>$O(0, 0)$</td><td>$3(0) + 5(0)$</td><td>$0$</td></tr>
+        <tr><td>$A(1, 0)$</td><td>$3(1) + 5(0)$</td><td>$3$</td></tr>
+        <tr><td>$B(3, 1)$</td><td>$3(3) + 5(1)$</td><td>$14$</td></tr>
+        <tr><td>$C(0, 4)$</td><td>$3(0) + 5(4)$</td><td>$20$</td></tr>
+      </table></div>
+      <p class="guide-answer">Therefore, the maximum value of $Z$ is $20$ at $C(0, 4)$, and the minimum value is $0$ at $O(0, 0)$.</p>
+    </div>
+  </div>
+
+  <!-- 5.d -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">d.</span><div>Objective Function: $F = 3x + 2y$, subject to $x - 2y \le 2, \; x + 2y \le 8, \; x \ge 0, \; y \ge 0$</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>Boundary equations: $x - 2y = 2 \;\dots\text{(i)}$ and $x + 2y = 8 \;\dots\text{(ii)}$, with $x \ge 0, y \ge 0$.</p>
+      <div class="guide-chain-line">&bull; Line (i) passes through $(2, 0)$ and $(0, -1)$; $0 \le 2$ (True $\rightarrow$ toward origin).</div>
+      <div class="guide-chain-line">&bull; Line (ii) passes through $(0, 4)$ and $(8, 0)$; $0 \le 8$ (True $\rightarrow$ toward origin).</div>
+      <div class="guide-chain-line">&bull; Solving (i) and (ii): $2x = 10 \implies x = 5, y = 1.5$.</div>
+      <p>The common feasible region is the bounded quadrilateral $OABC$ with vertices $O(0, 0)$, $A(2, 0)$, $B(5, 1.5)$, and $C(0, 4)$.</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <tr><th>Vertex</th><th>$F = 3x + 2y$</th><th>Value of $F$</th></tr>
+        <tr><td>$O(0, 0)$</td><td>$3(0) + 2(0)$</td><td>$0$</td></tr>
+        <tr><td>$A(2, 0)$</td><td>$3(2) + 2(0)$</td><td>$6$</td></tr>
+        <tr><td>$B(5, 1.5)$</td><td>$3(5) + 2(1.5)$</td><td>$18$</td></tr>
+        <tr><td>$C(0, 4)$</td><td>$3(0) + 2(4)$</td><td>$8$</td></tr>
+      </table></div>
+      <p class="guide-answer">Therefore, the maximum value of $F$ is $18$ at $B(5, 1.5)$, and the minimum value is $0$ at $O(0, 0)$.</p>
+    </div>
+  </div>
+
+  <!-- 5.e -->
+  <div class="guide-sub-part">
+    <div class="guide-sub-stem"><span class="guide-sub-label">e.</span><div>Objective Function: $F(x, y) = 2x + y$, subject to $x + 2y \le 10, \; x + y \ge 1, \; y \le 4$ (with $x \ge 0, y \ge 0$)</div></div>
+    <div class="guide-solution">
+      <div class="guide-solution-heading">Solution:</div>
+      <p>Boundary equations: $x + 2y = 10 \;\dots\text{(i)}$, $x + y = 1 \;\dots\text{(ii)}$, and $y = 4 \;\dots\text{(iii)}$, with $x \ge 0, y \ge 0$.</p>
+      <div class="guide-chain-line">&bull; Line (i) passes through $(0, 5)$ and $(10, 0)$; $0 \le 10$ (True $\rightarrow$ below/left).</div>
+      <div class="guide-chain-line">&bull; Line (ii) passes through $(0, 1)$ and $(1, 0)$; $0 \ge 1$ (False $\rightarrow$ above/right).</div>
+      <div class="guide-chain-line">&bull; Line (iii) is the horizontal line $y = 4$; $0 \le 4$ (True $\rightarrow$ below $y = 4$).</div>
+      <div class="guide-chain-line">&bull; Intersection of $y = 4$ and $x + 2y = 10$: $x + 8 = 10 \implies x = 2 \implies C(2, 4)$.</div>
+      <p>The common feasible region is the bounded pentagon $ABCDE$ with vertices $A(1, 0)$, $B(10, 0)$, $C(2, 4)$, $D(0, 4)$, and $E(0, 1)$.</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <tr><th>Vertex</th><th>$F(x, y) = 2x + y$</th><th>Value of $F$</th></tr>
+        <tr><td>$A(1, 0)$</td><td>$2(1) + 0$</td><td>$2$</td></tr>
+        <tr><td>$B(10, 0)$</td><td>$2(10) + 0$</td><td>$20$</td></tr>
+        <tr><td>$C(2, 4)$</td><td>$2(2) + 4$</td><td>$8$</td></tr>
+        <tr><td>$D(0, 4)$</td><td>$2(0) + 4$</td><td>$4$</td></tr>
+        <tr><td>$E(0, 1)$</td><td>$2(0) + 1$</td><td>$1$</td></tr>
+      </table></div>
+      <p class="guide-answer">Therefore, the maximum value of $F$ is $20$ at $B(10, 0)$, and the minimum value is $1$ at $E(0, 1)$.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Question 6 -->
+<section class="guide-question" id="q6">
+  <div class="guide-q-head"><span class="guide-q-num">6.</span><div class="guide-q-text">Find the four inequalities represented by the shaded part from the given graph, and find the maximum and minimum values of $F(x, y) = 20x + 30y$:</div></div>
+  <div class="guide-solution">
+    <div class="guide-solution-heading">Solution:</div>
+    <p>From the given graph, the shaded feasible region is the quadrilateral $OABC$ with vertices $O(0, 0)$, $A(3, 0)$, $B(5, 3)$, and $C(0, 6)$.</p>
+
+    <p><strong>Part 1: Finding the four inequalities</strong></p>
+    <div class="guide-chain-line">1. Since the shaded region lies on and to the right of the $Y$-axis: $x \ge 0$</div>
+    <div class="guide-chain-line">2. Since the shaded region lies on and above the $X$-axis: $y \ge 0$</div>
+    <div class="guide-chain-line">3. <strong>Boundary line $AB$</strong> passes through $A(3, 0)$ and $B(5, 3)$: Slope $(m) = \dfrac{3 - 0}{5 - 3} = \dfrac{3}{2}$</div>
+    <div class="guide-chain-line">Equation: $y - 0 = \dfrac{3}{2}(x - 3) \implies 2y = 3x - 9 \implies 3x - 2y = 9$</div>
+    <div class="guide-chain-line">Substituting test point $O(0, 0)$ inside the shaded region: $3(0) - 2(0) = 0 \le 9$ (True). Thus, the third inequality is: $3x - 2y \le 9$.</div>
+    <div class="guide-chain-line">4. <strong>Boundary line $BC$</strong> passes through $B(5, 3)$ and $C(0, 6)$: Slope $(m) = \dfrac{6 - 3}{0 - 5} = -\dfrac{3}{5}$</div>
+    <div class="guide-chain-line">Equation: $y - 6 = -\dfrac{3}{5}(x - 0) \implies 5y - 30 = -3x \implies 3x + 5y = 30$</div>
+    <div class="guide-chain-line">Substituting test point $O(0, 0)$ inside the shaded region: $3(0) + 5(0) = 0 \le 30$ (True). Thus, the fourth inequality is: $3x + 5y \le 30$.</div>
+
+    <p style="margin-top:0.85rem;"><strong>Part 2: Finding maximum and minimum values of $F(x, y) = 20x + 30y$</strong></p>
+    <p>Substituting the coordinates of vertices $O(0, 0)$, $A(3, 0)$, $B(5, 3)$, and $C(0, 6)$ into $F(x, y) = 20x + 30y$:</p>
+    <div class="guide-table-wrap"><table class="guide-table">
+      <tr><th>Vertex</th><th>$F(x, y) = 20x + 30y$</th><th>Value of $F$</th></tr>
+      <tr><td>$O(0, 0)$</td><td>$20(0) + 30(0)$</td><td>$0$</td></tr>
+      <tr><td>$A(3, 0)$</td><td>$20(3) + 30(0)$</td><td>$60$</td></tr>
+      <tr><td>$B(5, 3)$</td><td>$20(5) + 30(3) = 100 + 90$</td><td>$190$</td></tr>
+      <tr><td>$C(0, 6)$</td><td>$20(0) + 30(6)$</td><td>$180$</td></tr>
+    </table></div>
+    <div class="guide-answer">
+      1. The four required inequalities are: $x \ge 0, \; y \ge 0, \; 3x - 2y \le 9$ and $3x + 5y \le 30$.<br />
+      2. The maximum value of $F$ is $190$ at $B(5, 3)$, and the minimum value is $0$ at $O(0, 0)$.
+    </div>
+  </div>
+</section>
+
+                </div>
+                <div class="guide-bottom-nav">
+                    <a href="exercise-2-3.html" class="guide-btn">&larr; Previous: Exercise 2.3</a>
+                    <a href="index.html" class="guide-btn">All Units</a>
+                    <a href="../question-bank/opt-math/index.html" class="guide-btn guide-btn-primary">Practice SEE 55 Sets &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="../../../index.html" class="logo">
+                        <img src="../../../assets/images/logo.png" alt="LearnNepal" />
+                        LearnNepal
+                    </a>
+                    <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
+                    <div class="footer-social">
+                        <a href="https://www.youtube.com/@OfficialLearnNepal" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.13c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.46z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                        </a>
+                        <a href="mailto:hello@learnnepal.com" aria-label="Email" class="social-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="footer-heading">Class 8 &amp; 10</h5>
+                    <ul class="footer-links">
+                        <li><a href="../../../pages/class-8/social/index.html">Class 8 Social Studies</a></li>
+                        <li><a href="../../../pages/class-10/social/index.html">Class 10 Social Studies</a></li>
+                        <li><a href="../../../pages/class-10/economics/index.html">Class 10 Economics</a></li>
+                        <li><a href="../../../pages/class-10/opt-math/index.html">Class 10 Opt. Math</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="footer-heading">Class 11</h5>
+                    <ul class="footer-links">
+                        <li><a href="../../../pages/class-11/english.html">English</a></li>
+                        <li><a href="../../../pages/class-11/nepali.html">Nepali</a></li>
+                        <li><a href="../../../pages/class-11/computer/c11_computer_syllabus.html">Computer Science</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="footer-heading">Class 12</h5>
+                    <ul class="footer-links">
+                        <li><a href="../../../pages/class-12/english/c12_english_syllabus.html">English</a></li>
+                        <li><a href="../../../pages/class-12/nepali.html">Nepali</a></li>
+                        <li><a href="../../../pages/class-12/computer/c12_computer_syllabus.html">Computer Science</a></li>
+                        <li><a href="../../../pages/question-bank/index.html">Question Bank</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="footer-heading">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="../../../pages/courses.html">All Courses</a></li>
+                        <li><a href="../../../pages/videos/index.html">Video Lessons (YT)</a></li>
+                        <li><a href="../../../about.html">About Us</a></li>
+                        <li><a href="../../../contact.html">Contact</a></li>
+                        <li><a href="../../../privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 LearnNepal &mdash; Free digital study resources for NEB &amp; SEE students</p>
+                <div class="footer-bottom-links">
+                    <a href="../../../privacy.html">Privacy</a>
+                    <span>&bull;</span>
+                    <a href="../../../contact.html">Contact</a>
+                    <span>&bull;</span>
+                    <a href="../../../about.html">About</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script src="../../../scripts/app.js"></script>
+<script src="../../../scripts/search.js"></script>
+<script src="../../../scripts/transitions.js"></script>
+<script src="opt-math-guide.js"></script>
+<script>
+(function () {
+  function renderGraph(containerId, config) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+
+    var size = 310;
+    var min = config.min !== undefined ? config.min : -5;
+    var max = config.max !== undefined ? config.max : 5;
+    var range = max - min;
+    var scale = size / range;
+
+    var toPxX = function (x) { return (x - min) * scale; };
+    var toPxY = function (y) { return (max - y) * scale; };
+
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+    svg.setAttribute("class", "guide-lp-svg");
+
+    for (var g = Math.ceil(min); g <= Math.floor(max); g++) {
+      var vx = toPxX(g);
+      var hy = toPxY(g);
+
+      var vLine = document.createElementNS(ns, "line");
+      vLine.setAttribute("x1", vx); vLine.setAttribute("y1", 0);
+      vLine.setAttribute("x2", vx); vLine.setAttribute("y2", size);
+      vLine.setAttribute("stroke", "#e2e8f0");
+      vLine.setAttribute("stroke-width", "1");
+      svg.appendChild(vLine);
+
+      var hLine = document.createElementNS(ns, "line");
+      hLine.setAttribute("x1", 0); hLine.setAttribute("y1", hy);
+      hLine.setAttribute("x2", size); hLine.setAttribute("y2", hy);
+      hLine.setAttribute("stroke", "#e2e8f0");
+      hLine.setAttribute("stroke-width", "1");
+      svg.appendChild(hLine);
+    }
+
+    if (config.shadePoly && config.shadePoly.length >= 3) {
+      var poly = document.createElementNS(ns, "polygon");
+      var pts = config.shadePoly.map(function (p) { return toPxX(p[0]) + "," + toPxY(p[1]); }).join(" ");
+      poly.setAttribute("points", pts);
+      poly.setAttribute("fill", "rgba(0, 74, 117, 0.2)");
+      poly.setAttribute("stroke", "none");
+      svg.appendChild(poly);
+    }
+
+    var xAxisY = toPxY(0);
+    var yAxisX = toPxX(0);
+
+    var xAxis = document.createElementNS(ns, "line");
+    xAxis.setAttribute("x1", 0); xAxis.setAttribute("y1", xAxisY);
+    xAxis.setAttribute("x2", size); xAxis.setAttribute("y2", xAxisY);
+    xAxis.setAttribute("stroke", "#0f172a");
+    xAxis.setAttribute("stroke-width", "1.6");
+    svg.appendChild(xAxis);
+
+    var yAxis = document.createElementNS(ns, "line");
+    yAxis.setAttribute("x1", yAxisX); yAxis.setAttribute("y1", 0);
+    yAxis.setAttribute("x2", yAxisX); yAxis.setAttribute("y2", size);
+    yAxis.setAttribute("stroke", "#0f172a");
+    yAxis.setAttribute("stroke-width", "1.6");
+    svg.appendChild(yAxis);
+
+    var step = config.step || 1;
+    for (var t = Math.ceil(min); t <= Math.floor(max); t += step) {
+      if (t === 0) continue;
+      var tx = document.createElementNS(ns, "text");
+      tx.setAttribute("x", toPxX(t));
+      tx.setAttribute("y", Math.min(Math.max(xAxisY + 13, 13), size - 4));
+      tx.setAttribute("font-size", "9.5");
+      tx.setAttribute("text-anchor", "middle");
+      tx.setAttribute("fill", "#334155");
+      tx.textContent = t;
+      svg.appendChild(tx);
+
+      var ty = document.createElementNS(ns, "text");
+      ty.setAttribute("x", Math.min(Math.max(yAxisX - 6, 14), size - 6));
+      ty.setAttribute("y", toPxY(t) + 3);
+      ty.setAttribute("font-size", "9.5");
+      ty.setAttribute("text-anchor", "end");
+      ty.setAttribute("fill", "#334155");
+      ty.textContent = t;
+      svg.appendChild(ty);
+    }
+
+    var lblX = document.createElementNS(ns, "text");
+    lblX.setAttribute("x", size - 12); lblX.setAttribute("y", xAxisY - 6);
+    lblX.setAttribute("font-size", "11"); lblX.setAttribute("font-weight", "bold");
+    lblX.textContent = "X";
+    svg.appendChild(lblX);
+
+    var lblY = document.createElementNS(ns, "text");
+    lblY.setAttribute("x", yAxisX + 7); lblY.setAttribute("y", 13);
+    lblY.setAttribute("font-size", "11"); lblY.setAttribute("font-weight", "bold");
+    lblY.textContent = "Y";
+    svg.appendChild(lblY);
+
+    var lblO = document.createElementNS(ns, "text");
+    lblO.setAttribute("x", yAxisX - 11); lblO.setAttribute("y", xAxisY + 12);
+    lblO.setAttribute("font-size", "10"); lblO.setAttribute("font-weight", "bold");
+    lblO.textContent = "O";
+    svg.appendChild(lblO);
+
+    (config.lines || []).forEach(function (ln) {
+      var a = ln.abc[0], b = ln.abc[1], c = ln.abc[2];
+      var pts = [];
+      if (Math.abs(b) > 1e-9) {
+        var yAtMin = (c - a * min) / b;
+        var yAtMax = (c - a * max) / b;
+        if (yAtMin >= min - 1e-6 && yAtMin <= max + 1e-6) pts.push([min, yAtMin]);
+        if (yAtMax >= min - 1e-6 && yAtMax <= max + 1e-6) pts.push([max, yAtMax]);
+      }
+      if (Math.abs(a) > 1e-9) {
+        var xAtMin = (c - b * min) / a;
+        var xAtMax = (c - b * max) / a;
+        if (xAtMin > min + 1e-6 && xAtMin < max - 1e-6) pts.push([xAtMin, min]);
+        if (xAtMax > min + 1e-6 && xAtMax < max - 1e-6) pts.push([xAtMax, max]);
+      }
+      if (pts.length >= 2) {
+        var lineEl = document.createElementNS(ns, "line");
+        lineEl.setAttribute("x1", toPxX(pts[0][0]));
+        lineEl.setAttribute("y1", toPxY(pts[0][1]));
+        lineEl.setAttribute("x2", toPxX(pts[1][0]));
+        lineEl.setAttribute("y2", toPxY(pts[1][1]));
+        lineEl.setAttribute("stroke", ln.color || "#b91c1c");
+        lineEl.setAttribute("stroke-width", "2.2");
+        if (ln.dashed) lineEl.setAttribute("stroke-dasharray", "5,4");
+        svg.appendChild(lineEl);
+      }
+    });
+
+    (config.points || []).forEach(function (pt) {
+      var circle = document.createElementNS(ns, "circle");
+      circle.setAttribute("cx", toPxX(pt.x));
+      circle.setAttribute("cy", toPxY(pt.y));
+      circle.setAttribute("r", "3.8");
+      circle.setAttribute("fill", pt.color || "#004A75");
+      svg.appendChild(circle);
+
+      if (pt.label) {
+        var txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", toPxX(pt.x) + (pt.dx !== undefined ? pt.dx : 6));
+        txt.setAttribute("y", toPxY(pt.y) + (pt.dy !== undefined ? pt.dy : -6));
+        txt.setAttribute("font-size", "10.5");
+        txt.setAttribute("font-weight", "bold");
+        txt.setAttribute("fill", "#0f172a");
+        txt.textContent = pt.label;
+        svg.appendChild(txt);
+      }
+    });
+
+    container.appendChild(svg);
+    if (config.caption) {
+      var cap = document.createElement("div");
+      cap.className = "guide-figure-caption";
+      cap.textContent = config.caption;
+      container.appendChild(cap);
+    }
+  }
+
+  renderGraph("graph-2a", {
+    min: -2, max: 6,
+    shadePoly: [[-2, 5], [5, -2], [6, -2], [6, 6], [-2, 6]],
+    lines: [{ abc: [1, 1, 3], color: "#b91c1c" }],
+    points: [{ x: 0, y: 3, label: "(0,3)" }, { x: 3, y: 0, label: "(3,0)" }],
+    caption: "Fig 2(a): x + y ≥ 3"
+  });
+
+  renderGraph("graph-2b", {
+    min: -5, max: 5,
+    shadePoly: [[-5, -5], [5, 5], [5, -5]],
+    lines: [{ abc: [1, -1, 0], color: "#b91c1c" }],
+    points: [{ x: 0, y: 0, label: "(0,0)", dx: 6, dy: 12 }, { x: 3, y: 3, label: "(3,3)" }],
+    caption: "Fig 2(b): x − y ≥ 0"
+  });
+
+  renderGraph("graph-2c", {
+    min: -3, max: 5,
+    shadePoly: [[-3, 4], [5, -4/3], [5, -3], [-3, -3]],
+    lines: [{ abc: [2, 3, 6], color: "#b91c1c" }],
+    points: [{ x: 0, y: 2, label: "(0,2)" }, { x: 3, y: 0, label: "(3,0)" }],
+    caption: "Fig 2(c): 2x + 3y ≤ 6"
+  });
+
+  renderGraph("graph-2d", {
+    min: -2, max: 6,
+    shadePoly: [[-2, 4.5], [6, -1.5], [6, 6], [-2, 6]],
+    lines: [{ abc: [3, 4, 12], color: "#b91c1c" }],
+    points: [{ x: 0, y: 3, label: "(0,3)" }, { x: 4, y: 0, label: "(4,0)" }],
+    caption: "Fig 2(d): 3x + 4y ≥ 12"
+  });
+
+  renderGraph("graph-2e", {
+    min: -3, max: 5,
+    shadePoly: [[-3, -3], [5, 1], [5, -3]],
+    lines: [{ abc: [1, -2, 3], color: "#b91c1c" }],
+    points: [{ x: 3, y: 0, label: "(3,0)", dy: -8 }, { x: 1, y: -1, label: "(1,-1)", dy: 13 }],
+    caption: "Fig 2(e): x − 2y ≥ 3"
+  });
+
+  renderGraph("graph-2f", {
+    min: -3, max: 5,
+    shadePoly: [[-2/3, -3], [14/3, 5], [5, 5], [5, -3]],
+    lines: [{ abc: [3, -2, 4], color: "#b91c1c" }],
+    points: [{ x: 0, y: -2, label: "(0,-2)", dx: 6, dy: 4 }, { x: 2, y: 1, label: "(2,1)", dx: 6, dy: 4 }],
+    caption: "Fig 2(f): 3x − 2y ≥ 4"
+  });
+
+  renderGraph("graph-3a", {
+    min: -2, max: 7,
+    shadePoly: [[0, 3], [7, -0.5], [7, -2], [0, -2]],
+    lines: [
+      { abc: [1, 2, 6], color: "#b91c1c" },
+      { abc: [1, 0, 0], color: "#004A75" }
+    ],
+    points: [{ x: 0, y: 3, label: "(0,3)" }, { x: 6, y: 0, label: "(6,0)" }],
+    caption: "Fig 3(a): x + 2y ≤ 6, x ≥ 0"
+  });
+
+  renderGraph("graph-3b", {
+    min: -2, max: 6,
+    shadePoly: [[2, 0], [5, 6], [6, 6], [6, 0]],
+    lines: [
+      { abc: [2, -1, 4], color: "#b91c1c" },
+      { abc: [0, 1, 0], color: "#004A75" }
+    ],
+    points: [{ x: 2, y: 0, label: "(2,0)", dx: -24, dy: -8 }, { x: 4, y: 4, label: "(4,4)", dx: -32, dy: -4 }],
+    caption: "Fig 3(b): 2x − y ≥ 4, y ≥ 0"
+  });
+
+  renderGraph("graph-3c", {
+    min: -3, max: 5,
+    shadePoly: [[1, 0], [5, -4], [5, 4]],
+    lines: [
+      { abc: [1, 1, 1], color: "#b91c1c" },
+      { abc: [1, -1, 1], color: "#004A75" }
+    ],
+    points: [{ x: 1, y: 0, label: "A(1,0)", dx: 6, dy: -6 }, { x: 0, y: 1, label: "(0,1)", dx: -28 }],
+    caption: "Fig 3(c): x + y ≤ 1, x − y ≥ 1"
+  });
+
+  renderGraph("graph-3d", {
+    min: -2, max: 5,
+    shadePoly: [[0, 0], [12/11, 24/11], [0, 3]],
+    lines: [
+      { abc: [3, 4, 12], color: "#b91c1c" },
+      { abc: [2, -1, 0], color: "#004A75" },
+      { abc: [1, -1, 2], color: "#047857" }
+    ],
+    points: [
+      { x: 0, y: 3, label: "C(0,3)", dx: 5, dy: -5 },
+      { x: 12/11, y: 24/11, label: "B(1.09,2.18)", dx: 6, dy: -4 },
+      { x: 4, y: 0, label: "(4,0)", dy: -6 }
+    ],
+    caption: "Fig 3(d): Feasible Triangle OBC"
+  });
+
+  renderGraph("graph-3e", {
+    min: -2, max: 5,
+    shadePoly: [[0, 0], [6/11, 18/11], [0, 2]],
+    lines: [
+      { abc: [2, 3, 6], color: "#b91c1c" },
+      { abc: [3, -1, 0], color: "#004A75" }
+    ],
+    points: [
+      { x: 0, y: 2, label: "C(0,2)", dx: 5, dy: -5 },
+      { x: 6/11, y: 18/11, label: "B(0.55,1.64)", dx: 6, dy: -4 },
+      { x: 3, y: 0, label: "(3,0)", dy: -6 }
+    ],
+    caption: "Fig 3(e): Feasible Triangle OBC"
+  });
+
+  renderGraph("graph-3f", {
+    min: -3, max: 5,
+    shadePoly: [[0, -2], [2.4, -0.4], [0, 2]],
+    lines: [
+      { abc: [1, 1, 2], color: "#b91c1c" },
+      { abc: [2, -3, 6], color: "#004A75" },
+      { abc: [0, 1, 2], color: "#047857" }
+    ],
+    points: [
+      { x: 0, y: 2, label: "C(0,2)", dx: 5, dy: -5 },
+      { x: 2.4, y: -0.4, label: "B(2.4,-0.4)", dx: 5, dy: 4 },
+      { x: 0, y: -2, label: "A(0,-2)", dx: 5, dy: 10 }
+    ],
+    caption: "Fig 3(f): Feasible Triangle ABC"
+  });
+})();
+</script>
+</body>
+</html>
