@@ -76,6 +76,12 @@
   margin-top: var(--space-2xs);
 }
 
+.hero-disclaimer {
+  margin-top: var(--space-md);
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+}
+
 /* Metrics / Trust Strip */
 .hero-metrics {
   display: grid;

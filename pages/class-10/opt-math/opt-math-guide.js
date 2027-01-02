@@ -6,16 +6,34 @@
   'use strict';
 
   var SCALE_KEY = 'ln_opt_math_guide_scale';
+  var LANG_KEY = 'ln_opt_math_guide_lang';
   var MIN_SCALE = 0.85;
   var MAX_SCALE = 1.32;
   var scale = 1;
+  var lang = 'both';
 
   try {
     var saved = parseFloat(localStorage.getItem(SCALE_KEY));
     if (!isNaN(saved) && saved >= MIN_SCALE && saved <= MAX_SCALE) {
       scale = saved;
     }
+    var savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang === 'both' || savedLang === 'en' || savedLang === 'ne') {
+      lang = savedLang;
+    }
   } catch (e) {}
+
+  function applyLang(nextLang) {
+    if (!document.body || !document.body.hasAttribute('data-lang')) return;
+    lang = nextLang || lang;
+    document.body.setAttribute('data-lang', lang);
+    document.querySelectorAll('.guide-lang-btn[data-set-lang]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+    });
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch (e) {}
+  }
 
   function applyScale() {
     var sheet = document.querySelector('.guide-sheet');
@@ -69,7 +87,14 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     applyScale();
+    applyLang();
     renderMath();
+
+    document.querySelectorAll('.guide-lang-btn[data-set-lang]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-set-lang'));
+      });
+    });
 
     // Reading Progress
     var progressBar = document.getElementById('reading-progress');
@@ -132,6 +157,45 @@
         }
       });
     });
+
+    // Collapsible desktop left rail (persists state across exercises)
+    var workspace = document.querySelector('.guide-workspace');
+    var rail = workspace ? workspace.querySelector('.guide-rail') : null;
+    if (workspace && rail) {
+      var RAIL_KEY = 'ln_opt_math_rail_collapsed';
+      var isCollapsed = false;
+      try { isCollapsed = localStorage.getItem(RAIL_KEY) === 'true'; } catch (e) {}
+
+      var collapseBtn = document.createElement('button');
+      collapseBtn.type = 'button';
+      collapseBtn.className = 'guide-rail-collapse-btn';
+      collapseBtn.setAttribute('aria-label', 'Hide panel');
+      collapseBtn.setAttribute('title', 'Hide panel');
+      collapseBtn.innerHTML = '<span>Chapters &amp; Tools</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 10 12 12 15 14"/></svg>';
+
+      var expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'guide-rail-expand-btn';
+      expandBtn.setAttribute('aria-label', 'Show panel');
+      expandBtn.setAttribute('title', 'Show panel');
+      expandBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="13 10 16 12 13 14"/></svg>';
+
+      rail.insertBefore(collapseBtn, rail.firstChild);
+      workspace.insertBefore(expandBtn, rail);
+
+      if (isCollapsed) {
+        workspace.classList.add('rail-collapsed');
+      }
+
+      collapseBtn.addEventListener('click', function () {
+        workspace.classList.add('rail-collapsed');
+        try { localStorage.setItem(RAIL_KEY, 'true'); } catch (e) {}
+      });
+      expandBtn.addEventListener('click', function () {
+        workspace.classList.remove('rail-collapsed');
+        try { localStorage.setItem(RAIL_KEY, 'false'); } catch (e) {}
+      });
+    }
   });
 
   window.LNOptMathGuide = { renderMath: renderMath };

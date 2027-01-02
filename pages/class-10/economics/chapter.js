@@ -157,6 +157,36 @@ document.addEventListener('DOMContentLoaded', function () {
       setSidebarOpen(!isOpen);
     });
 
+    // Inject unified desktop collapse/expand rail buttons (matches Math & Opt. Math rails)
+    let railCollapseBtn = sidebar.querySelector('.ln-rail-collapse-btn');
+    if (!railCollapseBtn) {
+      railCollapseBtn = document.createElement('button');
+      railCollapseBtn.type = 'button';
+      railCollapseBtn.className = 'ln-rail-collapse-btn';
+      railCollapseBtn.setAttribute('aria-label', 'Hide chapters panel');
+      railCollapseBtn.setAttribute('title', 'Hide chapters panel');
+      railCollapseBtn.innerHTML = '<span>Chapters</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 10 12 12 15 14"/></svg>';
+      sidebar.insertBefore(railCollapseBtn, sidebar.firstChild);
+    }
+
+    let railExpandBtn = docsLayout.querySelector('.ln-rail-expand-btn');
+    if (!railExpandBtn) {
+      railExpandBtn = document.createElement('button');
+      railExpandBtn.type = 'button';
+      railExpandBtn.className = 'ln-rail-expand-btn';
+      railExpandBtn.setAttribute('aria-label', 'Show chapters panel');
+      railExpandBtn.setAttribute('title', 'Show chapters panel');
+      railExpandBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="13 10 16 12 13 14"/></svg>';
+      docsLayout.insertBefore(railExpandBtn, sidebar);
+    }
+
+    railCollapseBtn.addEventListener('click', function () {
+      setSidebarOpen(false);
+    });
+    railExpandBtn.addEventListener('click', function () {
+      setSidebarOpen(true);
+    });
+
     if (overlay) {
       overlay.addEventListener('click', function () {
         setSidebarOpen(false);

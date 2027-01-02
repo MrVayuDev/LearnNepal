@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Question Bank &mdash; LearnNepal</title>
     <meta name="description"
-        content="Past board question banks and solved practice sets for Class 10 (SEE), Class 11, and Class 12 (NEB)." />
+        content="Past board question banks and solved practice sets for Class 8, Class 10 (SEE), and Class 12 (NEB)." />
     <link rel="icon" href="../../assets/images/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="../../assets/images/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="../../styles/question-bank.css" />
     <link rel="canonical" href="https://learnnepal.com/pages/question-bank/index.html" />
     <meta property="og:title" content="Question Bank &mdash; LearnNepal" />
-    <meta property="og:description" content="Past board question banks and solved practice sets for Class 10 (SEE), Class 11, and Class 12 (NEB)." />
+    <meta property="og:description" content="Past board question banks and solved practice sets for Class 8, Class 10 (SEE), and Class 12 (NEB)." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://learnnepal.com/pages/question-bank/index.html" />
     <meta property="og:site_name" content="LearnNepal" />
@@ -29,10 +29,12 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="../../index.html" class="logo">
-                <img src="../../assets/images/logo.png" alt="LearnNepal">
+                <img src="../../assets/images/logo.png" alt="LearnNepal" width="32" height="32">
                 LearnNepal
             </a>
 
@@ -45,7 +47,7 @@
             <nav class="nav-menu" aria-label="Main navigation">
                 <a href="../../index.html" class="nav-link">Home</a>
                 <a href="../../pages/courses.html" class="nav-link">Courses</a>
-                <a href="../../pages/question-bank/index.html" class="nav-link active">Question Bank</a>
+                <a href="../../pages/question-bank/index.html" class="nav-link active" aria-current="page">Question Bank</a>
                 <a href="../../about.html" class="nav-link">About</a>
 
                 <button type="button" class="search-trigger btn-search" aria-label="Search">
@@ -58,7 +60,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="qb-band qb-band-compact">
             <div class="qb-band-inner">
                 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -67,61 +69,117 @@
                     <span class="breadcrumb-current">Question Bank</span>
                 </nav>
                 <div class="qb-band-row">
-                    <h1 class="qb-band-title">Question Bank</h1>
-                    <span class="qb-band-meta">Class 10 (SEE) &middot; Class 11 &middot; Class 12 (NEB)</span>
+                    <div>
+                        <h1 class="qb-band-title">Question Bank</h1>
+                        <p class="qb-band-subtitle">Past board papers, 110 solved SEE math sets, interactive MCQs, and revision tools for Class 8, 10, and 12.</p>
+                    </div>
+                    <span class="qb-band-meta"><strong>8</strong> Ready &middot; <strong>4</strong> In Progress</span>
                 </div>
             </div>
         </section>
 
         <div class="qb-hub-main">
+            <!-- Dynamically populated if student has recent activity -->
+            <div id="qb-resume-slot" hidden></div>
+
             <div class="qb-dir-toolbar">
-                <div class="qb-seg-tabs" role="tablist" aria-label="Filter question banks by grade">
-                    <button type="button" class="qb-seg-tab active" data-filter="all">All</button>
-                    <button type="button" class="qb-seg-tab" data-filter="grade-10">Class 10 (SEE)</button>
-                    <button type="button" class="qb-seg-tab" data-filter="grade-12">Class 12 (NEB)</button>
-                    <button type="button" class="qb-seg-tab" data-filter="grade-11">Class 11</button>
+                <div class="qb-dir-controls-left">
+                    <div class="qb-seg-tabs" role="tablist" aria-label="Filter question banks by grade">
+                        <button type="button" class="qb-seg-tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+                        <button type="button" class="qb-seg-tab" role="tab" aria-selected="false" data-filter="grade-10">Class 10 (SEE)</button>
+                        <button type="button" class="qb-seg-tab" role="tab" aria-selected="false" data-filter="grade-12">Class 12 (NEB)</button>
+                        <button type="button" class="qb-seg-tab" role="tab" aria-selected="false" data-filter="grade-8">Class 8 (BLE)</button>
+                    </div>
+
+                    <button type="button" class="qb-ready-toggle" id="qb-ready-only" aria-pressed="false">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Ready only
+                    </button>
                 </div>
 
                 <div class="qb-dir-search">
-                    <span class="material-symbols-outlined">search</span>
-                    <input type="text" id="qb-hub-search-input" placeholder="Search subject..." aria-label="Filter question bank subjects" />
+                    <span class="qb-search-icon-el" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input type="search" id="qb-hub-search-input" placeholder="Search subject… (/)" aria-label="Filter question bank subjects" autocomplete="off" spellcheck="false" />
+                    <button type="button" class="qb-dir-clear" id="qb-hub-search-clear" aria-label="Clear search" hidden>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
                 </div>
             </div>
 
-            <!-- Grade 10 (SEE) -->
+            <div class="qb-dir-status-line" id="qb-hub-status" aria-live="polite"></div>
+
+            <!-- Grade 10 (SEE) — Most popular, shown first -->
             <section class="qb-grade-block" id="section-grade-10" data-grade="grade-10">
                 <div class="qb-grade-head">
-                    <h2>Class 10 (SEE)</h2>
+                    <div class="qb-grade-head-left">
+                        <h2>Class 10 (SEE)</h2>
+                        <span class="qb-grade-pill">4 subjects ready &middot; 75 Marks Theory</span>
+                    </div>
+                    <a class="qb-grade-link" href="../class-10/question-bank/index.html">Open Class 10 &rarr;</a>
                 </div>
                 <div class="qb-dir-grid">
-                    <a class="qb-dir-card" href="../class-10/question-bank/compulsory-math/index.html">
+                    <a class="qb-dir-card" href="../class-10/question-bank/compulsory-math/index.html" data-status="ready" data-math-key="cm" data-math-total="55">
+                        <span class="qb-dir-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">55 Sets &middot; 75 Marks &middot; Bilingual (NE / EN)</span>
                             <h3>Compulsory Mathematics</h3>
+                            <span class="qb-dir-meta">55 provincial &amp; model sets &middot; Bilingual (नेपाली / EN)</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip solved">55 Solved Sets</span>
+                                <span class="qb-tag-chip">75 Marks</span>
+                            </div>
+                            <div class="qb-dir-progress" hidden></div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-10/question-bank/opt-math/index.html">
+                    <a class="qb-dir-card" href="../class-10/question-bank/opt-math/index.html" data-status="ready" data-math-key="om" data-math-total="55">
+                        <span class="qb-dir-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">55 Sets &middot; 75 Marks &middot; Groups A&ndash;D</span>
                             <h3>Optional Mathematics</h3>
+                            <span class="qb-dir-meta">55 sets with KaTeX derivations &middot; Groups A&ndash;D</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip solved">55 Solved Sets</span>
+                                <span class="qb-tag-chip">75 Marks</span>
+                            </div>
+                            <div class="qb-dir-progress" hidden></div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-10/question-bank/english/index.html">
+                    <a class="qb-dir-card" href="../class-10/question-bank/english/index.html" data-status="ready" data-bm-key="class-10-english">
+                        <span class="qb-dir-icon tone-english" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">7 Provinces &middot; 75 Marks</span>
                             <h3>Compulsory English</h3>
+                            <span class="qb-dir-meta">7 provincial board papers (2081 BS) &middot; 70 questions</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip ready">7 Provinces</span>
+                                <span class="qb-tag-chip">Question Papers</span>
+                                <span class="qb-tag-chip saved" data-saved-badge hidden></span>
+                            </div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-10/question-bank/science/index.html">
+                    <a class="qb-dir-card" href="../class-10/question-bank/science/index.html" data-status="ready" data-bm-key="science&amp;technology">
+                        <span class="qb-dir-icon tone-science" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">4 Groups &middot; 75 Marks &middot; EN / नेपाली</span>
                             <h3>Science &amp; Technology</h3>
+                            <span class="qb-dir-meta">4 groups &middot; 40 questions &middot; नेपाली माध्यम</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip solved">Solved</span>
+                                <span class="qb-tag-chip">Interactive MCQs</span>
+                                <span class="qb-tag-chip saved" data-saved-badge hidden></span>
+                            </div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
@@ -131,66 +189,151 @@
             <!-- Grade 12 (NEB) -->
             <section class="qb-grade-block" id="section-grade-12" data-grade="grade-12">
                 <div class="qb-grade-head">
-                    <h2>Class 12 (NEB)</h2>
+                    <div class="qb-grade-head-left">
+                        <h2>Class 12 (NEB)</h2>
+                        <span class="qb-grade-pill">3 subjects ready</span>
+                    </div>
+                    <a class="qb-grade-link" href="../class-12/question-bank/index.html">Open Class 12 &rarr;</a>
                 </div>
                 <div class="qb-dir-grid">
-                    <a class="qb-dir-card" href="../class-12/question-bank/computer/index.html">
+                    <a class="qb-dir-card" href="../class-12/question-bank/computer/index.html" data-status="ready" data-bm-key="computer">
+                        <span class="qb-dir-icon tone-computer" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">50 Marks Theory &middot; 3 Groups</span>
                             <h3>Computer Science</h3>
+                            <span class="qb-dir-meta">2082 BS board paper &middot; 3 groups &middot; 7 chapters</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip solved">Solved</span>
+                                <span class="qb-tag-chip">9 MCQs</span>
+                                <span class="qb-tag-chip">50 Marks</span>
+                                <span class="qb-tag-chip saved" data-saved-badge hidden></span>
+                            </div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-12/question-bank/english/index.html">
+                    <a class="qb-dir-card" href="../class-12/question-bank/english/index.html" data-status="ready" data-bm-key="english">
+                        <span class="qb-dir-icon tone-english" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">75 Marks &middot; 5 Sections</span>
                             <h3>Compulsory English</h3>
+                            <span class="qb-dir-meta">2083 BS &middot; 5 sections &middot; 25 topics &middot; 28 questions</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip solved">Solved</span>
+                                <span class="qb-tag-chip">75 Marks</span>
+                                <span class="qb-tag-chip saved" data-saved-badge hidden></span>
+                            </div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-12/question-bank/nepali/index.html">
+                    <a class="qb-dir-card" href="../class-12/question-bank/nepali/index.html" data-status="ready" data-set-store="ln_nepali_done" data-set-total="10">
+                        <span class="qb-dir-icon tone-nepali" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">७५ अङ्क &middot; ५ खण्ड</span>
                             <h3>अनिवार्य नेपाली (Nepali)</h3>
+                            <span class="qb-dir-meta">२०८१&ndash;२०८३ BS &middot; 10 sets &middot; 180 questions</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip ready">10 Board Sets</span>
+                                <span class="qb-tag-chip">Question Papers</span>
+                            </div>
+                            <div class="qb-dir-progress" hidden></div>
                         </div>
                         <span class="qb-dir-arrow">खोल्नुहोस् &rarr;</span>
                     </a>
                 </div>
             </section>
 
-            <!-- Grade 11 Study Guides -->
-            <section class="qb-grade-block" id="section-grade-11" data-grade="grade-11">
+            <!-- Grade 8 (BLE) -->
+            <section class="qb-grade-block" id="section-grade-8" data-grade="grade-8">
                 <div class="qb-grade-head">
-                    <h2>Class 11 Study Guides</h2>
+                    <div class="qb-grade-head-left">
+                        <h2>Class 8 (BLE)</h2>
+                        <span class="qb-grade-pill">1 ready &middot; 4 in progress</span>
+                    </div>
+                    <a class="qb-grade-link" href="../class-8/question-bank/index.html">Open Class 8 &rarr;</a>
                 </div>
                 <div class="qb-dir-grid">
-                    <a class="qb-dir-card" href="../class-11/computer/c11_computer_syllabus.html">
+                    <a class="qb-dir-card" href="../class-8/social/index.html" data-status="ready">
+                        <span class="qb-dir-icon tone-social" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">NEB Grade XI &middot; Syllabus &amp; Practice</span>
-                            <h3>Computer Science</h3>
+                            <h3>Social Studies (सामाजिक अध्ययन)</h3>
+                            <span class="qb-dir-meta">९ एकाइ &middot; ५५ पाठ &middot; CDC Curriculum notes &amp; exercises</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip ready">Complete Notes</span>
+                            </div>
                         </div>
                         <span class="qb-dir-arrow">Open &rarr;</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-11/english.html">
+                    <a class="qb-dir-card is-coming-soon" href="../class-8/question-bank/compulsory-math/index.html" data-status="soon">
+                        <span class="qb-dir-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">NEB Grade XI &middot; Syllabus Guide</span>
-                            <h3>English</h3>
+                            <h3>Compulsory Mathematics</h3>
+                            <span class="qb-dir-meta">CDC BLE model sets in preparation</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip soon">Coming soon</span>
+                            </div>
                         </div>
-                        <span class="qb-dir-arrow">Open &rarr;</span>
+                        <span class="qb-dir-arrow">Preview</span>
                     </a>
 
-                    <a class="qb-dir-card" href="../class-11/nepali.html">
+                    <a class="qb-dir-card is-coming-soon" href="../class-8/question-bank/science/index.html" data-status="soon">
+                        <span class="qb-dir-icon tone-science" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+                        </span>
                         <div class="qb-dir-info">
-                            <span class="qb-dir-meta">कक्षा ११ &middot; पाठ्यक्रम</span>
-                            <h3>Nepali (नेपाली)</h3>
+                            <h3>Science &amp; Technology</h3>
+                            <span class="qb-dir-meta">CDC BLE practice sets in preparation</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip soon">Coming soon</span>
+                            </div>
                         </div>
-                        <span class="qb-dir-arrow">खोल्नुहोस् &rarr;</span>
+                        <span class="qb-dir-arrow">Preview</span>
+                    </a>
+
+                    <a class="qb-dir-card is-coming-soon" href="../class-8/question-bank/english/index.html" data-status="soon">
+                        <span class="qb-dir-icon tone-english" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
+                        <div class="qb-dir-info">
+                            <h3>Compulsory English</h3>
+                            <span class="qb-dir-meta">CDC BLE practice sets in preparation</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip soon">Coming soon</span>
+                            </div>
+                        </div>
+                        <span class="qb-dir-arrow">Preview</span>
+                    </a>
+
+                    <a class="qb-dir-card is-coming-soon" href="../class-8/question-bank/nepali/index.html" data-status="soon">
+                        <span class="qb-dir-icon tone-nepali" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </span>
+                        <div class="qb-dir-info">
+                            <h3>नेपाली (Nepali)</h3>
+                            <span class="qb-dir-meta">कक्षा ८ &middot; सीडिसी पाठ्यक्रम तयारी हुँदै</span>
+                            <div class="qb-dir-tags">
+                                <span class="qb-tag-chip soon">Coming soon</span>
+                            </div>
+                        </div>
+                        <span class="qb-dir-arrow">हेर्नुहोस्</span>
                     </a>
                 </div>
             </section>
+
+            <div class="qb-hub-empty" id="qb-hub-empty" hidden>
+                <h3>No matching subjects</h3>
+                <p>Try searching another subject name or turn off the active filter.</p>
+                <button type="button" class="qbe-retry-btn" id="qb-hub-reset">Reset filters</button>
+            </div>
         </div>
     </main>
 
@@ -199,7 +342,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="../../index.html" class="logo">
-                        <img src="../../assets/images/logo.png" alt="LearnNepal">
+                        <img src="../../assets/images/logo.png" alt="LearnNepal" width="32" height="32">
                         LearnNepal
                     </a>
                     <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
@@ -274,34 +417,185 @@
             var tabs = Array.prototype.slice.call(document.querySelectorAll('.qb-seg-tab'));
             var blocks = Array.prototype.slice.call(document.querySelectorAll('.qb-grade-block'));
             var searchInput = document.getElementById('qb-hub-search-input');
+            var searchClear = document.getElementById('qb-hub-search-clear');
+            var readyBtn = document.getElementById('qb-ready-only');
+            var statusEl = document.getElementById('qb-hub-status');
+            var emptyEl = document.getElementById('qb-hub-empty');
+            var resetBtn = document.getElementById('qb-hub-reset');
             var activeGrade = 'all';
+            var readyOnly = false;
+
+            function readObj(key) {
+                try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
+                catch (e) { return {}; }
+            }
+
+            // Hydrate live study progress & saved question counts from localStorage
+            function hydrateProgress() {
+                // Math 55-set progress
+                document.querySelectorAll('[data-math-key]').forEach(function (card) {
+                    var key = card.getAttribute('data-math-key');
+                    var total = parseInt(card.getAttribute('data-math-total'), 10) || 55;
+                    var doneMap = readObj('ln_math_done_' + key);
+                    var done = Object.keys(doneMap).filter(function (k) { return doneMap[k]; }).length;
+                    if (done > 0) {
+                        var pct = Math.min(100, Math.round((done / total) * 100));
+                        var prog = card.querySelector('.qb-dir-progress');
+                        if (prog) {
+                            prog.hidden = false;
+                            prog.innerHTML =
+                                '<span class="qb-dir-prog-track"><span class="qb-dir-prog-fill" style="width:' + pct + '%"></span></span>' +
+                                '<span>' + done + ' / ' + total + ' solved</span>';
+                        }
+                    }
+                });
+
+                // Nepali / custom set studio progress
+                document.querySelectorAll('[data-set-store]').forEach(function (card) {
+                    var storeKey = card.getAttribute('data-set-store');
+                    var total = parseInt(card.getAttribute('data-set-total'), 10) || 10;
+                    var doneMap = readObj(storeKey);
+                    var done = Object.keys(doneMap).filter(function (k) { return doneMap[k]; }).length;
+                    if (done > 0) {
+                        var pct = Math.min(100, Math.round((done / total) * 100));
+                        var prog = card.querySelector('.qb-dir-progress');
+                        if (prog) {
+                            prog.hidden = false;
+                            prog.innerHTML =
+                                '<span class="qb-dir-prog-track"><span class="qb-dir-prog-fill" style="width:' + pct + '%"></span></span>' +
+                                '<span>' + done + ' / ' + total + ' practiced</span>';
+                        }
+                    }
+                });
+
+                // Saved bookmark badges
+                document.querySelectorAll('[data-bm-key]').forEach(function (card) {
+                    var key = card.getAttribute('data-bm-key');
+                    var bmMap = readObj('ln_qbe_bm_' + key);
+                    var saved = Object.keys(bmMap).filter(function (k) { return bmMap[k]; }).length;
+                    var badge = card.querySelector('[data-saved-badge]');
+                    if (badge && saved > 0) {
+                        badge.hidden = false;
+                        badge.textContent = saved + ' saved';
+                    }
+                });
+
+                // Continue Studying banner
+                try {
+                    var raw = localStorage.getItem('ln_qb_recent');
+                    var recent = raw ? JSON.parse(raw) : null;
+                    var slot = document.getElementById('qb-resume-slot');
+                    if (slot && recent && recent.url && recent.title && /^(\/|\.\.?\/|pages\/)/.test(recent.url)) {
+                        var metaParts = [];
+                        if (recent.done > 0 && recent.total > 0) metaParts.push(recent.done + ' / ' + recent.total + ' practiced');
+                        if (recent.saved > 0) metaParts.push(recent.saved + ' saved');
+                        slot.hidden = false;
+                        slot.innerHTML =
+                            '<div class="qb-resume-bar">' +
+                              '<div class="qb-resume-info">' +
+                                '<span class="qb-resume-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>' +
+                                '<div>' +
+                                  '<span class="qb-resume-label">Continue studying</span>' +
+                                  '<span class="qb-resume-title"></span>' +
+                                  (metaParts.length ? '<span class="qb-resume-meta">' + metaParts.join(' · ') + '</span>' : '') +
+                                '</div>' +
+                              '</div>' +
+                              '<a class="qb-resume-cta" href="#">Resume &rarr;</a>' +
+                            '</div>';
+                        var titleNode = slot.querySelector('.qb-resume-title');
+                        var ctaNode = slot.querySelector('.qb-resume-cta');
+                        if (titleNode) titleNode.textContent = recent.title;
+                        if (ctaNode) ctaNode.setAttribute('href', recent.url);
+                    }
+                } catch (e) {}
+            }
 
             function applyFilters() {
                 var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+                if (searchClear) searchClear.hidden = !q;
+
+                var totalVisible = 0;
                 blocks.forEach(function (block) {
                     var gradeMatch = activeGrade === 'all' || block.dataset.grade === activeGrade;
                     var cards = Array.prototype.slice.call(block.querySelectorAll('.qb-dir-card'));
                     var visible = 0;
                     cards.forEach(function (card) {
-                        var hit = gradeMatch && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+                        var statusOk = !readyOnly || card.dataset.status === 'ready';
+                        var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+                        var hit = gradeMatch && statusOk && textOk;
                         card.classList.toggle('is-hidden', !hit);
-                        if (hit) visible++;
+                        if (hit) { visible++; totalVisible++; }
                     });
                     block.classList.toggle('is-hidden', !gradeMatch || visible === 0);
                 });
+
+                if (emptyEl) emptyEl.hidden = totalVisible > 0;
+                if (statusEl) {
+                    if (activeGrade === 'all' && !readyOnly && !q) {
+                        statusEl.textContent = '';
+                    } else {
+                        statusEl.textContent = 'Showing ' + totalVisible + ' subject' + (totalVisible === 1 ? '' : 's');
+                    }
+                }
             }
 
             tabs.forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     activeGrade = tab.dataset.filter || 'all';
-                    tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+                    tabs.forEach(function (t) {
+                        var on = t === tab;
+                        t.classList.toggle('active', on);
+                        t.setAttribute('aria-selected', String(on));
+                    });
                     applyFilters();
                 });
             });
 
+            if (readyBtn) {
+                readyBtn.addEventListener('click', function () {
+                    readyOnly = !readyOnly;
+                    readyBtn.setAttribute('aria-pressed', String(readyOnly));
+                    applyFilters();
+                });
+            }
+
             if (searchInput) {
                 searchInput.addEventListener('input', applyFilters);
             }
+            if (searchClear && searchInput) {
+                searchClear.addEventListener('click', function () {
+                    searchInput.value = '';
+                    applyFilters();
+                    searchInput.focus();
+                });
+            }
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    activeGrade = 'all';
+                    readyOnly = false;
+                    if (searchInput) searchInput.value = '';
+                    if (readyBtn) readyBtn.setAttribute('aria-pressed', 'false');
+                    tabs.forEach(function (t) {
+                        var on = t.dataset.filter === 'all';
+                        t.classList.toggle('active', on);
+                        t.setAttribute('aria-selected', String(on));
+                    });
+                    applyFilters();
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    var tag = (document.activeElement && document.activeElement.tagName) || '';
+                    if (!/INPUT|TEXTAREA|SELECT/.test(tag) && searchInput) {
+                        e.preventDefault();
+                        searchInput.focus();
+                    }
+                }
+            });
+
+            hydrateProgress();
+            applyFilters();
         })();
     </script>
 </body>

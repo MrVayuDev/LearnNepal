@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Set 51 – SEE Optional Mathematics (Bilingual Extraction)</title>
+<meta name="description" content="SEE Optional Mathematics Model Set 51 (Advanced): complete Nepali and English questions, step-by-step solutions, and accurate JSXGraph diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    processEnvironments: true
+  },
+  chtml: { mtextInheritFont: true },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre"] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraphcore.js"></script>
+<script>
+if (window.JXG) {
+  JXG.Options.board.showNavigation  = false;
+  JXG.Options.board.showCopyright   = false;
+  JXG.Options.board.keepAspectRatio = true;
+  JXG.Options.board.zoom.enabled    = false;
+  JXG.Options.board.pan.enabled     = false;
+  JXG.Options.board.showInfobox     = false;
+  JXG.Options.board.axis            = false;
+  JXG.Options.board.grid            = false;
+  JXG.Options.board.defaultAxes.x.name      = '<i>X</i>';
+  JXG.Options.board.defaultAxes.x.withLabel = true;
+  JXG.Options.board.defaultAxes.x.label     = { position: 'rt', offset: [-4, 12] };
+  JXG.Options.board.defaultAxes.y.name      = '<i>Y</i>';
+  JXG.Options.board.defaultAxes.y.withLabel = true;
+  JXG.Options.board.defaultAxes.y.label     = { position: 'rt', offset: [10, -4] };
+
+  window.COL = {
+    black: '#000000', blue: '#1D4ED8', red: '#DC2626',
+    orange: '#EA8A00', green: '#2E7D32', gray: '#666666',
+    grid: '#D2D2D2', page: '#F6F9FB'
+  };
+
+  JXG.Options.elements.strokeWidth     = 1;
+  JXG.Options.elements.strokeColor     = COL.black;
+  JXG.Options.elements.fixed           = true;
+  JXG.Options.elements.highlight       = false;
+  JXG.Options.elements.showInfobox     = false;
+  ['line', 'segment', 'circle', 'curve', 'arc', 'functiongraph'].forEach(function (k) {
+    if (!JXG.Options[k]) return;
+    JXG.Options[k].strokeWidth = 1;
+    JXG.Options[k].strokeColor = COL.black;
+    JXG.Options[k].highlight   = false;
+  });
+  JXG.Options.circle.fillColor = 'none';
+
+  const LABEL_BG = 'white-space:nowrap;line-height:1.1';
+  JXG.Options.point.size        = 2;
+  JXG.Options.point.face        = 'o';
+  JXG.Options.point.fillColor   = COL.black;
+  JXG.Options.point.strokeColor = COL.black;
+  JXG.Options.point.withLabel   = true;
+  JXG.Options.point.highlight   = false;
+  JXG.Options.label.fontSize    = 14;
+  JXG.Options.label.strokeColor = COL.black;
+  JXG.Options.label.cssStyle    = LABEL_BG;
+  JXG.Options.label.highlight   = false;
+
+  JXG.Options.text.fontSize    = 14;
+  JXG.Options.text.strokeColor = COL.black;
+  JXG.Options.text.display     = 'html';
+  JXG.Options.text.cssStyle    = LABEL_BG;
+  JXG.Options.text.highlight   = false;
+  JXG.Options.text.useMathJax  = false;
+  JXG.Options.text.anchorX     = 'left';
+  JXG.Options.text.anchorY     = 'middle';
+
+  JXG.Options.polygon.fillColor          = COL.blue;
+  JXG.Options.polygon.fillOpacity        = 0.2;
+  JXG.Options.polygon.highlightFillOpacity = 0.2;
+  JXG.Options.polygon.vertices           = { visible: false };
+  JXG.Options.polygon.borders            = { strokeWidth: 1, strokeColor: COL.black, highlight: false, fixed: true };
+  JXG.Options.angle.fillOpacity          = 0;
+  JXG.Options.angle.strokeColor          = COL.red;
+  JXG.Options.angle.radius               = 0.8;
+  JXG.Options.angle.withLabel            = false;
+  JXG.Options.angle.label                = { fontSize: 14, strokeColor: COL.red, cssStyle: LABEL_BG };
+
+  JXG.Options.grid.strokeColor   = COL.grid;
+  JXG.Options.grid.strokeOpacity = 1;
+  JXG.Options.grid.strokeWidth   = 0.6;
+  JXG.Options.axis.strokeColor   = COL.black;
+  JXG.Options.axis.highlight     = false;
+  Object.assign(JXG.Options.axis.ticks, {
+    strokeColor: COL.black, minorTicks: 0, majorHeight: 6,
+    insertTicks: false, ticksDistance: 1, drawLabels: true, drawZero: false
+  });
+  JXG.Options.axis.ticks.label = Object.assign({}, JXG.Options.axis.ticks.label, {
+    fontSize: 10, cssStyle: LABEL_BG, display: 'html', offset: [0, -11], anchorX: 'middle'
+  });
+  if (JXG.Options.ticks) JXG.Options.ticks.label = Object.assign({}, JXG.Options.ticks.label, { display: 'html' });
+}
+</script>
+<script>
+/* objects.js helper library from bedprasaddhakal.com.np/optmath55/assets/objects.js?v=4 */
+/* SEE OPT Math 55 Sets (V2) – real-object library (plain JSXGraph). Load after jsxgraphcore.js and jsx-global.js.
+   Each function draws one object; (x, y) = where it stands on the ground (bottom middle), sizes in board units.
+   Objects lie UNDER the maths (layer 2); points, lines and labels of the figure are drawn above them.
+   The library grows as new figures need new objects.
+
+   drawGround(board, x1, x2, y)            drawWater(board, x1, x2, y)
+   drawHouse(board, x, y, w, h, {storeys, flat})   -> {top}
+   drawTemple(board, x, y, w, h)           -> {top}     Nepali pagoda temple
+   drawTree(board, x, y, h)                drawPerson(board, x, y, h, {flip}) -> {eye}
+   drawPole(board, x, y, h, {flag})        drawLamp(board, x, y, h)
+   drawSlide(board, x1, y1, x2, y2)        chute from (x1, y1) up to (x2, y2), ladder behind
+   drawPond(board, cx, cy, r)              drawBench(board, x, y, s)      drawGate(board, x, y, s)
+   drawTank(board, x, y, s) -> {out}       drawTap(board, x, y, s)        spout end at (x, y)
+   drawScreen(board, x1, y1, x2, y2)       computer screen around a box
+   drawWall(board, x1, x2, y, h)           drawFence(board, [[x,y], ...], step)
+   drawSun(board, x, y, r)                 drawBox(board, x, y, w, h, d)
+   drawClockTower(board, x, y, w, h)       drawLadder(board, x1, y1, x2, y2, n)
+   drawBoat(board, x, y, w, h)             drawSign(board, x, y, h, s)      triangular road sign on a post
+   drawAxes(board, {x: [x1, x2, step], y: [y1, y2, step], ys, names, grid})   axes for a graph with Y drawn at 1/ys   */
+(function () {
+  const C = { wall: '#FFF4C2', roof: '#E8705A', door: '#B07A4A', win: '#BDE6F5', wood: '#B98A5A', leaf: '#5DBB63', leafLine: '#2E7D32',
+    trunk: '#8B5A2B', water: '#7EC8E3', waterLine: '#1D4ED8', grass: '#8FD18F', metal: '#A9A9A9', skin: '#F2C29B', shirt: '#3B6FD8',
+    stone: '#D9D2C3', temple: '#F3D7A6', templeRoof: '#A0522D', gold: '#E5B80B', flag: '#DC2626', slide: '#F59E0B', brick: '#C8553D',
+    mortar: '#F5E6DA', post: '#6B6B6B', glow: '#FFE27A', tank: '#3B82F6', box: '#E0B07A' };
+  const OBJ = { fixed: true, highlight: false, layer: 2 };
+  const line = (b, p, q, o) => b.create('segment', [p, q], Object.assign({}, OBJ, { strokeColor: '#000', strokeWidth: 1 }, o || {}));
+  const pathc = (b, pts, o) => b.create('curve', [pts.map(p => p[0]), pts.map(p => p[1])], Object.assign({}, OBJ, { strokeColor: '#000', strokeWidth: 1 }, o || {}));
+  const shape = (b, pts, fill, op, edge) => b.create('polygon', pts, Object.assign({}, OBJ, {
+    fillColor: fill, fillOpacity: op === undefined ? 0.85 : op, highlightFillOpacity: op === undefined ? 0.85 : op, vertices: { visible: false },
+    borders: { strokeColor: edge || '#000', strokeWidth: edge === 'none' ? 0 : 1, highlight: false, fixed: true, layer: 2 } }));
+  const box = (b, x1, y1, x2, y2, fill, op, edge) => shape(b, [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], fill, op, edge);
+  const disc = (b, x, y, r, fill, edge, op) => b.create('curve', [t => x + r * Math.cos(t), t => y + r * Math.sin(t), 0, 2 * Math.PI],
+    Object.assign({}, OBJ, { fillColor: fill, fillOpacity: op === undefined ? 1 : op, strokeColor: edge || '#000', strokeWidth: 1 }));
+  const oval = (b, x, y, a, c, fill) => b.create('curve', [t => x + a * Math.cos(t), t => y + c * Math.sin(t), 0, 2 * Math.PI],
+    Object.assign({}, OBJ, { fillColor: fill, fillOpacity: 1, strokeColor: '#000', strokeWidth: 1 }));
+  const arcc = (b, x, y, r, s, e, o) => b.create('curve', [t => x + r * Math.cos(t), t => y + r * Math.sin(t), s * Math.PI / 180, e * Math.PI / 180],
+    Object.assign({}, OBJ, { strokeColor: '#000', strokeWidth: 1 }, o || {}));
+
+  window.drawGround = function (b, x1, x2, y = 0, d = 0.25) { box(b, x1, y - d, x2, y, C.grass, 0.6, 'none'); line(b, [x1, y], [x2, y]); };
+  window.drawWater = function (b, x1, x2, y = 0, d = 0.3) { box(b, x1, y - d, x2, y, C.water, 0.7, 'none'); line(b, [x1, y], [x2, y], { strokeColor: C.waterLine }); };
+
+  window.drawHouse = function (b, x, y, w, h, o = {}) {
+    const s = o.storeys || 1, x1 = x - w / 2, x2 = x + w / 2, rh = o.flat ? 0.08 * w : (o.roofH || 0.35 * w);
+    box(b, x1, y, x2, y + h, C.wall);
+    if (o.flat) box(b, x1 - 0.08 * w, y + h, x2 + 0.08 * w, y + h + rh, C.stone);
+    else shape(b, [[x1 - 0.08 * w, y + h], [x2 + 0.08 * w, y + h], [x, y + h + rh]], C.roof);
+    const dw = 0.18 * w, dh = Math.min(0.7 * h / s, 0.55 * h);
+    box(b, x - dw / 2, y, x + dw / 2, y + dh, C.door);
+    const ww = 0.16 * w, wh = 0.28 * h / s;
+    for (let k = 0; k < s; k++) {
+      const yy = y + (k + 0.5) * h / s - wh / 2 + (k === 0 ? 0.08 * h / s : 0);
+      [x1 + 0.2 * w, x2 - 0.2 * w].forEach(cx => { box(b, cx - ww / 2, yy, cx + ww / 2, yy + wh, C.win); line(b, [cx, yy], [cx, yy + wh]); });
+    }
+    return { top: [x, y + h + rh] };
+  };
+
+  window.drawTemple = function (b, x, y, w, h) {
+    const u = h / 10;
+    box(b, x - 0.5 * w, y, x + 0.5 * w, y + 0.6 * u, C.stone); box(b, x - 0.42 * w, y + 0.6 * u, x + 0.42 * w, y + 1.2 * u, C.stone);
+    box(b, x - 0.28 * w, y + 1.2 * u, x + 0.28 * w, y + 4 * u, C.temple); box(b, x - 0.08 * w, y + 1.2 * u, x + 0.08 * w, y + 2.8 * u, C.door);
+    shape(b, [[x - 0.5 * w, y + 4 * u], [x + 0.5 * w, y + 4 * u], [x + 0.3 * w, y + 5.2 * u], [x - 0.3 * w, y + 5.2 * u]], C.templeRoof);
+    box(b, x - 0.2 * w, y + 5.2 * u, x + 0.2 * w, y + 6.4 * u, C.temple);
+    shape(b, [[x - 0.38 * w, y + 6.4 * u], [x + 0.38 * w, y + 6.4 * u], [x + 0.2 * w, y + 7.4 * u], [x - 0.2 * w, y + 7.4 * u]], C.templeRoof);
+    box(b, x - 0.13 * w, y + 7.4 * u, x + 0.13 * w, y + 8.2 * u, C.temple);
+    shape(b, [[x - 0.27 * w, y + 8.2 * u], [x + 0.27 * w, y + 8.2 * u], [x, y + 9.2 * u]], C.templeRoof);
+    line(b, [x, y + 9.2 * u], [x, y + h - 0.3 * u], { strokeWidth: 2.5, strokeColor: C.gold });
+    disc(b, x, y + h - 0.15 * u, 0.15 * u, C.gold);
+    return { top: [x, y + h] };
+  };
+
+  window.drawTree = function (b, x, y, h) {
+    shape(b, [[x - 0.06 * h, y], [x + 0.06 * h, y], [x + 0.035 * h, y + 0.45 * h], [x - 0.035 * h, y + 0.45 * h]], C.trunk);
+    [[-0.17, 0.55, 0.2], [0.17, 0.55, 0.2], [0, 0.75, 0.25]].forEach(([dx, dy, r]) => disc(b, x + dx * h, y + dy * h, r * h, C.leaf, C.leafLine, 0.85));
+    return { top: [x, y + h] };
+  };
+
+  window.drawPerson = function (b, x, y, h, o = {}) {
+    const f = o.flip ? -1 : 1, u = h / 10;
+    pathc(b, [[x - 0.9 * u, y], [x, y + 4.5 * u], [x + 0.9 * u, y]], { strokeWidth: 2 });
+    line(b, [x, y + 4.5 * u], [x, y + 8 * u], { strokeWidth: 4, strokeColor: C.shirt });
+    pathc(b, [[x - 1.3 * u * f, y + 5.2 * u], [x, y + 7.4 * u], [x + 1.4 * u * f, y + 6.2 * u]], { strokeWidth: 2 });
+    disc(b, x, y + 8.9 * u, 0.9 * u, C.skin);
+    return { eye: [x + 0.3 * u * f, y + 9 * u] };
+  };
+
+  window.drawPole = function (b, x, y, h, o = {}) {
+    line(b, [x, y], [x, y + h], { strokeWidth: 4, strokeColor: C.post });
+    if (o.flag) shape(b, [[x, y + h], [x + 0.35 * h, y + 0.9 * h], [x, y + 0.8 * h]], C.flag);
+    else { line(b, [x - 0.12 * h, y + 0.93 * h], [x + 0.12 * h, y + 0.93 * h], { strokeWidth: 3, strokeColor: C.trunk });
+      [-0.1, 0.1].forEach(dx => disc(b, x + dx * h, y + 0.96 * h, 0.02 * h, '#FFFFFF')); }
+    return { top: [x, y + h] };
+  };
+
+  window.drawLamp = function (b, x, y, h) {
+    line(b, [x, y], [x, y + h], { strokeWidth: 2.5, strokeColor: '#444' }); line(b, [x, y + h], [x + 0.25 * h, y + h], { strokeWidth: 2.5, strokeColor: '#444' });
+    disc(b, x + 0.25 * h, y + 0.92 * h, 0.08 * h, C.glow);
+  };
+
+  window.drawSlide = function (b, x1, y1, x2, y2) {
+    const t = 0.18, ld = 0.25 * (x2 - x1);
+    shape(b, [[x1, y1], [x2, y2], [x2, y2 + t], [x1, y1 + t]], C.slide);
+    line(b, [x2, y2 + t], [x2 + 0.3, y2 + t], { strokeWidth: 2.5 });
+    line(b, [x2 + 0.3, y2 + t], [x2 + 0.3 + ld, y1], { strokeWidth: 2 }); line(b, [x2, y2], [x2 + 0.7 * ld, y1], { strokeWidth: 2 });
+    for (let k = 1; k < 5; k++) { const s = k / 5; line(b, [x2 + 0.7 * ld * s, y2 * (1 - s) + y1 * s], [x2 + 0.3 + ld * s, (y2 + t) * (1 - s) + y1 * s]); }
+  };
+
+  window.drawPond = function (b, cx, cy, r) {
+    disc(b, cx, cy, r, C.water, C.waterLine, 0.3);
+    [0.45, 0.7].forEach(k => arcc(b, cx - 0.1 * r, cy + 0.05 * r, k * r, 200, 250, { strokeColor: '#FFFFFF', strokeWidth: 1.5 }));
+  };
+  /* park bench seen from above: centre (x, y), length 2s, turned through `deg` degrees (0 = along the X-axis) */
+  window.drawBench = function (b, x, y, s = 0.6, deg = 0) {
+    const a = deg * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], v = [-Math.sin(a), Math.cos(a)];
+    const P = (p, q) => [x + p * u[0] + q * v[0], y + p * u[1] + q * v[1]], w = 0.28 * s;
+    shape(b, [P(-s, -w), P(s, -w), P(s, w), P(-s, w)], C.wood);                    // seat
+    [-w / 3, w / 3].forEach(q => line(b, P(-s, q), P(s, q), { strokeColor: '#7A5230' }));   // slats
+    shape(b, [P(-s, w), P(s, w), P(s, w + 0.12 * s), P(-s, w + 0.12 * s)], '#7A5230');      // backrest
+    [-0.8 * s, 0.8 * s].forEach(p => box(b, ...P(p - 0.06 * s, -w - 0.1 * s), ...P(p + 0.06 * s, -w), '#555555'));  // legs
+  };
+  window.drawGate = function (b, x, y, s = 0.5) {
+    box(b, x - s, y - 0.15 * s, x - 0.7 * s, y + s, '#9C6B3F'); box(b, x + 0.7 * s, y - 0.15 * s, x + s, y + s, '#9C6B3F');
+    line(b, [x - 0.7 * s, y + 0.75 * s], [x + 0.7 * s, y + 0.75 * s], { strokeWidth: 3, strokeColor: '#9C6B3F' });
+  };
+  window.drawTank = function (b, x, y, s = 1) {
+    line(b, [x - 0.4 * s, y], [x - 0.3 * s, y + 0.6 * s], { strokeWidth: 2 }); line(b, [x + 0.4 * s, y], [x + 0.3 * s, y + 0.6 * s], { strokeWidth: 2 });
+    box(b, x - 0.45 * s, y + 0.6 * s, x + 0.45 * s, y + 1.4 * s, C.tank, 0.55);
+    oval(b, x, y + 1.4 * s, 0.45 * s, 0.1 * s, '#93C5FD');
+    return { out: [x + 0.45 * s, y + 0.8 * s] };
+  };
+  window.drawTap = function (b, x, y, s = 0.5) {
+    box(b, x - 0.9 * s, y, x - 0.1 * s, y + 0.35 * s, C.metal); box(b, x - 0.1 * s, y - 0.25 * s, x, y, C.metal);
+    line(b, [x - 0.55 * s, y + 0.35 * s], [x - 0.55 * s, y + 0.6 * s], { strokeWidth: 3 }); line(b, [x - 0.75 * s, y + 0.6 * s], [x - 0.35 * s, y + 0.6 * s], { strokeWidth: 3 });
+  };
+  window.drawScreen = function (b, x1, y1, x2, y2) {
+    box(b, x1 - 0.4, y1 - 0.4, x2 + 0.4, y2 + 0.4, '#333333', 0.95); box(b, x1, y1, x2, y2, '#FFFFFF', 1, '#333333');
+    const m = (x1 + x2) / 2; shape(b, [[m - 0.8, y1 - 0.4], [m + 0.8, y1 - 0.4], [m + 1.3, y1 - 1.1], [m - 1.3, y1 - 1.1]], '#555555', 0.95);
+  };
+  window.drawWall = function (b, x1, x2, y, h) {
+    box(b, x1, y, x2, y + h, C.brick, 0.75);
+    const n = Math.max(2, Math.round(h / 0.3));
+    for (let k = 1; k < n; k++) line(b, [x1, y + k * h / n], [x2, y + k * h / n], { strokeColor: C.mortar });
+    for (let k = 0; k < n; k++) for (let xx = x1 + (k % 2 ? 0.3 : 0.6); xx < x2; xx += 0.6) line(b, [xx, y + k * h / n], [xx, y + (k + 1) * h / n], { strokeColor: C.mortar });
+  };
+  window.drawFence = function (b, pts, step = 0.6) {
+    pathc(b, pts, { strokeWidth: 2, strokeColor: C.trunk });
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], q = pts[i + 1], n = Math.max(1, Math.round(Math.hypot(q[0] - a[0], q[1] - a[1]) / step));
+      for (let k = 0; k <= n; k++) disc(b, a[0] + (q[0] - a[0]) * k / n, a[1] + (q[1] - a[1]) * k / n, 0.07, C.trunk, C.trunk);
+    }
+  };
+  window.drawSun = function (b, x, y, r) {
+    disc(b, x, y, r, '#FFD43B', '#F59F00');
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; line(b, [x + 1.3 * r * Math.cos(a), y + 1.3 * r * Math.sin(a)], [x + 1.7 * r * Math.cos(a), y + 1.7 * r * Math.sin(a)], { strokeColor: '#F59F00', strokeWidth: 1.5 }); }
+  };
+  window.drawBox = function (b, x, y, w, h, d) {
+    const dx = 0.5 * d, dy = 0.35 * d;
+    box(b, x, y, x + w, y + h, C.box);
+    shape(b, [[x, y + h], [x + w, y + h], [x + w + dx, y + h + dy], [x + dx, y + h + dy]], '#F0CC9A');
+    shape(b, [[x + w, y], [x + w + dx, y + dy], [x + w + dx, y + h + dy], [x + w, y + h]], '#C99560');
+    for (let k = 1; k < 4; k++) line(b, [x, y + k * h / 4], [x + w, y + k * h / 4], { strokeColor: C.door, strokeWidth: 0.6 });
+  };
+  // Clock tower (Ghantaghar style): stepped base, white shaft, clock face, small roof.
+  window.drawClockTower = function (b, x, y, w, h) {
+    const u = h / 10;
+    box(b, x - 0.6 * w, y, x + 0.6 * w, y + 0.5 * u, C.stone);
+    box(b, x - 0.5 * w, y + 0.5 * u, x + 0.5 * w, y + 8 * u, '#FFFFFF');
+    box(b, x - 0.15 * w, y + 0.5 * u, x + 0.15 * w, y + 2 * u, C.door);
+    for (let k = 3; k <= 5; k += 2) box(b, x - 0.12 * w, y + k * u, x + 0.12 * w, y + (k + 0.8) * u, C.win);
+    disc(b, x, y + 7 * u, 0.32 * w, '#FFFFFF');
+    line(b, [x, y + 7 * u], [x, y + 7 * u + 0.22 * w], { strokeWidth: 1.5 }); line(b, [x, y + 7 * u], [x + 0.16 * w, y + 7 * u], { strokeWidth: 1.5 });
+    shape(b, [[x - 0.65 * w, y + 8 * u], [x + 0.65 * w, y + 8 * u], [x, y + h]], C.roof);
+    return { top: [x, y + h] };
+  };
+
+  // Ladder from foot (x1, y1) to top (x2, y2): two rails and rungs.
+  window.drawLadder = function (b, x1, y1, x2, y2, n = 8) {
+    const L = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / L * 0.18, ny = (x2 - x1) / L * 0.18;
+    line(b, [x1, y1], [x2, y2], { strokeWidth: 2.5, strokeColor: C.wood }); line(b, [x1 + nx, y1 + ny], [x2 + nx, y2 + ny], { strokeWidth: 2.5, strokeColor: C.wood });
+    for (let k = 1; k < n; k++) { const t = k / n, px = x1 + t * (x2 - x1), py = y1 + t * (y2 - y1); line(b, [px, py], [px + nx, py + ny], { strokeWidth: 2, strokeColor: C.wood }); }
+  };
+
+  // Small boat with a cabin; (x, y) = middle of the water line, w = length, h = height of the top.
+  window.drawBoat = function (b, x, y, w, h) {
+    shape(b, [[x - 0.5 * w, y + 0.3 * h], [x + 0.5 * w, y + 0.3 * h], [x + 0.38 * w, y], [x - 0.38 * w, y]], C.brick);
+    box(b, x - 0.25 * w, y + 0.3 * h, x + 0.25 * w, y + h, C.wall);
+    box(b, x - 0.15 * w, y + 0.55 * h, x + 0.15 * w, y + 0.8 * h, C.win);
+  };
+
+  // Triangular warning road sign on a post; (x, y) = foot of the post, s = side of the sign.
+  window.drawSign = function (b, x, y, h, s) {
+    line(b, [x, y], [x, y + h], { strokeWidth: 3, strokeColor: C.post });
+    const t = y + h, r = s * Math.sqrt(3) / 2;
+    shape(b, [[x - s / 2, t], [x + s / 2, t], [x, t + r]], '#FFFFFF', 1, C.flag);
+    b.create('polygon', [[x - s / 2, t], [x + s / 2, t], [x, t + r]], Object.assign({}, OBJ, { fillOpacity: 0, vertices: { visible: false },
+      borders: { strokeColor: C.flag, strokeWidth: 4, fixed: true, highlight: false, layer: 2 } }));
+  };
+  // Axes for a graph whose Y values are drawn at 1/ys (e.g. Rs or large heights): arrows, ticks, HTML labels, optional grid.
+  // drawAxes(board, {x: [x1, x2, step], y: [y1, y2, step], ys: 1, names: ['x', 'y'], grid: true})  (x, y in real units)
+  window.drawAxes = function (b, o) {
+    const [x1, x2, xs] = o.x, [y1, y2, yst] = o.y, k = o.ys || 1, nm = o.names || ['<i>X</i>', '<i>Y</i>'];
+    const mt = (v) => String(v).replace('-', '−');
+    if (o.grid) {
+      for (let u = Math.ceil(x1 / xs) * xs; u <= x2; u += xs) if (u !== 0) line(b, [u, y1 / k], [u, y2 / k], { strokeColor: '#D2D2D2', strokeWidth: 0.6, layer: 1 });
+      for (let v = Math.ceil(y1 / yst) * yst; v <= y2; v += yst) if (v !== 0) line(b, [x1, v / k], [x2, v / k], { strokeColor: '#D2D2D2', strokeWidth: 0.6, layer: 1 });
+    }
+    b.create('arrow', [[x1, 0], [x2, 0]], { strokeColor: '#000', strokeWidth: 1, fixed: true, highlight: false });
+    b.create('arrow', [[0, y1 / k], [0, y2 / k]], { strokeColor: '#000', strokeWidth: 1, fixed: true, highlight: false });
+    const ux = (x2 - x1) / 120, uy = (y2 - y1) / k / 120;
+    for (let u = Math.ceil(x1 / xs) * xs; u < x2; u += xs) if (u !== 0) {
+      line(b, [u, -uy * 1.5], [u, uy * 1.5], { layer: 9 });
+      b.create('text', [u, -uy * 3, mt(u)], { anchorX: 'middle', anchorY: 'top', fontSize: 10 });
+    }
+    for (let v = Math.ceil(y1 / yst) * yst; v < y2; v += yst) if (v !== 0) {
+      line(b, [-ux * 1.5, v / k], [ux * 1.5, v / k], { layer: 9 });
+      b.create('text', [-ux * 3, v / k, mt(v)], { anchorX: 'right', fontSize: 10 });
+    }
+    b.create('text', [x2, uy * 4, nm[0]], { anchorX: 'right', anchorY: 'bottom' });
+    b.create('text', [ux * 4, y2 / k, nm[1]], { anchorY: 'top' });
+    b.create('text', [-ux * 2, -uy * 2, '<i>O</i>'], { anchorX: 'right', anchorY: 'top', fontSize: 12 });
+  };
+})();
+
+</script>
+<style>
+  :root {
+    --bg: #f6f9fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --sol-bg: #f8fafc;
+    --ans-ink: #166534;
+    --ans-bg: #f0fdf4;
+    --ans-line: #bbf7d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: #0f172a;
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+  }
+  header .head-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+  header p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
+  .pager {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .pager a {
+    color: #e2e8f0;
+    text-decoration: none;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 0.28rem 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .pager a:hover { background: #1e293b; color: #fff; }
+  nav.qnav {
+    max-width: 1120px;
+    margin: 0.9rem auto 0;
+    padding: 0.6rem 1rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  nav.qnav a {
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #dbeafe;
+    border-radius: 5px;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  nav.qnav a:hover { background: var(--accent); color: #fff; }
+  nav.qnav .gap { width: 0.65rem; }
+  main { max-width: 1120px; margin: 1.1rem auto; padding: 0 1rem 3rem; }
+  h2.group-h {
+    margin: 2rem 0 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--accent);
+    font-size: 1.22rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  h2.group-h small {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  article.q {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .q-head {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dashed #e2e8f0;
+    color: var(--accent);
+  }
+  .q-no { font-size: 1.08rem; }
+  .q-area { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+  .q-marks { margin-left: auto; color: var(--ink); font-size: 0.88rem; }
+  .stem, .part-stem {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.25rem;
+  }
+  @media (max-width: 760px) {
+    .stem, .part-stem, .sol-pair { grid-template-columns: 1fr !important; }
+  }
+  .stem > p, .part-stem > p {
+    margin: 0;
+    border-left: 3px solid #cbd5e1;
+    padding-left: 0.75rem;
+  }
+  .stem > p.np::before, .part-stem > p.np::before {
+    content: "नेपाली";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+  .stem > p.en::before, .part-stem > p.en::before {
+    content: "ENGLISH";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+  ol.rv-opts {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.25rem;
+  }
+  @media (max-width: 600px) {
+    ol.rv-opts { grid-template-columns: 1fr; }
+  }
+  ol.rv-opts li { padding: 0.18rem 0; }
+  ol.qparts2 {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+  }
+  ol.qparts2 > li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.4rem;
+    margin-bottom: 0.65rem;
+    align-items: start;
+  }
+  ol.qparts2 > li > .pl {
+    font-weight: 700;
+    color: var(--accent);
+    padding-top: 0.1rem;
+  }
+  .solwrap {
+    margin-top: 0.9rem;
+    background: var(--sol-bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .sol-title {
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: #0f172a;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.3rem;
+  }
+  .part {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px dashed #e2e8f0;
+    align-items: start;
+  }
+  .part:last-of-type { border-bottom: none; margin-bottom: 0.5rem; padding-bottom: 0; }
+  .part-lbl {
+    font-weight: 700;
+    color: var(--accent);
+    padding-top: 0.15rem;
+  }
+  .sol-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.25rem;
+    align-items: start;
+  }
+  .sol {
+    border-left: 3px solid #dbeafe;
+    padding: 0.25rem 0 0.5rem 0.75rem;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    font-size: 0.91rem;
+    line-height: 1.65;
+  }
+  .sol mjx-container { max-width: 100%; font-size: 96% !important; }
+  .sol.lang-np { border-left-color: #fde68a; }
+  .sol::before {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .sol.lang-np::before { content: "समाधान (नेपाली)"; }
+  .sol.lang-en::before { content: "Solution (English)"; }
+  .rv-short {
+    margin: 0.65rem 0 0;
+    padding: 0.45rem 0.75rem;
+    background: var(--ans-bg);
+    border: 1px solid var(--ans-line);
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--ans-ink);
+    font-size: 0.93rem;
+  }
+  figure.sol-fig {
+    margin: 0.85rem auto;
+    display: flex;
+    justify-content: center;
+    padding: 0.35rem;
+  }
+  .jxgbox.fig {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+    max-width: 100%;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .tbl-wrap { overflow-x: auto; margin: 0.65rem 0; }
+  table.sol-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.91rem;
+    background: #fff;
+  }
+  table.sol-table th, table.sol-table td {
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.55rem;
+    text-align: center;
+  }
+  table.sol-table tr.th td, table.sol-table th {
+    font-weight: 700;
+    background: #f1f5f9;
+  }
+  .ind { display: inline-block; }
+  footer.doc-foot {
+    max-width: 1120px;
+    margin: 0 auto 2.5rem;
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  footer.doc-foot .pager a {
+    color: var(--accent);
+    border-color: var(--line);
+    background: #fff;
+  }
+  @media print {
+    body { background: #fff; }
+    nav.qnav, .pager { display: none !important; }
+    article.q { break-inside: avoid; box-shadow: none; }
+    header { background: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div>
+      <h1>Model Set 51 (Advanced) – SEE Optional Mathematics</h1>
+      <p>55 Model Sets by Dr. Bed Prasad Dhakal · Nepali + English Questions &amp; Full Solutions · All 15 Diagrams Preserved</p>
+    </div>
+    <div class="pager"><a href="SEE_Optional_Mathematics_Model_Set_50.html">‹ Set 50</a><a href="SEE_Optional_Mathematics_Model_Set_52.html">Set 52 ›</a></div>
+  </div>
+</header>
+<nav class="qnav" aria-label="Questions"><a href="#q-1A">1A</a><a href="#q-1B">1B</a><a href="#q-1C">1C</a><a href="#q-1D">1D</a><a href="#q-1E">1E</a><a href="#q-1F">1F</a><a href="#q-1G">1G</a><a href="#q-1H">1H</a><a href="#q-1I">1I</a><a href="#q-1J">1J</a><a href="#q-1K">1K</a><span class="gap"></span><a href="#q-2">2</a><a href="#q-3">3</a><a href="#q-4">4</a><a href="#q-5">5</a><a href="#q-6">6</a><a href="#q-7">7</a><a href="#q-8">8</a><a href="#q-9">9</a><a href="#q-10">10</a><a href="#q-11">11</a><a href="#q-12">12</a><a href="#q-13">13</a><a href="#q-14">14</a><a href="#q-15">15</a><a href="#q-16">16</a><a href="#q-17">17</a></nav>
+<main>
+<h2 class="group-h">Group A <small>11 × 1 = 11 marks</small></h2><article class="q" id="q-1A" style="--unit:var(--u-algebra)"><div class="q-head"><span class="q-no">1A</span><span class="q-area">Algebra</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">यदि \(2 \times 2\) मेट्रिक्सहरू \(A\) र \(B\) मा \(AB = I\) भए \(B\) के हो ?</p><p class="en">If \(A\) and \(B\) are \(2 \times 2\) matrices with \(AB = I\), what is \(B\)?</p></div><ol class="rv-opts" data-ans="d"><li><b>(a)</b> \(A^T\)</li><li><b>(b)</b> \(I\)</li><li><b>(c)</b> \(O\)</li><li><b>(d)</b> \(A^{-1}\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">We know that,<br>
+<span class="ind" style="width:1.5cm"></span>The matrix which gives \(I\) when multiplied by \(A\) is the inverse of \(A\).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (d) \(A^{-1}\).</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ,<br>
+<span class="ind" style="width:1.5cm"></span>\(A\) सँग गुणन गर्दा \(I\) दिने मेट्रिक्स \(A\) को विपरीत मेट्रिक्स हो ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (d) \(A^{-1}\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (d)</p></div></article><article class="q" id="q-1B" style="--unit:var(--u-algebra)"><div class="q-head"><span class="q-no">1B</span><span class="q-area">Algebra</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">\(\sqrt{x^2 + 9} = x + 1\) को हल के हो ?</p><p class="en">What is the solution of \(\sqrt{x^2 + 9} = x + 1\)?</p></div><ol class="rv-opts" data-ans="a"><li><b>(a)</b> \(x = 4\)</li><li><b>(b)</b> \(x = 3\)</li><li><b>(c)</b> \(x = 5\)</li><li><b>(d)</b> \(x = -4\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Squaring both sides,}}\\[4pt]&amp;x^2 + 9&amp;= x^2 + 2x + 1\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;2x&amp;= 8\\[4pt]\text{or}&amp;x&amp;= 4\end{array}\)<br>
+Check:<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;\sqrt{16 + 9}&amp;= 5\\[4pt]&amp;&amp;= 4 + 1\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (a) \(x = 4\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{दुवैतर्फ वर्ग गर्दा,}}\\[4pt]&amp;x^2 + 9&amp;= x^2 + 2x + 1\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;2x&amp;= 8\\[4pt]\text{वा}&amp;x&amp;= 4\\[4pt]\rlap{\text{जाँच गर्दा,}}\\[4pt]&amp;\sqrt{16 + 9}&amp;= 5\\[4pt]&amp;&amp;= 4 + 1\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (a) \(x = 4\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (a)</p></div></article><article class="q" id="q-1C" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">1C</span><span class="q-area">Trigonometry</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">\(\cos(45^\circ - A)\) केसँग बराबर हुन्छ ?</p><p class="en">What is \(\cos(45^\circ - A)\) equal to?</p></div><ol class="rv-opts" data-ans="d"><li><b>(a)</b> \(\dfrac{\cos A - \sin A}{\sqrt{2}}\)</li><li><b>(b)</b> \(\cos A + \sin A\)</li><li><b>(c)</b> \(\dfrac{\sin A - \cos A}{\sqrt{2}}\)</li><li><b>(d)</b> \(\dfrac{\cos A + \sin A}{\sqrt{2}}\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{We know that,}}\\[4pt]\phantom{\text{or}}&amp;\cos(45^\circ - A)&amp;= \cos 45^\circ \cos A + \sin 45^\circ \sin A\\[4pt]&amp;&amp;= \dfrac{\cos A + \sin A}{\sqrt{2}}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (d) \(\dfrac{\cos A + \sin A}{\sqrt{2}}\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{हामीलाई थाहा छ,}}\\[4pt]\phantom{\text{वा}}&amp;\cos(45^\circ - A)&amp;= \cos 45^\circ \cos A + \sin 45^\circ \sin A\\[4pt]&amp;&amp;= \dfrac{\cos A + \sin A}{\sqrt{2}}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (d) \(\dfrac{\cos A + \sin A}{\sqrt{2}}\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (d)</p></div></article><article class="q" id="q-1D" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">1D</span><span class="q-area">Trigonometry</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">\(\sin 50^\circ - \sin 10^\circ\) केसँग बराबर हुन्छ ?</p><p class="en">What is \(\sin 50^\circ - \sin 10^\circ\) equal to?</p></div><ol class="rv-opts" data-ans="a"><li><b>(a)</b> \(\sqrt{3}\sin 20^\circ\)</li><li><b>(b)</b> \(\sin 40^\circ\)</li><li><b>(c)</b> \(\cos 20^\circ\)</li><li><b>(d)</b> \(\sqrt{3}\cos 20^\circ\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{We know that,}}\\[4pt]\phantom{\text{or}}&amp;\sin C - \sin D&amp;= 2\cos\dfrac{C + D}{2}\sin\dfrac{C - D}{2}\\[8pt]\rlap{\text{So,}}\\[4pt]&amp;\sin 50^\circ - \sin 10^\circ&amp;= 2\cos 30^\circ \sin 20^\circ\\[4pt]&amp;&amp;= \sqrt{3}\sin 20^\circ\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (a) \(\sqrt{3}\sin 20^\circ\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{हामीलाई थाहा छ,}}\\[4pt]\phantom{\text{वा}}&amp;\sin C - \sin D&amp;= 2\cos\dfrac{C + D}{2}\sin\dfrac{C - D}{2}\\[8pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;\sin 50^\circ - \sin 10^\circ&amp;= 2\cos 30^\circ \sin 20^\circ\\[4pt]&amp;&amp;= \sqrt{3}\sin 20^\circ\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (a) \(\sqrt{3}\sin 20^\circ\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (a)</p></div></article><article class="q" id="q-1E" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">1E</span><span class="q-area">Trigonometry</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">\(100\) m धागोमा उडेको चङ्गाको उन्नतांश कोण \(30^\circ\) छ । त्यसपछि यो सिधा \(50\) m माथि जान्छ । सीता भन्छिन्, नयाँ उन्नतांश कोण \(60^\circ\) हुन्छ । के सत्य हो ?</p><p class="en">A kite on a \(100\) m string is at an angle of elevation of \(30^\circ\). It then rises straight up by \(50\) m. Sita says the new angle of elevation is \(60^\circ\). What is true?</p></div><ol class="rv-opts" data-ans="c"><li><b>(a)</b> हो, \(60^\circ\) (Yes, \(60^\circ\))</li><li><b>(b)</b> \(45^\circ\)</li><li><b>(c)</b> होइन; \(\tan\theta = \dfrac{2}{\sqrt{3}}\), \(\theta = 49.11^\circ\) (No; about \(49.11^\circ\))</li><li><b>(d)</b> \(90^\circ\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\text{Horizontal distance}&amp;= 100\cos 30^\circ\\[4pt]&amp;&amp;= 50\sqrt{3}\\[4pt]&amp;\text{New height}&amp;= 50 + 50\\[4pt]&amp;&amp;= 100\end{array}\)<br>
+So,<br>
+<span class="ind" style="width:1.5cm"></span>\(\tan\theta = \dfrac{100}{50\sqrt{3}} = \dfrac{2}{\sqrt{3}} &lt; \sqrt{3}\), so \(\theta = 49.11^\circ\), not \(60^\circ\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (c) No, about \(49.11^\circ\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\text{तेर्सो दुरी}&amp;= 100\cos 30^\circ\\[4pt]&amp;&amp;= 50\sqrt{3}\\[4pt]&amp;\text{नयाँ उचाइ}&amp;= 50 + 50\\[4pt]&amp;&amp;= 100\end{array}\)<br>
+त्यसैले,<br>
+<span class="ind" style="width:1.5cm"></span>\(\tan\theta = \dfrac{100}{50\sqrt{3}} = \dfrac{2}{\sqrt{3}} &lt; \sqrt{3}\), त्यसैले \(\theta = 49.11^\circ\), \(60^\circ\) होइन<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (c) होइन, करिब \(49.11^\circ\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (c)</p></div></article><article class="q" id="q-1F" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">1F</span><span class="q-area">Geometry</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">दोहोरो सोलीका दुई भाग जोडिने साझा बिन्दुलाई के भनिन्छ ?</p><p class="en">What is the common point of the two nappes of a double cone called?</p></div><ol class="rv-opts" data-ans="b"><li><b>(a)</b> केन्द्र (Centre)</li><li><b>(b)</b> शीर्ष (Vertex)</li><li><b>(c)</b> आधार (Base)</li><li><b>(d)</b> जेनेरेटर (Generator)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">We know that,<br>
+<span class="ind" style="width:1.5cm"></span>The two nappes meet at the vertex.<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (b) Vertex.</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ,<br>
+<span class="ind" style="width:1.5cm"></span>दुई भाग शीर्षमा जोडिन्छन् ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (b) शीर्ष हो ।</div></div><p class="rv-short"><b>Answer:</b> (b)</p></div></article><article class="q" id="q-1G" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">1G</span><span class="q-area">Geometry</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">\((-1, 4)\) र \((3, -4)\) जोड्ने रेखासँग लम्ब हुने रेखाको झुकाव कति हुन्छ ?</p><p class="en">What is the slope of a line perpendicular to the line joining \((-1, 4)\) and \((3, -4)\)?</p></div><ol class="rv-opts" data-ans="c"><li><b>(a)</b> \(-\dfrac{1}{2}\)</li><li><b>(b)</b> \(2\)</li><li><b>(c)</b> \(\dfrac{1}{2}\)</li><li><b>(d)</b> \(-2\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;m_1&amp;= \dfrac{y_2 - y_1}{x_2 - x_1}\\[8pt]&amp;&amp;= \dfrac{-4 - 4}{3 + 1}\\[8pt]&amp;&amp;= -2\\[4pt]\rlap{\text{For perpendicular lines }m_1 m_2 = -1\text{. So,}}\\[4pt]&amp;m_2&amp;= \dfrac{1}{2}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (c) \(\dfrac{1}{2}\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;m_1&amp;= \dfrac{y_2 - y_1}{x_2 - x_1}\\[8pt]&amp;&amp;= \dfrac{-4 - 4}{3 + 1}\\[8pt]&amp;&amp;= -2\\[4pt]\rlap{\text{लम्ब रेखाका लागि }m_1 m_2 = -1\text{ हुन्छ । त्यसैले,}}\\[4pt]&amp;m_2&amp;= \dfrac{1}{2}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (c) \(\dfrac{1}{2}\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (c)</p></div></article><article class="q" id="q-1H" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">1H</span><span class="q-area">Geometry</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">एउटा बिन्दुलाई X-अक्षमा परावर्तन गरी उद्गम बिन्दुको वरिपरि \(+90^\circ\) मा परिक्रमण गरिन्छ । कुन एउटै रूपान्तरणले उही प्रतिबिम्ब दिन्छ ?</p><p class="en">A point is reflected in the X-axis and then rotated through \(+90^\circ\) about the origin. Which single transformation gives the same image?</p></div><ol class="rv-opts" data-ans="b"><li><b>(a)</b> \(y = -x\) मा परावर्तन (Reflection in \(y = -x\))</li><li><b>(b)</b> \(y = x\) मा परावर्तन (Reflection in \(y = x\))</li><li><b>(c)</b> \(180^\circ\) को परिक्रमण (Rotation through \(180^\circ\))</li><li><b>(d)</b> Y-अक्षमा परावर्तन (Reflection in the Y-axis)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>\((x, y) \to (x, -y) \to (y, x)\)<br>
+The rule \((x, y) \to (y, x)\) is<br>
+<span class="ind" style="width:1.5cm"></span>the reflection in the line \(y = x\).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (b) reflection in \(y = x\).</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\((x, y) \to (x, -y) \to (y, x)\)<br>
+नियम \((x, y) \to (y, x)\) भनेको<br>
+<span class="ind" style="width:1.5cm"></span>रेखा \(y = x\) मा परावर्तन हो ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (b) \(y = x\) मा परावर्तन हो ।</div></div><p class="rv-short"><b>Answer:</b> (b)</p></div></article><article class="q" id="q-1I" style="--unit:var(--u-vector)"><div class="q-head"><span class="q-no">1I</span><span class="q-area">Vector</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">\(\triangle ABC\) मा \(D\) चाहिँ \(BC\) को मध्यबिन्दु हो । \(\overrightarrow{AB} + \overrightarrow{AC}\) केसँग बराबर हुन्छ ?</p><p class="en">In \(\triangle ABC\), \(D\) is the mid-point of \(BC\). What is \(\overrightarrow{AB} + \overrightarrow{AC}\) equal to?</p></div><ol class="rv-opts" data-ans="d"><li><b>(a)</b> \(\overrightarrow{AD}\)</li><li><b>(b)</b> \(\overrightarrow{BC}\)</li><li><b>(c)</b> \(\vec{0}\)</li><li><b>(d)</b> \(2\overrightarrow{AD}\)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">By the triangle law,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{AB} = \overrightarrow{AD} + \overrightarrow{DB}\) and \(\overrightarrow{AC} = \overrightarrow{AD} + \overrightarrow{DC}\)<br>
+Since \(\overrightarrow{DB} + \overrightarrow{DC} = \vec{0}\),<br>
+<span class="ind" style="width:1.5cm"></span>The sum is \(2\overrightarrow{AD}\).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (d) \(2\overrightarrow{AD}\).</div><div class="sol lang-np" lang="ne">त्रिभुज नियमअनुसार,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{AB} = \overrightarrow{AD} + \overrightarrow{DB}\) र \(\overrightarrow{AC} = \overrightarrow{AD} + \overrightarrow{DC}\)<br>
+\(\overrightarrow{DB} + \overrightarrow{DC} = \vec{0}\) भएकाले,<br>
+<span class="ind" style="width:1.5cm"></span>योगफल \(2\overrightarrow{AD}\) हुन्छ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (d) \(2\overrightarrow{AD}\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (d)</p></div></article><article class="q" id="q-1J" style="--unit:var(--u-limit)"><div class="q-head"><span class="q-no">1J</span><span class="q-area">Limit and Continuity</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">फलन \(f\) चाहिँ \(x = 3\) मा निरन्तर छ र \(x &lt; 3\) का लागि \(f(x) = 2x - 1\) छ । \(f(3)\) कति हुन्छ ?</p><p class="en">A function \(f\) is continuous at \(x = 3\) and \(f(x) = 2x - 1\) for \(x &lt; 3\). What is \(f(3)\)?</p></div><ol class="rv-opts" data-ans="c"><li><b>(a)</b> \(3\)</li><li><b>(b)</b> \(6\)</li><li><b>(c)</b> \(5\)</li><li><b>(d)</b> पत्ता लगाउन सकिँदैन (Cannot be found)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{For continuity,}}\\[4pt]\phantom{\text{or}}&amp;f(3)&amp;= \lim\limits_{x \to 3^-} (2x - 1)\\[4pt]&amp;&amp;= 5\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (c) \(5\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{निरन्तरताका लागि,}}\\[4pt]\phantom{\text{वा}}&amp;f(3)&amp;= \lim\limits_{x \to 3^-} (2x - 1)\\[4pt]&amp;&amp;= 5\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (c) \(5\) हो ।</div></div><p class="rv-short"><b>Answer:</b> (c)</p></div></article><article class="q" id="q-1K" style="--unit:var(--u-statistics)"><div class="q-head"><span class="q-no">1K</span><span class="q-area">Statistics</span><span class="q-marks">1 mark</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">एउटा तथ्याङ्कको विचलनाङ्क \(0\) छ । यसले के देखाउँछ ?</p><p class="en">The coefficient of variation of a data set is \(0\). What does this show?</p></div><ol class="rv-opts" data-ans="b"><li><b>(a)</b> मध्यक शून्य छ (The mean is zero.)</li><li><b>(b)</b> सबै मान बराबर छन् (All values are equal.)</li><li><b>(c)</b> तथ्याङ्क धेरै फैलिएको छ (The data are widely spread.)</li><li><b>(d)</b> केही भन्न सकिँदैन (Nothing can be said.)</li></ol></div><div class="solwrap"><div><div class="sol lang-en">C.V. \(= 0\) means<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;\sigma&amp;= 0\end{array}\)<br>
+So,<br>
+<span class="ind" style="width:1.5cm"></span>No value differs from the mean; all values are equal.<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The correct option is (b) all values are equal.</div><div class="sol lang-np" lang="ne">C.V. \(= 0\) को अर्थ<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{वा}}&amp;\sigma&amp;= 0\end{array}\)<br>
+त्यसैले,<br>
+<span class="ind" style="width:1.5cm"></span>कुनै पनि मान मध्यकभन्दा फरक छैन; सबै मान बराबर छन् ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सही विकल्प (b) सबै मान बराबर छन् हो ।</div></div><p class="rv-short"><b>Answer:</b> (b)</p></div></article><h2 class="group-h">Group B <small>40 marks</small></h2><article class="q" id="q-2" style="--unit:var(--u-algebra)"><div class="q-head"><span class="q-no">2</span><span class="q-area">Algebra</span><span class="q-marks">3 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">एउटा त्रिघातीय समीकरण \(p(x) = x^3 - 3x^2 - 16x - 12 = 0\) छ ।</p><p class="en">A cubic equation is \(p(x) = x^3 - 3x^2 - 16x - 12 = 0\).</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">\(p(x) = 0\) का सबै सम्भावित परिमेय मूलहरू लेख्नुहोस् ।</p><p class="en">List all the possible rational roots of \(p(x) = 0\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">गुणनखण्ड साध्य प्रयोग गरी \(p(x) = 0\) का सबै मूलहरू पत्ता लगाउनुहोस् ।</p><p class="en">Use the factor theorem to find all the roots of \(p(x) = 0\).</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>The constant term is \(-12\) and the leading coefficient is \(1\).<br>
+So the possible rational roots are the factors of \(12\):<br>
+<span class="ind" style="width:1.5cm"></span>\(\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12\)</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>अचर पद \(-12\) र अग्र गुणाङ्क \(1\) छ ।<br>
+त्यसैले सम्भावित परिमेय मूलहरू \(12\) का गुणनखण्डहरू हुन्:<br>
+<span class="ind" style="width:1.5cm"></span>\(\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12\)</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;p(-1)&amp;= -1 - 3 + 16 - 12\\[4pt]&amp;&amp;= 0\end{array}\)<br>
+By the factor theorem,<br>
+<span class="ind" style="width:1.5cm"></span>\((x + 1)\) is a factor of \(p(x)\).<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Dividing }p(x)\text{ by }x + 1\text{,}}\\[4pt]\phantom{\text{or}}&amp;p(x)&amp;= (x + 1)(x^2 - 4x - 12)\\[4pt]&amp;&amp;= (x + 1)(x - 6)(x + 2)\end{array}\)<br>
+Now \(p(x) = 0\) gives<br>
+<span class="ind" style="width:1.5cm"></span>\(x + 1 = 0\), \(x - 6 = 0\) or \(x + 2 = 0\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The roots are \(6\), \(-1\) and \(-2\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;p(-1)&amp;= -1 - 3 + 16 - 12\\[4pt]&amp;&amp;= 0\end{array}\)<br>
+गुणनखण्ड साध्यअनुसार,<br>
+<span class="ind" style="width:1.5cm"></span>\((x + 1)\) चाहिँ \(p(x)\) को गुणनखण्ड हो ।<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{p(x)\text{ लाई }x + 1\text{ ले भाग गर्दा,}}\\[4pt]\phantom{\text{वा}}&amp;p(x)&amp;= (x + 1)(x^2 - 4x - 12)\\[4pt]&amp;&amp;= (x + 1)(x - 6)(x + 2)\end{array}\)<br>
+अब \(p(x) = 0\) बाट,<br>
+<span class="ind" style="width:1.5cm"></span>\(x + 1 = 0\), \(x - 6 = 0\) वा \(x + 2 = 0\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>मूलहरू \(6\), \(-1\) र \(-2\) हुन् ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12\) &ensp; (b) \(6\), \(-1\), \(-2\)</p></div></article><article class="q" id="q-3" style="--unit:var(--u-algebra)"><div class="q-head"><span class="q-no">3</span><span class="q-area">Algebra</span><span class="q-marks">4 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">दशरथ रङ्गशालामा जमिनबाट किक गरिएको फुटबल \(y = -x^2 + 8x\) बाटोमा जान्छ, जहाँ \(x\) m किकबाटको तेर्सो दूरी र \(y\) m उचाइ हो ।</p><p class="en">At Dasharath Stadium, a football kicked from the ground follows \(y = -x^2 + 8x\), where \(x\) m is the horizontal distance from the kick and \(y\) m the height.</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">\(y = -x^2 + 8x\) लाई \(y = -(x - h)^2 + k\) को रूपमा लेख्नुहोस् ।</p><p class="en">Write \(y = -x^2 + 8x\) in the form \(y = -(x - h)^2 + k\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">बाटोको लेखाचित्र खिच्नुहोस् । शीर्षबिन्दु, सममिति अक्ष र जमिन काटिने बिन्दुहरू देखाउनुहोस् ।</p><p class="en">Sketch the path. Show the vertex, the axis of symmetry and the points where it meets the ground.</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">एक जना गोलकिपर \(x = 7.5\) मा उभिएका छन् र \(2.5\) m सम्म हात पुर्‍याउन सक्छन् । हरि भन्छन्, उनले बल समात्न सक्छन् । लेखाचित्रको प्रयोग गरी उनको भनाइ जाँच्नुहोस् ।</p><p class="en">A goalkeeper stands at \(x = 7.5\) and can reach up to \(2.5\) m. Hari says he can catch the ball. Use the graph to judge his claim.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;y&amp;= -(x^2 - 8x)\\[4pt]&amp;&amp;= -(x^2 - 8x + 16) + 16\\[4pt]\rlap{\text{Therefore,}}\\[4pt]&amp;y&amp;= -(x - 4)^2 + 16\end{array}\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;y&amp;= -(x^2 - 8x)\\[4pt]&amp;&amp;= -(x^2 - 8x + 16) + 16\\[4pt]\rlap{\text{तसर्थ,}}\\[4pt]&amp;y&amp;= -(x - 4)^2 + 16\end{array}\)</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">From part (a),<br>
+<span class="ind" style="width:1.5cm"></span>Vertex \(= (4, 16)\) and axis of symmetry: \(x = 4\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Putting }y = 0\text{,}}\\[4pt]&amp;(x - 4)^2&amp;= 16\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;x - 4&amp;= \pm 4\\[4pt]\text{or}&amp;x&amp;= 0\text{ or }x = 8\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The graph meets the ground at \((0, 0)\) and \((8, 0)\), as shown in the figure.</div><div class="sol lang-np" lang="ne">भाग (a) बाट,<br>
+<span class="ind" style="width:1.5cm"></span>शीर्षबिन्दु \(= (4, 16)\) र सममिति अक्ष: \(x = 4\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{y = 0\text{ राख्दा,}}\\[4pt]&amp;(x - 4)^2&amp;= 16\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;x - 4&amp;= \pm 4\\[4pt]\text{वा}&amp;x&amp;= 0\text{ वा }x = 8\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>लेखाचित्रले जमिनलाई \((0, 0)\) र \((8, 0)\) मा काट्छ, चित्रमा देखाइएझैँ ।</div><figure class="sol-fig"><div id="s51_football" class="jxgbox fig" style="width:400px; height:383px;"></div></figure></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{From the graph, at }x = 7.5\text{,}}\\[4pt]\phantom{\text{or}}&amp;y&amp;= -(7.5 - 4)^2 + 16\\[4pt]&amp;&amp;= -12.25 + 16\\[4pt]&amp;&amp;= 3.75\end{array}\)<br>
+It shows that<br>
+<span class="ind" style="width:1.5cm"></span>the ball passes \(3.75\) m high, and \(3.75 &gt; 2.5\).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Hari is wrong; the ball goes over the goalkeeper.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{लेखाचित्रबाट }x = 7.5\text{ मा,}}\\[4pt]\phantom{\text{वा}}&amp;y&amp;= -(7.5 - 4)^2 + 16\\[4pt]&amp;&amp;= -12.25 + 16\\[4pt]&amp;&amp;= 3.75\end{array}\)<br>
+यसले देखाउँछ कि<br>
+<span class="ind" style="width:1.5cm"></span>बल \(3.75\) m उचाइमा जान्छ र \(3.75 &gt; 2.5\) हुन्छ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>हरिको भनाइ गलत छ; बल गोलकिपरमाथिबाट जान्छ ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(y = -(x - 4)^2 + 16\) &ensp; (b) vertex \((4, 16)\), \(x = 4\), \((0, 0)\), \((8, 0)\) &ensp; (c) No (\(3.75\) m \(&gt; 2.5\) m)</p></div></article><article class="q" id="q-4" style="--unit:var(--u-algebra)"><div class="q-head"><span class="q-no">4</span><span class="q-area">Algebra</span><span class="q-marks">3 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">क्याल्कुलेटरका दुई बटनले \(f(x) = 2x - 3\) र \(g(x) = x^2 + 1\) अनुसार काम गर्छन् ।</p><p class="en">Two keys of a calculator work as \(f(x) = 2x - 3\) and \(g(x) = x^2 + 1\).</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">कुनै फलनको विपरीत फलन हुने सर्त लेख्नुहोस् ।</p><p class="en">Write the condition for a function to have an inverse.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">\((g \circ f)(x)\) र \((g \circ f)(2)\) पत्ता लगाउनुहोस् ।</p><p class="en">Find \((g \circ f)(x)\) and \((g \circ f)(2)\).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">सीता भन्छिन्, \(x\) को एउटा मात्र मानले \((f \circ g)(x) = 15\) दिन्छ । के उनी ठिक छिन् ? पुष्टि गर्नुहोस् ।</p><p class="en">Sita says that only one value of \(x\) gives \((f \circ g)(x) = 15\). Is she right? Justify.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">We know that,<br>
+<span class="ind" style="width:1.5cm"></span>a function has an inverse if it is one-to-one and onto.</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ,<br>
+<span class="ind" style="width:1.5cm"></span>फलन एक-एक र सम्पूर्ण भए मात्र यसको विपरीत फलन हुन्छ ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;(g \circ f)(x)&amp;= g(2x - 3)\\[4pt]&amp;&amp;= (2x - 3)^2 + 1\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;(g \circ f)(2)&amp;= 1^2 + 1\\[4pt]&amp;&amp;= 2\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\((g \circ f)(x) = (2x - 3)^2 + 1\) and \((g \circ f)(2) = 2\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;(g \circ f)(x)&amp;= g(2x - 3)\\[4pt]&amp;&amp;= (2x - 3)^2 + 1\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;(g \circ f)(2)&amp;= 1^2 + 1\\[4pt]&amp;&amp;= 2\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\((g \circ f)(x) = (2x - 3)^2 + 1\) र \((g \circ f)(2) = 2\)</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;(f \circ g)(x)&amp;= 2(x^2 + 1) - 3\\[4pt]&amp;&amp;= 2x^2 - 1\\[4pt]\rlap{\text{Putting }2x^2 - 1 = 15\text{,}}\\[4pt]&amp;x^2&amp;= 8\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;x&amp;= \pm 2\sqrt{2}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Sita is wrong; two values, \(x = 2\sqrt{2}\) and \(x = -2\sqrt{2}\), give \(15\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;(f \circ g)(x)&amp;= 2(x^2 + 1) - 3\\[4pt]&amp;&amp;= 2x^2 - 1\\[4pt]\rlap{2x^2 - 1 = 15\text{ राख्दा,}}\\[4pt]&amp;x^2&amp;= 8\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;x&amp;= \pm 2\sqrt{2}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सीताको भनाइ गलत छ; \(x = 2\sqrt{2}\) र \(x = -2\sqrt{2}\) दुवैले \(15\) दिन्छन् ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) one-to-one and onto &ensp; (b) \((2x - 3)^2 + 1\); \(2\) &ensp; (c) No, \(x = \pm 2\sqrt{2}\)</p></div></article><article class="q" id="q-5" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">5</span><span class="q-area">Trigonometry</span><span class="q-marks">3 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">कोण \(A\) को अपवर्त्य कोण \(\dfrac{A}{2}\) लाई विचार गर्नुहोस् । \(c = \cos\dfrac{A}{2}\) र \(s = \sin\dfrac{A}{2}\) लेख्नुहोस् ।</p><p class="en">Consider the sub-multiple angle \(\dfrac{A}{2}\) of an angle \(A\). Write \(c = \cos\dfrac{A}{2}\) and \(s = \sin\dfrac{A}{2}\).</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">\(\sin^2\dfrac{A}{2}\) लाई \(\cos A\) को रूपमा लेख्नुहोस् ।</p><p class="en">Write \(\sin^2\dfrac{A}{2}\) in terms of \(\cos A\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">\(\dfrac{\cos A}{1 + \sin A} = \dfrac{1 - \tan\dfrac{A}{2}}{1 + \tan\dfrac{A}{2}}\) हुन्छ भनी प्रमाणित गर्नुहोस् ।</p><p class="en">Prove that \(\dfrac{\cos A}{1 + \sin A} = \dfrac{1 - \tan\dfrac{A}{2}}{1 + \tan\dfrac{A}{2}}\).</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{We know that,}}\\[4pt]\phantom{\text{or}}&amp;\sin^2\dfrac{A}{2}&amp;= \dfrac{1 - \cos A}{2}\end{array}\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{हामीलाई थाहा छ,}}\\[4pt]\phantom{\text{वा}}&amp;\sin^2\dfrac{A}{2}&amp;= \dfrac{1 - \cos A}{2}\end{array}\)</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\cos A&amp;= c^2 - s^2\\[4pt]&amp;&amp;= (c - s)(c + s)\\[4pt]&amp;1 + \sin A&amp;= c^2 + s^2 + 2cs\\[4pt]&amp;&amp;= (c + s)^2\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;\text{LHS}&amp;= \dfrac{(c - s)(c + s)}{(c + s)^2}\\[8pt]&amp;&amp;= \dfrac{c - s}{c + s}\end{array}\)<br>
+Dividing the numerator and the denominator by \(c\),<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;\text{LHS}&amp;= \dfrac{1 - \tan\dfrac{A}{2}}{1 + \tan\dfrac{A}{2}}\\[8pt]&amp;&amp;= \text{RHS}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The identity is proved.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\cos A&amp;= c^2 - s^2\\[4pt]&amp;&amp;= (c - s)(c + s)\\[4pt]&amp;1 + \sin A&amp;= c^2 + s^2 + 2cs\\[4pt]&amp;&amp;= (c + s)^2\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;\text{बायाँ पक्ष}&amp;= \dfrac{(c - s)(c + s)}{(c + s)^2}\\[8pt]&amp;&amp;= \dfrac{c - s}{c + s}\\[8pt]\rlap{\text{अंश र हरलाई }c\text{ ले भाग गर्दा,}}\\[4pt]&amp;\text{बायाँ पक्ष}&amp;= \dfrac{1 - \tan\dfrac{A}{2}}{1 + \tan\dfrac{A}{2}}\\[8pt]&amp;&amp;= \text{दायाँ पक्ष}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सर्वसमिका प्रमाणित भयो ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(\dfrac{1 - \cos A}{2}\) &ensp; (b) proved</p></div></article><article class="q" id="q-6" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">6</span><span class="q-area">Trigonometry</span><span class="q-marks">2 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">यदि \(A + B + C = 180^\circ\) भए \(\cos A + \cos B - \cos C = -1 + 4\cos\dfrac{A}{2}\cos\dfrac{B}{2}\sin\dfrac{C}{2}\) हुन्छ । एउटा झुन्ड्याइएको त्रिभुजाकार चिह्नका कोणहरू \(A = 120^\circ\), \(B = 30^\circ\) र \(C = 30^\circ\) छन् ।</p><p class="en">If \(A + B + C = 180^\circ\), then \(\cos A + \cos B - \cos C = -1 + 4\cos\dfrac{A}{2}\cos\dfrac{B}{2}\sin\dfrac{C}{2}\). A triangular hanging sign has angles \(A = 120^\circ\), \(B = 30^\circ\) and \(C = 30^\circ\).</p></div><figure class="sol-fig"><div id="s51_hangsign" class="jxgbox fig" style="width:400px; height:287px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">\(\cos C + \cos D\) लाई गुणनको रूपमा लेख्नुहोस् ।</p><p class="en">Write \(\cos C + \cos D\) as a product.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">चिह्नका कोणहरूका लागि सर्वसमिका परीक्षण गर्नुहोस् ।</p><p class="en">Verify the identity for the angles of the sign.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{We know that,}}\\[4pt]\phantom{\text{or}}&amp;\cos C + \cos D&amp;= 2\cos\dfrac{C + D}{2}\cos\dfrac{C - D}{2}\end{array}\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{हामीलाई थाहा छ,}}\\[4pt]\phantom{\text{वा}}&amp;\cos C + \cos D&amp;= 2\cos\dfrac{C + D}{2}\cos\dfrac{C - D}{2}\end{array}\)</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;120^\circ + 30^\circ + 30^\circ&amp;= 180^\circ\\[4pt]&amp;\text{LHS}&amp;= \cos 120^\circ + \cos 30^\circ - \cos 30^\circ\\[4pt]&amp;&amp;= -\dfrac{1}{2}\\[8pt]&amp;\text{RHS}&amp;= -1 + 4\cos 60^\circ \cos 15^\circ \sin 15^\circ\\[4pt]&amp;&amp;= -1 + 2\cos 60^\circ \sin 30^\circ\\[4pt]&amp;&amp;= -1 + 2 \times \dfrac{1}{2} \times \dfrac{1}{2}\\[8pt]&amp;&amp;= -\dfrac{1}{2}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>LHS \(=\) RHS, so the identity is verified.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;120^\circ + 30^\circ + 30^\circ&amp;= 180^\circ\\[4pt]&amp;\text{बायाँ पक्ष}&amp;= \cos 120^\circ + \cos 30^\circ - \cos 30^\circ\\[4pt]&amp;&amp;= -\dfrac{1}{2}\\[8pt]&amp;\text{दायाँ पक्ष}&amp;= -1 + 4\cos 60^\circ \cos 15^\circ \sin 15^\circ\\[4pt]&amp;&amp;= -1 + 2\cos 60^\circ \sin 30^\circ\\[4pt]&amp;&amp;= -1 + 2 \times \dfrac{1}{2} \times \dfrac{1}{2}\\[8pt]&amp;&amp;= -\dfrac{1}{2}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>बायाँ पक्ष \(=\) दायाँ पक्ष, त्यसैले सर्वसमिका परीक्षण भयो ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(2\cos\dfrac{C + D}{2}\cos\dfrac{C - D}{2}\) &ensp; (b) both sides \(= -\dfrac{1}{2}\)</p></div></article><article class="q" id="q-7" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">7</span><span class="q-area">Trigonometry</span><span class="q-marks">4 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">भरतपुरको एउटा विद्यालय भवन \(BD\) को समथर छानामा झन्डाको खम्बा \(DC\) छ । फेद \(B\) बाट \(30\) m टाढा जमिनको बिन्दु \(A\) बाट खम्बाको फेद \(D\) र टुप्पो \(C\) का उन्नतांश कोणहरू \(45^\circ\) र \(60^\circ\) छन् ।</p><p class="en">A flagpole \(DC\) stands on the flat roof of a school building \(BD\) in Bharatpur. From a point \(A\) on the ground \(30\) m from the foot \(B\), the angles of elevation of the bottom \(D\) and the top \(C\) of the flagpole are \(45^\circ\) and \(60^\circ\).</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">अवस्थालाई जनाउने नामाङ्कित चित्र बनाउनुहोस् ।</p><p class="en">Draw a labelled diagram of the situation.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">भवनको उचाइ र झन्डाको खम्बाको लम्बाइ पत्ता लगाउनुहोस् ।</p><p class="en">Find the height of the building and the length of the flagpole.</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">राम भन्छन्, झन्डाको खम्बा भवनभन्दा छोटो छ । पुष्टि गर्नुहोस् ।</p><p class="en">Ram says that the flagpole is shorter than the building. Justify.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">In the figure, \(AB = 30\) m, \(BD\) is the building and \(DC\) is the flagpole.<br>
+Here,<br>
+<span class="ind" style="width:1.5cm"></span>\(\angle DAB = 45^\circ\) and \(\angle CAB = 60^\circ\)</div><div class="sol lang-np" lang="ne">चित्रमा \(AB = 30\) m, \(BD\) भवन र \(DC\) झन्डाको खम्बा हो ।<br>
+यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\angle DAB = 45^\circ\) र \(\angle CAB = 60^\circ\)</div><figure class="sol-fig"><div id="s51_flagroof" class="jxgbox fig" style="width:341px; height:439px;"></div></figure></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{In right-angled }\triangle DBA\text{,}}\\[4pt]\phantom{\text{or}}&amp;BD&amp;= 30\tan 45^\circ\\[4pt]&amp;&amp;= 30\text{ m}\\[4pt]\rlap{\text{In right-angled }\triangle CBA\text{,}}\\[4pt]&amp;BC&amp;= 30\tan 60^\circ\\[4pt]&amp;&amp;= 30\sqrt{3}\text{ m}\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;DC&amp;= 30\sqrt{3} - 30\\[4pt]&amp;&amp;= 30(\sqrt{3} - 1)\\[4pt]&amp;&amp;= 21.96\text{ m}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The building is \(30\) m tall and the flagpole is about \(21.96\) m long.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{समकोण }\triangle DBA\text{ मा,}}\\[4pt]\phantom{\text{वा}}&amp;BD&amp;= 30\tan 45^\circ\\[4pt]&amp;&amp;= 30\text{ m}\\[4pt]\rlap{\text{समकोण }\triangle CBA\text{ मा,}}\\[4pt]&amp;BC&amp;= 30\tan 60^\circ\\[4pt]&amp;&amp;= 30\sqrt{3}\text{ m}\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;DC&amp;= 30\sqrt{3} - 30\\[4pt]&amp;&amp;= 30(\sqrt{3} - 1)\\[4pt]&amp;&amp;= 21.96\text{ m}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>भवन \(30\) m अग्लो र खम्बा करिब \(21.96\) m लामो छ ।</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{From part (b),}}\\[4pt]\phantom{\text{or}}&amp;21.96&amp;&lt; 30\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Ram is right.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{भाग (b) बाट,}}\\[4pt]\phantom{\text{वा}}&amp;21.96&amp;&lt; 30\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>रामको भनाइ ठिक छ ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) see figure &ensp; (b) \(30\) m; \(30(\sqrt{3} - 1) = 21.96\) m &ensp; (c) Yes</p></div></article><article class="q" id="q-8" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">8</span><span class="q-area">Geometry</span><span class="q-marks">3 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">सिमराको एउटा कारखानाको नक्सामा (\(1\) एकाइ \(= 10\) m) एउटा सिधा पर्खाल \(P(-4, -1)\) र \(Q(2, 2)\) भएर जान्छ । अर्को सिधा पर्खाल \(3x - y - 2 = 0\) छ ।</p><p class="en">On a plan of a factory in Simara (\(1\) unit \(= 10\) m), a straight wall passes through \(P(-4, -1)\) and \(Q(2, 2)\). Another straight wall is \(3x - y - 2 = 0\).</p></div><figure class="sol-fig"><div id="s51_walls" class="jxgbox fig" style="width:400px; height:282px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">झुकाव \(m_1\) र \(m_2\) भएका दुई रेखा समानान्तर हुने सर्त लेख्नुहोस् ।</p><p class="en">Write the condition for two lines with slopes \(m_1\) and \(m_2\) to be parallel.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">पर्खाल 1को समीकरण पत्ता लगाउनुहोस् ।</p><p class="en">Find the equation of Wall 1.</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">पर्खाल 1 र पर्खाल 2बिचको न्यूनकोण पत्ता लगाउनुहोस् ।</p><p class="en">Find the acute angle between Wall 1 and Wall 2.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">We know that,<br>
+<span class="ind" style="width:1.5cm"></span>Two lines are parallel if \(m_1 = m_2\).</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ,<br>
+<span class="ind" style="width:1.5cm"></span>\(m_1 = m_2\) भए दुई रेखा समानान्तर हुन्छन् ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>Slope, \(m_1 = \dfrac{2 - (-1)}{2 - (-4)} = \dfrac{1}{2}\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Using }y - y_1 = m(x - x_1)\text{ with }(-4, -1)\text{,}}\\[4pt]\phantom{\text{or}}&amp;y + 1&amp;= \dfrac{1}{2}(x + 4)\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Wall 1 is \(x - 2y + 2 = 0\).</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>झुकाव, \(m_1 = \dfrac{2 - (-1)}{2 - (-4)} = \dfrac{1}{2}\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{(-4, -1)\text{ लिई }y - y_1 = m(x - x_1)\text{ प्रयोग गर्दा,}}\\[4pt]\phantom{\text{वा}}&amp;y + 1&amp;= \dfrac{1}{2}(x + 4)\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>पर्खाल 1को समीकरण \(x - 2y + 2 = 0\) हो ।</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>\(m_1 = \dfrac{1}{2}\) and, from \(3x - y - 2 = 0\), \(m_2 = -\dfrac{a}{b} = 3\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]\phantom{\text{or}}&amp;\tan\theta&amp;= \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right|\\[8pt]&amp;&amp;= \left|\dfrac{\dfrac{1}{2} - (3)}{1 + (\dfrac{1}{2})(3)}\right|\\[8pt]&amp;&amp;= 1\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The acute angle is \(\theta = 45^\circ\).</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\(m_1 = \dfrac{1}{2}\) र \(3x - y - 2 = 0\) बाट \(m_2 = -\dfrac{a}{b} = 3\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]\phantom{\text{वा}}&amp;\tan\theta&amp;= \left|\dfrac{m_1 - m_2}{1 + m_1 m_2}\right|\\[8pt]&amp;&amp;= \left|\dfrac{\dfrac{1}{2} - (3)}{1 + (\dfrac{1}{2})(3)}\right|\\[8pt]&amp;&amp;= 1\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>न्यूनकोण \(\theta = 45^\circ\) हो ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(m_1 = m_2\) &ensp; (b) \(x - 2y + 2 = 0\) &ensp; (c) \(45^\circ\)</p></div></article><article class="q" id="q-9" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">9</span><span class="q-area">Geometry</span><span class="q-marks">4 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">काठमाडौँको एउटा गोलो स्केटिङ रिङ्कको किनारा \(x^2 + y^2 - 2x + 6y - 15 = 0\) छ (एकाइ: m) ।</p><p class="en">The edge of a round skating rink in Kathmandu is \(x^2 + y^2 - 2x + 6y - 15 = 0\) (unit: m).</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">वृत्तको केन्द्र र अर्धव्यास पत्ता लगाउनुहोस् ।</p><p class="en">Find the centre and the radius of the circle.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">एउटा क्यामेरा \(P(5, 0)\) मा छ । के यो रिङ्कको किनारामा छ ?</p><p class="en">A camera stands at \(P(5, 0)\). Is it on the edge of the rink?</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">एउटा सुरक्षा घेरा उही केन्द्र र \(2\) m बढी अर्धव्यास भएको वृत्त हो । यसको समीकरण पत्ता लगाउनुहोस् ।</p><p class="en">A safety barrier is a circle with the same centre and a radius \(2\) m more. Find its equation.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">Comparing with \(x^2 + y^2 + 2gx + 2fy + c = 0\),<br>
+<span class="ind" style="width:1.5cm"></span>\(g = -1\), \(f = 3\), \(c = -15\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]\phantom{\text{or}}&amp;\text{Centre}&amp;= (-g, -f)\\[4pt]&amp;&amp;= (1, -3)\\[4pt]&amp;\text{Radius}&amp;= \sqrt{g^2 + f^2 - c}\\[4pt]&amp;&amp;= \sqrt{1 + 9 + 15}\\[4pt]&amp;&amp;= 5\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Centre \(C(1, -3)\) and radius \(5\) m.</div><div class="sol lang-np" lang="ne">\(x^2 + y^2 + 2gx + 2fy + c = 0\) सँग तुलना गर्दा,<br>
+<span class="ind" style="width:1.5cm"></span>\(g = -1\), \(f = 3\), \(c = -15\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]\phantom{\text{वा}}&amp;\text{केन्द्र}&amp;= (-g, -f)\\[4pt]&amp;&amp;= (1, -3)\\[4pt]&amp;\text{अर्धव्यास}&amp;= \sqrt{g^2 + f^2 - c}\\[4pt]&amp;&amp;= \sqrt{1 + 9 + 15}\\[4pt]&amp;&amp;= 5\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>केन्द्र \(C(1, -3)\) र अर्धव्यास \(5\) m हो ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Putting }P(5, 0)\text{ in the equation,}}\\[4pt]\phantom{\text{or}}&amp;25 + 0 - 10 - 15&amp;= 0\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Yes, the camera \(P\) is on the edge.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{समीकरणमा }P(5, 0)\text{ राख्दा,}}\\[4pt]\phantom{\text{वा}}&amp;25 + 0 - 10 - 15&amp;= 0\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>हो, क्यामेरा \(P\) किनारामा छ ।</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]&amp;\text{Centre}&amp;= (1, -3)\\[4pt]&amp;\text{Radius}&amp;= 5 + 2\\[4pt]&amp;&amp;= 7\\[4pt]\rlap{\text{Using }(x - h)^2 + (y - k)^2 = r^2\text{,}}\\[4pt]&amp;(x - 1)^2 + (y + 3)^2&amp;= 49\\[4pt]\text{or}&amp;x^2 - 2x + 1 + y^2 + 6y + 9&amp;= 49\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The barrier is \(x^2 + y^2 - 2x + 6y - 39 = 0\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]&amp;\text{केन्द्र}&amp;= (1, -3)\\[4pt]&amp;\text{अर्धव्यास}&amp;= 5 + 2\\[4pt]&amp;&amp;= 7\\[4pt]\rlap{(x - h)^2 + (y - k)^2 = r^2\text{ प्रयोग गर्दा,}}\\[4pt]&amp;(x - 1)^2 + (y + 3)^2&amp;= 49\\[4pt]\text{वा}&amp;x^2 - 2x + 1 + y^2 + 6y + 9&amp;= 49\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>सुरक्षा घेराको समीकरण \(x^2 + y^2 - 2x + 6y - 39 = 0\) हो ।</div><figure class="sol-fig"><div id="s51_rink" class="jxgbox fig" style="width:400px; height:400px;"></div></figure></div></div><p class="rv-short"><b>Answer:</b> (a) \((1, -3)\), \(5\) m &ensp; (b) Yes &ensp; (c) \(x^2 + y^2 - 2x + 6y - 39 = 0\)</p></div></article><article class="q" id="q-10" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">10</span><span class="q-area">Geometry</span><span class="q-marks">4 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">एउटा चित्रमा त्रिभुजाकार सोलार वाटर हिटर प्यानलका शीर्षबिन्दुहरू \(A(1, 1)\), \(B(4, 1)\) र \(C(1, 3)\) छन् ।</p><p class="en">A triangular solar water-heater panel on a drawing has vertices \(A(1, 1)\), \(B(4, 1)\) and \(C(1, 3)\).</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">X-अक्षमा परावर्तनको मेट्रिक्स लेख्नुहोस् ।</p><p class="en">Write the matrix of reflection in the X-axis.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">विस्थापन \(T = \begin{pmatrix} -3 \\ 2 \end{pmatrix}\) अन्तर्गत \(A\) को प्रतिबिम्ब पत्ता लगाउनुहोस् ।</p><p class="en">Find the image of \(A\) under the translation \(T = \begin{pmatrix} -3 \\ 2 \end{pmatrix}\).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">\(T\) पछि X-अक्षमा परावर्तन गर्दा \(\triangle ABC\) को प्रतिबिम्ब पत्ता लगाई दुवै त्रिभुज एउटै लेखाचित्रमा देखाउनुहोस् ।</p><p class="en">Find the image of \(\triangle ABC\) under \(T\) followed by the reflection in the X-axis, and draw both triangles on the same graph.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">We know that,<br>
+<span class="ind" style="width:1.5cm"></span>The matrix of reflection in the X-axis is \(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\).</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ,<br>
+<span class="ind" style="width:1.5cm"></span>X-अक्षमा परावर्तनको मेट्रिक्स \(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\) हो ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>\(T: (x, y) \to (x - 3, y + 2)\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(A(1, 1) \to A&#x27;(-2, 3)\)</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\(T: (x, y) \to (x - 3, y + 2)\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(A(1, 1) \to A&#x27;(-2, 3)\)</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">Under \(T\),<br>
+<span class="ind" style="width:1.5cm"></span>\(A(1, 1) \to A&#x27;(-2, 3)\), \(B(4, 1) \to B&#x27;(1, 3)\), \(C(1, 3) \to C&#x27;(-2, 5)\)<br>
+Reflection in the X-axis: \((x, y) \to (x, -y)\). So<br>
+<span class="ind" style="width:1.5cm"></span>\(A&#x27;(-2, 3) \to A&#x27;&#x27;(-2, -3)\), \(B&#x27;(1, 3) \to B&#x27;&#x27;(1, -3)\), \(C&#x27;(-2, 5) \to C&#x27;&#x27;(-2, -5)\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The final image is \(\triangle A&#x27;&#x27;B&#x27;&#x27;C&#x27;&#x27;\) with \(A&#x27;&#x27;(-2, -3)\), \(B&#x27;&#x27;(1, -3)\), \(C&#x27;&#x27;(-2, -5)\), shown in the figure.</div><div class="sol lang-np" lang="ne">\(T\) अन्तर्गत,<br>
+<span class="ind" style="width:1.5cm"></span>\(A(1, 1) \to A&#x27;(-2, 3)\), \(B(4, 1) \to B&#x27;(1, 3)\), \(C(1, 3) \to C&#x27;(-2, 5)\)<br>
+X-अक्षमा परावर्तन: \((x, y) \to (x, -y)\) । त्यसैले,<br>
+<span class="ind" style="width:1.5cm"></span>\(A&#x27;(-2, 3) \to A&#x27;&#x27;(-2, -3)\), \(B&#x27;(1, 3) \to B&#x27;&#x27;(1, -3)\), \(C&#x27;(-2, 5) \to C&#x27;&#x27;(-2, -5)\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>अन्तिम प्रतिबिम्ब \(\triangle A&#x27;&#x27;B&#x27;&#x27;C&#x27;&#x27;\) हो, जसमा \(A&#x27;&#x27;(-2, -3)\), \(B&#x27;&#x27;(1, -3)\), \(C&#x27;&#x27;(-2, -5)\) छन्; चित्रमा देखाइएको छ ।</div><figure class="sol-fig"><div id="s51_heater" class="jxgbox fig" style="width:337px; height:440px;"></div></figure></div></div><p class="rv-short"><b>Answer:</b> (a) \(\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\) &ensp; (b) \(A&#x27;(-2, 3)\) &ensp; (c) \(A&#x27;&#x27;(-2, -3)\), \(B&#x27;&#x27;(1, -3)\), \(C&#x27;&#x27;(-2, -5)\)</p></div></article><article class="q" id="q-11" style="--unit:var(--u-vector)"><div class="q-head"><span class="q-no">11</span><span class="q-area">Vector</span><span class="q-marks">3 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">रुपन्देहीको एउटा सिधा पानी पाइपलाइन \(A(-4, 6)\) देखि \(B(8, 0)\) सम्म छ (एकाइ: km) । उद्गम बिन्दु \(O\) मा एउटा जलाशय छ ।</p><p class="en">A straight water pipeline in Rupandehi runs from \(A(-4, 6)\) to \(B(8, 0)\) (unit: km). A reservoir is at the origin \(O\).</p></div><figure class="sol-fig"><div id="s51_pipeline" class="jxgbox fig" style="width:400px; height:246px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">खण्ड सूत्र (आन्तरिक विभाजन) भेक्टर रूपमा लेख्नुहोस् ।</p><p class="en">Write the section formula (internal division) in vector form.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">एउटा भल्भ \(P\) ले \(AB\) लाई \(1 : 2\) को अनुपातमा भित्रबाट विभाजन गर्छ । \(P\) को स्थिति भेक्टर पत्ता लगाउनुहोस् ।</p><p class="en">A valve \(P\) divides \(AB\) internally in the ratio \(1 : 2\). Find the position vector of \(P\).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">हरि भन्छन्, जलाशयबाट पाइपलाइनका दुई छेउ न्यूनकोणमा देखिन्छन् । स्केलर गुणनद्वारा उनको भनाइ जाँच्नुहोस् ।</p><p class="en">Hari says that the two ends of the pipeline are seen from the reservoir at an acute angle. Check his claim with the scalar product.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">We know that,<br>
+<span class="ind" style="width:1.5cm"></span>If \(P\) divides \(AB\) internally in the ratio \(m : n\), then \(\overrightarrow{OP} = \dfrac{m\overrightarrow{OB} + n\overrightarrow{OA}}{m + n}\).</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ,<br>
+<span class="ind" style="width:1.5cm"></span>यदि \(P\) ले \(AB\) लाई \(m : n\) मा भित्रबाट विभाजन गर्छ भने \(\overrightarrow{OP} = \dfrac{m\overrightarrow{OB} + n\overrightarrow{OA}}{m + n}\) हुन्छ ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{OA} = -4\vec{i} + 6\vec{j}\), \(\overrightarrow{OB} = 8\vec{i}\), \(m = 1\), \(n = 2\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]\phantom{\text{or}}&amp;\overrightarrow{OP}&amp;= \dfrac{1(8\vec{i}) + 2(-4\vec{i} + 6\vec{j})}{3}\\[8pt]&amp;&amp;= \dfrac{12\vec{j}}{3}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{OP} = 4\vec{j}\), i.e. \(P(0, 4)\).</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{OA} = -4\vec{i} + 6\vec{j}\), \(\overrightarrow{OB} = 8\vec{i}\), \(m = 1\), \(n = 2\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]\phantom{\text{वा}}&amp;\overrightarrow{OP}&amp;= \dfrac{1(8\vec{i}) + 2(-4\vec{i} + 6\vec{j})}{3}\\[8pt]&amp;&amp;= \dfrac{12\vec{j}}{3}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{OP} = 4\vec{j}\) अर्थात् \(P(0, 4)\) हो ।</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\overrightarrow{OA} \cdot \overrightarrow{OB}&amp;= x_1x_2 + y_1y_2\\[4pt]&amp;&amp;= (-4)(8) + (6)(0)\\[4pt]&amp;&amp;= -32\\[4pt]&amp;&amp;&lt; 0\end{array}\)<br>
+It shows that<br>
+<span class="ind" style="width:1.5cm"></span>\(\cos\angle AOB &lt; 0\), so \(\angle AOB\) is obtuse.<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Hari is wrong.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\overrightarrow{OA} \cdot \overrightarrow{OB}&amp;= x_1x_2 + y_1y_2\\[4pt]&amp;&amp;= (-4)(8) + (6)(0)\\[4pt]&amp;&amp;= -32\\[4pt]&amp;&amp;&lt; 0\end{array}\)<br>
+यसले देखाउँछ कि<br>
+<span class="ind" style="width:1.5cm"></span>\(\cos\angle AOB &lt; 0\), त्यसैले \(\angle AOB\) अधिककोण हो ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>हरिको भनाइ गलत छ ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(\dfrac{m\overrightarrow{OB} + n\overrightarrow{OA}}{m + n}\) &ensp; (b) \(4\vec{j}\) &ensp; (c) No, obtuse (product \(= -32\))</p></div></article><article class="q" id="q-12" style="--unit:var(--u-statistics)"><div class="q-head"><span class="q-no">12</span><span class="q-area">Statistics</span><span class="q-marks">3 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">बाकस चित्रहरूले पोखराका दुई मःम पसल X र Y मा प्रतिघण्टा आउने ग्राहक सङ्ख्या देखाउँछन् ।</p><p class="en">The box plots show the number of customers per hour at two momo shops X and Y in Pokhara.</p></div><figure class="sol-fig"><div id="s51_momo" class="jxgbox fig" style="width:400px; height:213px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">बाकस चित्रबाट पसल Xको मध्यिका प्रतिघण्टा ग्राहक सङ्ख्या पढ्नुहोस् ।</p><p class="en">Read the median number of customers per hour of Shop X from the box plot.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">पसल Yको चतुर्थांशीय भिन्नताको गुणाङ्क पत्ता लगाउनुहोस् ।</p><p class="en">Find the coefficient of quartile deviation of Shop Y.</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">कुन तथ्याङ्क बढी स्थिर (consistent) छ ? कारण दिनुहोस् ।</p><p class="en">Which data set is more consistent? Give a reason.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">The line inside the box of Shop X is at \(12\).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The median number of customers per hour of Shop X is \(12\) .</div><div class="sol lang-np" lang="ne">पसल Xको बाकसभित्रको रेखा \(12\) मा छ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>पसल Xको मध्यिका प्रतिघण्टा ग्राहक सङ्ख्या \(12\)  हो ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">From the box plot of Shop Y,<br>
+<span class="ind" style="width:1.5cm"></span>\(Q_1 = 9\) and \(Q_3 = 14\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]\phantom{\text{or}}&amp;\text{Coefficient of Q.D.}&amp;= \dfrac{Q_3 - Q_1}{Q_3 + Q_1}\\[8pt]&amp;&amp;= \dfrac{14 - 9}{14 + 9}\\[8pt]&amp;&amp;= \dfrac{5}{23}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Coefficient of Q.D. \(= 0.22\)</div><div class="sol lang-np" lang="ne">पसल Yको बक्स प्लटबाट,<br>
+<span class="ind" style="width:1.5cm"></span>\(Q_1 = 9\) र \(Q_3 = 14\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]\phantom{\text{वा}}&amp;\text{चतुर्थांशीय विचलनको गुणाङ्क}&amp;= \dfrac{Q_3 - Q_1}{Q_3 + Q_1}\\[8pt]&amp;&amp;= \dfrac{14 - 9}{14 + 9}\\[8pt]&amp;&amp;= \dfrac{5}{23}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>चतुर्थांशीय भिन्नताको गुणाङ्क \(= 0.22\)</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">For Shop X,<br>
+<span class="ind" style="width:1.5cm"></span>\(Q_1 = 8\), \(Q_3 = 15\), coefficient of Q.D. \(= \dfrac{7}{23} = 0.30\)<br>
+It shows that<br>
+<span class="ind" style="width:1.5cm"></span>\(0.22 &lt; 0.30\); the smaller coefficient shows less spread.<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Shop Y is more consistent.</div><div class="sol lang-np" lang="ne">पसल Xका लागि,<br>
+<span class="ind" style="width:1.5cm"></span>\(Q_1 = 8\), \(Q_3 = 15\), चतुर्थांशीय भिन्नताको गुणाङ्क \(= \dfrac{7}{23} = 0.30\)<br>
+यसले देखाउँछ कि<br>
+<span class="ind" style="width:1.5cm"></span>\(0.22 &lt; 0.30\); सानो गुणाङ्कले कम फैलावट देखाउँछ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>पसल Y बढी स्थिर छ ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(12\)  &ensp; (b) \(= 0.22\) &ensp; (c) Shop Y</p></div></article><article class="q" id="q-13" style="--unit:var(--u-limit)"><div class="q-head"><span class="q-no">13</span><span class="q-area">Limit and Continuity</span><span class="q-marks">4 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">एउटा फलन \(f(x) = \begin{cases} x - 2, &amp; x &lt; 5 \\ 1, &amp; x = 5 \\ -x + 8, &amp; x &gt; 5 \end{cases}\) ले परिभाषित छ ।</p><p class="en">A function is defined as \(f(x) = \begin{cases} x - 2, &amp; x &lt; 5 \\ 1, &amp; x = 5 \\ -x + 8, &amp; x &gt; 5 \end{cases}\)</p></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">फलन \(f\) चाहिँ \(x = a\) मा निरन्तर हुने सर्तहरू लेख्नुहोस् ।</p><p class="en">Write the conditions for a function \(f\) to be continuous at \(x = a\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">\(x = 5\) मा \(f\) का बायाँ र दायाँ सीमान्त मानहरू पत्ता लगाउनुहोस् ।</p><p class="en">Find the left-hand and the right-hand limits of \(f\) at \(x = 5\).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">\(f(5)\) पत्ता लगाई \(f\) चाहिँ \(x = 5\) मा निरन्तर छ कि छैन निर्णय गर्नुहोस् ।</p><p class="en">Find \(f(5)\) and decide whether \(f\) is continuous at \(x = 5\).</p></div></li><li><span class="pl">(d)</span><div><p class="np" lang="ne">\(f\) लाई \(x = 5\) मा निरन्तर बनाउन \(f(5)\) लाई कसरी पुनःपरिभाषित गर्नुपर्छ ? कारण दिनुहोस् ।</p><p class="en">How should \(f(5)\) be redefined to make \(f\) continuous at \(x = 5\)? Give a reason.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">We know that \(f\) is continuous at \(x = a\) if<br>
+<span class="ind" style="width:1.5cm"></span>\(f(a)\) is defined, \(\lim\limits_{x \to a} f(x)\) exists, and \(\lim\limits_{x \to a} f(x) = f(a)\).</div><div class="sol lang-np" lang="ne">हामीलाई थाहा छ, \(f\) चाहिँ \(x = a\) मा निरन्तर हुन<br>
+<span class="ind" style="width:1.5cm"></span>\(f(a)\) परिभाषित हुनुपर्छ, \(\lim\limits_{x \to a} f(x)\) को अस्तित्व हुनुपर्छ र \(\lim\limits_{x \to a} f(x) = f(a)\) हुनुपर्छ ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\text{LHL}&amp;= \lim\limits_{x \to 5^-} (x - 2)\\[4pt]&amp;&amp;= 5 - 2\\[4pt]&amp;&amp;= 3\\[4pt]&amp;\text{RHL}&amp;= \lim\limits_{x \to 5^+} (-x + 8)\\[4pt]&amp;&amp;= -(5) + 8\\[4pt]&amp;&amp;= 3\\[4pt]\rlap{\text{Therefore,}}\\[4pt]&amp;\text{LHL}&amp;= \text{RHL}\\[4pt]&amp;&amp;= 3\end{array}\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\text{बायाँ सीमान्त मान}&amp;= \lim\limits_{x \to 5^-} (x - 2)\\[4pt]&amp;&amp;= 5 - 2\\[4pt]&amp;&amp;= 3\\[4pt]&amp;\text{दायाँ सीमान्त मान}&amp;= \lim\limits_{x \to 5^+} (-x + 8)\\[4pt]&amp;&amp;= -(5) + 8\\[4pt]&amp;&amp;= 3\\[4pt]\rlap{\text{तसर्थ,}}\\[4pt]&amp;\text{बायाँ सीमान्त मान}&amp;= \text{दायाँ सीमान्त मान}\\[4pt]&amp;&amp;= 3\end{array}\)</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>\(f(5) = 1\) and \(\lim\limits_{x \to 5} f(x) = 3\)<br>
+It shows that<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;\lim\limits_{x \to 5} f(x)&amp;\neq f(5)\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(f\) is not continuous at \(x = 5\).</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\(f(5) = 1\) र \(\lim\limits_{x \to 5} f(x) = 3\)<br>
+यसले देखाउँछ कि<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{वा}}&amp;\lim\limits_{x \to 5} f(x)&amp;\neq f(5)\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(f\) चाहिँ \(x = 5\) मा निरन्तर छैन ।</div></div></div><div class="part"><span class="part-lbl">(d)</span><div><div class="sol lang-en">From part (b), the limit at \(x = 5\) is \(3\).<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]\rlap{\text{If,}}\\[4pt]\phantom{\text{or}}&amp;f(5)&amp;= 3\\[4pt]\rlap{\text{Then,}}\\[4pt]&amp;\lim\limits_{x \to 5} f(x)&amp;= f(5)\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(f(5)\) should be redefined as \(3\).</div><div class="sol lang-np" lang="ne">भाग (b) बाट \(x = 5\) मा सीमान्त मान \(3\) छ ।<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]\rlap{\text{यदि,}}\\[4pt]\phantom{\text{वा}}&amp;f(5)&amp;= 3\\[4pt]\rlap{\text{तब,}}\\[4pt]&amp;\lim\limits_{x \to 5} f(x)&amp;= f(5)\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(f(5)\) लाई \(3\) मा पुनःपरिभाषित गर्नुपर्छ ।</div><figure class="sol-fig"><div id="s51_f13" class="jxgbox fig" style="width:400px; height:350px;"></div></figure></div></div><p class="rv-short"><b>Answer:</b> (a) three conditions &ensp; (b) \(3\), \(3\) &ensp; (c) \(1\); not continuous &ensp; (d) \(f(5) = 3\)</p></div></article><h2 class="group-h">Group C <small>24 marks</small></h2><article class="q" id="q-14" style="--unit:var(--u-geometry)"><div class="q-head"><span class="q-no">14</span><span class="q-area">Geometry + Algebra (1.5 Matrix and Determinant)</span><span class="q-marks">6 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">ढाका कपडामा भएको त्रिभुजाकार डिजाइन \(PQR\) (\(P(0, 1)\), \(Q(1, 0)\), \(R(1, 1)\)) लाई एउटा मेसिनले \(M = \begin{pmatrix} 2 &amp; 5 \\ 1 &amp; 3 \end{pmatrix}\) प्रयोग गरेर सार्छ ।</p><p class="en">A triangular design \(PQR\) on a Dhaka cloth, with \(P(0, 1)\), \(Q(1, 0)\) and \(R(1, 1)\), is copied by a machine using \(M = \begin{pmatrix} 2 &amp; 5 \\ 1 &amp; 3 \end{pmatrix}\).</p></div><figure class="sol-fig"><div id="s51_dhaka" class="jxgbox fig" style="width:400px; height:369px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">\(M\) अन्तर्गत \(P\), \(Q\) र \(R\) का प्रतिबिम्बहरू \(P&#x27;\), \(Q&#x27;\) र \(R&#x27;\) पत्ता लगाउनुहोस् ।</p><p class="en">Find the images \(P&#x27;\), \(Q&#x27;\) and \(R&#x27;\) of \(P\), \(Q\) and \(R\) under \(M\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">\(M^{-1}\) पत्ता लगाउनुहोस् ।</p><p class="en">Find \(M^{-1}\).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">सीता भन्छिन्, बिन्दु \((4, 3)\) सारिएको डिजाइनभित्र पर्छ । \(M^{-1}\) प्रयोग गरी उनको भनाइ जाँच्नुहोस् ।</p><p class="en">Sita says that the point \((4, 3)\) lies inside the copied design. Use \(M^{-1}\) to check her claim.</p></div></li><li><span class="pl">(d)</span><div><p class="np" lang="ne">\(M\) को पङ्क्ति 1, स्तम्भ 2 को सदस्य \(5\) लाई \(k\) बनाउँदा \(M\) सिङ्गुलर हुने \(k\) पत्ता लगाउनुहोस् । त्यसपछि मूल डिजाइन फर्काउन सकिन्छ ? पुष्टि गर्नुहोस् ।</p><p class="en">If the entry \(5\) in row 1, column 2 of \(M\) is changed to \(k\), find \(k\) for which \(M\) is singular. Can the original design then be found back? Justify.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\begin{pmatrix} 2&amp;5 \\ 1 &amp; 3 \end{pmatrix}\begin{pmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{pmatrix} &amp; = \begin{pmatrix} 5 &amp; 2 &amp; 7 \\ 3 &amp; 1 &amp; 4 \end{pmatrix}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(P&#x27;(5, 3)\), \(Q&#x27;(2, 1)\) and \(R&#x27;(7, 4)\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\begin{pmatrix} 2&amp;5 \\ 1&amp;3 \end{pmatrix}\begin{pmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{pmatrix} &amp; = \begin{pmatrix} 5 &amp; 2 &amp; 7 \\ 3 &amp; 1 &amp; 4 \end{pmatrix} &amp;\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(P&#x27;(5, 3)\), \(Q&#x27;(2, 1)\) र \(R&#x27;(7, 4)\)</div><figure class="sol-fig"><div id="s51_dhaka_image" class="jxgbox fig" style="width:400px; height:247px;"></div></figure></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;|M|&amp;= ad - bc\\[4pt]&amp;&amp;= 2 \times 3 - 5 \times 1\\[4pt]&amp;&amp;= 1\\[4pt]&amp;&amp;\neq 0\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;M^{-1}&amp;= \dfrac{1}{|M|}\begin{pmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{pmatrix}\\[8pt]\rlap{\text{Therefore,}}\\[4pt]&amp;M^{-1}&amp;= \begin{pmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{pmatrix}\end{array}\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;|M|&amp;= ad - bc\\[4pt]&amp;&amp;= 2 \times 3 - 5 \times 1\\[4pt]&amp;&amp;= 1\\[4pt]&amp;&amp;\neq 0\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;M^{-1}&amp;= \dfrac{1}{|M|}\begin{pmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{pmatrix}\\[8pt]\rlap{\text{तसर्थ,}}\\[4pt]&amp;M^{-1}&amp;= \begin{pmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{pmatrix}\end{array}\)</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Using part (b),}}\\[4pt]\phantom{\text{or}}&amp;\begin{pmatrix} 3&amp;-5 \\ -1 &amp; 2 \end{pmatrix}\begin{pmatrix} 4 \\ 3 \end{pmatrix} &amp; = \begin{pmatrix} - 3 \\ 2 \end{pmatrix}\end{array}\)<br>
+Every point of the original design has \(0 \le x \le 1\), but \((-3, 2)\) has \(x = -3\).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\((4, 3)\) is not inside the copied design; Sita is wrong.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{भाग (b) प्रयोग गर्दा,}}\\[4pt]\phantom{\text{वा}}&amp;\begin{pmatrix} 3&amp;-5 \\ -1&amp;2 \end{pmatrix}\begin{pmatrix} 4 \\ 3 \end{pmatrix} &amp; = \begin{pmatrix} - 3 \\ 2 \end{pmatrix} &amp;\end{array}\)<br>
+मूल डिजाइनका सबै बिन्दुमा \(0 \le x \le 1\) हुन्छ, तर \((-3, 2)\) मा \(x = -3\) छ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\((4, 3)\) सारिएको डिजाइनभित्र पर्दैन; सीताको भनाइ गलत छ ।</div></div></div><div class="part"><span class="part-lbl">(d)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\begin{vmatrix} 2&amp;k \\ 1 &amp; 3 \end{vmatrix} &amp; = 6 - k\\[4pt]&amp;&amp;= 0\\[4pt]\rlap{\text{So,}}\\[4pt]&amp;k&amp;= 6\end{array}\)<br>
+It shows that<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;|M|&amp;= 0\end{array}\)<br>
+So,<br>
+<span class="ind" style="width:1.5cm"></span>\(M^{-1}\) does not exist.<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>For \(k = 6\) the original design cannot be found back.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\begin{vmatrix} 2&amp;k \\ 1&amp;3 \end{vmatrix} &amp; = 6 - k &amp;\\[4pt]&amp;&amp;= 0\\[4pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;k&amp;= 6\end{array}\)<br>
+यसले देखाउँछ कि<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{वा}}&amp;|M|&amp;= 0\end{array}\)<br>
+त्यसैले,<br>
+<span class="ind" style="width:1.5cm"></span>\(M^{-1}\) हुँदैन ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(k = 6\) भए मूल डिजाइन फर्काउन सकिँदैन ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(P&#x27;(5, 3)\), \(Q&#x27;(2, 1)\), \(R&#x27;(7, 4)\) &ensp; (b) \(\begin{pmatrix} 3 &amp; -5 \\ -1 &amp; 2 \end{pmatrix}\) &ensp; (c) \((-3, 2)\): not inside &ensp; (d) \(k = 6\); no</p></div></article><article class="q" id="q-15" style="--unit:var(--u-trigonometry)"><div class="q-head"><span class="q-no">15</span><span class="q-area">Trigonometry + Algebra (1.1 Relation and Function)</span><span class="q-marks">7 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">दामन नजिकको एउटा सिधा सडक तेर्सो रेखासँग न्यूनकोण \(\theta\) मा उठेको छ, जहाँ \(\sin\theta = \dfrac{11}{61}\) छ । \(x\) m तेर्सो दूरीपछि सडक \(f(x) = \dfrac{11}{60}x\) m माथि पुग्छ ।</p><p class="en">A straight road near Daman rises at an acute angle \(\theta\) with the horizontal, where \(\sin\theta = \dfrac{11}{61}\). After a horizontal distance \(x\) m, the road rises \(f(x) = \dfrac{11}{60}x\) m.</p></div><figure class="sol-fig"><div id="s51_daman" class="jxgbox fig" style="width:400px; height:170px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">\(\sin 2\theta\) र \(\cos 2\theta\) पत्ता लगाउनुहोस् ।</p><p class="en">Find \(\sin 2\theta\) and \(\cos 2\theta\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">\(\sin 2\theta = \dfrac{2\tan\theta}{1 + \tan^2\theta}\) हुन्छ भनी प्रमाणित गरी भाग (a) बाट जाँच गर्नुहोस् ।</p><p class="en">Prove that \(\sin 2\theta = \dfrac{2\tan\theta}{1 + \tan^2\theta}\), and check it with part (a).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">\(f^{-1}(x)\) पत्ता लगाई \(22\) m माथि पुग्न चाहिने तेर्सो दूरी पत्ता लगाउनुहोस् ।</p><p class="en">Find \(f^{-1}(x)\) and the horizontal distance needed to rise \(22\) m.</p></div></li><li><span class="pl">(d)</span><div><p class="np" lang="ne">इन्जिनियरहरूका अनुसार सडकको कोणको साइन \(0.4\) भन्दा कम भए सडक सुरक्षित हुन्छ । के \(2\theta\) कोणको सडक सुरक्षित हुन्छ ? पुष्टि गर्नुहोस् ।</p><p class="en">Engineers call a road safe if the sine of its angle is less than \(0.4\). Is a road at angle \(2\theta\) safe? Justify.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\sin\theta&amp;= \dfrac{11}{61}\\[8pt]\rlap{\text{So,}}\\[4pt]&amp;\cos\theta&amp;= \sqrt{1 - \dfrac{121}{3721}}\\[8pt]&amp;&amp;= \dfrac{60}{61}\\[8pt]\rlap{\text{So,}}\\[4pt]&amp;\sin 2\theta&amp;= 2\sin\theta\cos\theta\\[4pt]&amp;&amp;= 2 \times \dfrac{11}{61} \times \dfrac{60}{61}\\[8pt]&amp;&amp;= \dfrac{1320}{3721}\\[8pt]&amp;\cos 2\theta&amp;= \cos^2\theta - \sin^2\theta\\[4pt]&amp;&amp;= \dfrac{3600}{3721} - \dfrac{121}{3721}\\[8pt]&amp;&amp;= \dfrac{3479}{3721}\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(\sin 2\theta = \dfrac{1320}{3721}\) and \(\cos 2\theta = \dfrac{3479}{3721}\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\sin\theta&amp;= \dfrac{11}{61}\\[8pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;\cos\theta&amp;= \sqrt{1 - \dfrac{121}{3721}}\\[8pt]&amp;&amp;= \dfrac{60}{61}\\[8pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;\sin 2\theta&amp;= 2\sin\theta\cos\theta\\[4pt]&amp;&amp;= 2 \times \dfrac{11}{61} \times \dfrac{60}{61}\\[8pt]&amp;&amp;= \dfrac{1320}{3721}\\[8pt]&amp;\cos 2\theta&amp;= \cos^2\theta - \sin^2\theta\\[4pt]&amp;&amp;= \dfrac{3600}{3721} - \dfrac{121}{3721}\\[8pt]&amp;&amp;= \dfrac{3479}{3721}\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\sin 2\theta = \dfrac{1320}{3721}\) र \(\cos 2\theta = \dfrac{3479}{3721}\)</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\text{RHS}&amp;= \dfrac{2\dfrac{\sin\theta}{\cos\theta}}{1 + \dfrac{\sin^2\theta}{\cos^2\theta}}\\[8pt]&amp;&amp;= \dfrac{2\sin\theta\cos\theta}{\cos^2\theta + \sin^2\theta}\\[8pt]&amp;&amp;= 2\sin\theta\cos\theta\\[4pt]&amp;&amp;= \sin 2\theta\\[4pt]&amp;&amp;= \text{ LHS}\end{array}\)<br>
+Check with part (a):<br>
+<span class="ind" style="width:1.5cm"></span>\(\dfrac{2 \times \dfrac{11}{60}}{1 + \dfrac{121}{3600}} = \dfrac{1320}{3721}\), which equals \(\sin 2\theta\) in part (a).<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(\sin 2\theta = \dfrac{2\tan\theta}{1 + \tan^2\theta}\) is proved.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\text{वादायाँ पक्ष}&amp;= \dfrac{2\dfrac{\sin\theta}{\cos\theta}}{1 + \dfrac{\sin^2\theta}{\cos^2\theta}}\\[8pt]&amp;&amp;= \dfrac{2\sin\theta\cos\theta}{\cos^2\theta + \sin^2\theta}\\[8pt]&amp;&amp;= 2\sin\theta\cos\theta\\[4pt]&amp;&amp;= \sin 2\theta\\[4pt]&amp;&amp;= \text{ बायाँ पक्ष}\end{array}\)<br>
+भाग (a) बाट जाँच गर्दा,<br>
+<span class="ind" style="width:1.5cm"></span>\(\dfrac{2 \times \dfrac{11}{60}}{1 + \dfrac{121}{3600}} = \dfrac{1320}{3721}\), जुन भाग (a) को \(\sin 2\theta\) सँग बराबर छ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\sin 2\theta = \dfrac{2\tan\theta}{1 + \tan^2\theta}\) प्रमाणित भयो ।</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Let }y = \dfrac{11}{60}x\text{. Interchanging }x\text{ and }y\text{,}}\\[4pt]\phantom{\text{or}}&amp;x&amp;= \dfrac{11}{60}y\\[8pt]\rlap{\text{So,}}\\[4pt]&amp;y&amp;= \dfrac{60}{11}x\\[8pt]\rlap{\text{So,}}\\[4pt]&amp;f^{-1}(x)&amp;= \dfrac{60}{11}x\\[8pt]&amp;f^{-1}(22)&amp;= \dfrac{60}{11} \times 22\\[8pt]&amp;&amp;= 120\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>a horizontal distance of \(120\) m is needed.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{मानौँ, }y = \dfrac{11}{60}x\text{ । }x\text{ र }y\text{ साटासाट गर्दा,}}\\[4pt]\phantom{\text{वा}}&amp;x&amp;= \dfrac{11}{60}y\\[8pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;y&amp;= \dfrac{60}{11}x\\[8pt]\rlap{\text{त्यसैले,}}\\[4pt]&amp;f^{-1}(x)&amp;= \dfrac{60}{11}x\\[8pt]&amp;f^{-1}(22)&amp;= \dfrac{60}{11} \times 22\\[8pt]&amp;&amp;= 120\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(120\) m तेर्सो दूरी चाहिन्छ ।</div></div></div><div class="part"><span class="part-lbl">(d)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{From part (a),}}\\[4pt]\phantom{\text{or}}&amp;\sin 2\theta&amp;= \dfrac{1320}{3721}\\[8pt]&amp;&amp;= 0.35\end{array}\)<br>
+It shows that<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;0.35&amp;&lt; 0.4\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Yes, a road at angle \(2\theta\) is safe.</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{भाग (a) बाट,}}\\[4pt]\phantom{\text{वा}}&amp;\sin 2\theta&amp;= \dfrac{1320}{3721}\\[8pt]&amp;&amp;= 0.35\end{array}\)<br>
+यसले देखाउँछ कि<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{वा}}&amp;0.35&amp;&lt; 0.4\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>हो, \(2\theta\) कोणको सडक सुरक्षित हुन्छ ।</div></div></div><p class="rv-short"><b>Answer:</b> (a) \(\dfrac{1320}{3721}\), \(\dfrac{3479}{3721}\) &ensp; (b) proved &ensp; (c) \(\dfrac{60}{11}x\); \(120\) m &ensp; (d) Yes (\(\sin 2\theta = 0.35\))</p></div></article><article class="q" id="q-16" style="--unit:var(--u-vector)"><div class="q-head"><span class="q-no">16</span><span class="q-area">Vector + Geometry (3.1 Co-ordinate Geometry)</span><span class="q-marks">6 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">कपिलवस्तुको एउटा त्रिभुजाकार खेतका कुनाहरू \(A(1, 7)\), \(B(3, 1)\) र \(C(9, 3)\) छन् (एकाइ: \(10\) m) । \(BA\) र \(BC\) का मध्यबिन्दुहरू \(D(2, 4)\) र \(E(6, 2)\) लाई एउटा सिधा नहरले जोड्छ ।</p><p class="en">A triangular field in Kapilvastu has corners \(A(1, 7)\), \(B(3, 1)\) and \(C(9, 3)\) (unit: \(10\) m). A straight channel joins \(D(2, 4)\) and \(E(6, 2)\), the mid-points of \(BA\) and \(BC\).</p></div><figure class="sol-fig"><div id="s51_field" class="jxgbox fig" style="width:400px; height:324px;"></div></figure><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">नहर \(DE\) को समीकरण पत्ता लगाउनुहोस् ।</p><p class="en">Find the equation of the channel \(DE\).</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">स्केलर गुणनद्वारा \(\overrightarrow{BA} \perp \overrightarrow{BC}\) हुन्छ भनी देखाउनुहोस् ।</p><p class="en">Show by the scalar product that \(\overrightarrow{BA} \perp \overrightarrow{BC}\).</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">भेक्टरद्वारा \(DE \parallel AC\) र \(DE = \dfrac{1}{2}AC\) हुन्छ भनी प्रमाणित गर्नुहोस् ।</p><p class="en">Prove by vectors that \(DE \parallel AC\) and \(DE = \dfrac{1}{2}AC\).</p></div></li><li><span class="pl">(d)</span><div><p class="np" lang="ne">\(AC\) लाई व्यास मानेर एउटा गोलो पोखरी खनिन्छ । यसको समीकरण पत्ता लगाउनुहोस् । के यसको किनारा \(B\) भएर जान्छ ? नहरको मध्यबिन्दु \((4, 3)\) पोखरीभित्र पर्छ ? पुष्टि गर्नुहोस् ।</p><p class="en">A round pond is dug with \(AC\) as a diameter. Find its equation. Does its edge pass through \(B\)? Is the mid-point \((4, 3)\) of the channel inside the pond? Justify.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]&amp;\text{Slope of }DE&amp;= \dfrac{y_2 - y_1}{x_2 - x_1}\\[8pt]&amp;&amp;= \dfrac{2 - 4}{6 - 2}\\[8pt]&amp;&amp;= -\dfrac{1}{2}\\[8pt]\rlap{\text{Using }y - y_1 = m(x - x_1)\text{ with }D(2, 4)\text{,}}\\[4pt]&amp;y - 4&amp;= -\dfrac{1}{2}(x - 2)\\[8pt]\text{or}&amp;2y - 8&amp;= -x + 2\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(DE\): \(x + 2y - 10 = 0\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]&amp;DE\text{ को झुकाव}&amp;= \dfrac{y_2 - y_1}{x_2 - x_1}\\[8pt]&amp;&amp;= \dfrac{2 - 4}{6 - 2}\\[8pt]&amp;&amp;= -\dfrac{1}{2}\\[8pt]\rlap{D(2, 4)\text{ लिई }y - y_1 = m(x - x_1)\text{ प्रयोग गर्दा,}}\\[4pt]&amp;y - 4&amp;= -\dfrac{1}{2}(x - 2)\\[8pt]\text{वा}&amp;2y - 8&amp;= -x + 2\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(DE\): \(x + 2y - 10 = 0\)</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">Here,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{BA} = -2\vec{i} + 6\vec{j}\) and \(\overrightarrow{BC} = 6\vec{i} + 2\vec{j}\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]\phantom{\text{or}}&amp;\overrightarrow{BA} \cdot \overrightarrow{BC}&amp;= x_1x_2 + y_1y_2\\[4pt]&amp;&amp;= (-2)(6) + (6)(2)\\[4pt]&amp;&amp;= 0\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{BA} \perp \overrightarrow{BC}\), i.e. \(\angle ABC = 90^\circ\).</div><div class="sol lang-np" lang="ne">यहाँ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{BA} = -2\vec{i} + 6\vec{j}\) र \(\overrightarrow{BC} = 6\vec{i} + 2\vec{j}\)<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]\phantom{\text{वा}}&amp;\overrightarrow{BA} \cdot \overrightarrow{BC}&amp;= x_1x_2 + y_1y_2\\[4pt]&amp;&amp;= (-2)(6) + (6)(2)\\[4pt]&amp;&amp;= 0\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(\overrightarrow{BA} \perp \overrightarrow{BC}\) अर्थात् \(\angle ABC = 90^\circ\) हुन्छ ।</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">Since \(D\) and \(E\) are the mid-points of \(BA\) and \(BC\),<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;\overrightarrow{DE}&amp;= \overrightarrow{BE} - \overrightarrow{BD}\\[4pt]&amp;&amp;= \dfrac{1}{2}\overrightarrow{BC} - \dfrac{1}{2}\overrightarrow{BA}\\[8pt]&amp;&amp;= \dfrac{1}{2}\overrightarrow{AC}\end{array}\)<br>
+It shows that<br>
+<span class="ind" style="width:1.5cm"></span>\(DE \parallel AC\) and \(DE = \dfrac{1}{2}AC\). (Here \(\overrightarrow{DE} = 4\vec{i} - 2\vec{j}\) and \(\overrightarrow{AC} = 8\vec{i} - 4\vec{j}\).)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The result is proved.</div><div class="sol lang-np" lang="ne">\(D\) र \(E\) क्रमशः \(BA\) र \(BC\) का मध्यबिन्दु भएकाले,<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{वा}}&amp;\overrightarrow{DE}&amp;= \overrightarrow{BE} - \overrightarrow{BD}\\[4pt]&amp;&amp;= \dfrac{1}{2}\overrightarrow{BC} - \dfrac{1}{2}\overrightarrow{BA}\\[8pt]&amp;&amp;= \dfrac{1}{2}\overrightarrow{AC}\end{array}\)<br>
+यसले देखाउँछ कि<br>
+<span class="ind" style="width:1.5cm"></span>\(DE \parallel AC\) र \(DE = \dfrac{1}{2}AC\) हुन्छ । (यहाँ \(\overrightarrow{DE} = 4\vec{i} - 2\vec{j}\) र \(\overrightarrow{AC} = 8\vec{i} - 4\vec{j}\) छन् ।)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>प्रमाणित भयो ।</div></div></div><div class="part"><span class="part-lbl">(d)</span><div><div class="sol lang-en">With \(A(1, 7)\) and \(C(9, 3)\) as the ends of a diameter,<br>
+<span class="ind" style="width:1.5cm"></span>\((x - 1)(x - 9) + (y - 7)(y - 3) = 0\), i.e. \(x^2 + y^2 - 10x - 10y + 30 = 0\)<br>
+Putting \(B(3, 1)\),<br>
+<span class="ind" style="width:1.5cm"></span>\(9 + 1 - 30 - 10 + 30 = 0\), so the edge passes through \(B\) (angle in a semicircle, part (b)).<br>
+Putting \((4, 3)\),<br>
+<span class="ind" style="width:1.5cm"></span>\(16 + 9 - 40 - 30 + 30 = -15 &lt; 0\), so the point is inside.<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>The pond is \(x^2 + y^2 - 10x - 10y + 30 = 0\); yes, it passes through \(B\), and \((4, 3)\) is inside.</div><div class="sol lang-np" lang="ne">\(A(1, 7)\) र \(C(9, 3)\) व्यासका छेउ भएकाले,<br>
+<span class="ind" style="width:1.5cm"></span>\((x - 1)(x - 9) + (y - 7)(y - 3) = 0\) अर्थात् \(x^2 + y^2 - 10x - 10y + 30 = 0\)<br>
+\(B(3, 1)\) राख्दा,<br>
+<span class="ind" style="width:1.5cm"></span>\(9 + 1 - 30 - 10 + 30 = 0\), त्यसैले किनारा \(B\) भएर जान्छ (अर्धवृत्तको कोण, भाग (b)) ।<br>
+\((4, 3)\) राख्दा,<br>
+<span class="ind" style="width:1.5cm"></span>\(16 + 9 - 40 - 30 + 30 = -15 &lt; 0\), त्यसैले बिन्दु भित्र छ ।<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>पोखरीको समीकरण \(x^2 + y^2 - 10x - 10y + 30 = 0\) हो; किनारा \(B\) भएर जान्छ र \((4, 3)\) भित्र छ ।</div><figure class="sol-fig"><div id="s51_field_circle" class="jxgbox fig" style="width:400px; height:379px;"></div></figure></div></div><p class="rv-short"><b>Answer:</b> (a) \(x + 2y - 10 = 0\) &ensp; (b) product \(= 0\) &ensp; (c) \(\overrightarrow{DE} = \dfrac{1}{2}\overrightarrow{AC}\) &ensp; (d) \(x^2 + y^2 - 10x - 10y + 30 = 0\); yes; inside</p></div></article><article class="q" id="q-17" style="--unit:var(--u-statistics)"><div class="q-head"><span class="q-no">17</span><span class="q-area">Statistics + Limit and Continuity</span><span class="q-marks">5 marks</span></div><div class="qbox"><div class="stem"><p class="np" lang="ne">तालिकाले नेपालगन्जका \(50\) फोन प्रयोगकर्ताको मासिक कुराकानी समय देखाउँछ । एउटा फोन प्लानले \(t\) घण्टाका लागि रु. \(C(t) = \begin{cases} 50t, &amp; 0 &lt; t \le 20 \\ 30t + 400, &amp; t &gt; 20 \end{cases}\) लिन्छ ।</p><p class="en">The table shows the monthly talk time of \(50\) phone users in Nepalgunj. A phone plan charges Rs \(C(t) = \begin{cases} 50t, &amp; 0 &lt; t \le 20 \\ 30t + 400, &amp; t &gt; 20 \end{cases}\) for \(t\) hours.</p></div><div class="tbl-wrap"><table class="sol-table"><tr class="th"><td>समय, घण्टा (Time, hours)</td><td>\(0 - 10\)</td><td>\(10 - 20\)</td><td>\(20 - 30\)</td><td>\(30 - 40\)</td><td>\(40 - 50\)</td></tr><tr><td>प्रयोगकर्ता सङ्ख्या (Users)</td><td>4</td><td>12</td><td>18</td><td>10</td><td>6</td></tr></table></div><ol class="qparts2"><li><span class="pl">(a)</span><div><p class="np" lang="ne">मासिक कुराकानी समयको मध्यक र स्तरीय विचलन पत्ता लगाउनुहोस् ।</p><p class="en">Find the mean and the standard deviation of the monthly talk time.</p></div></li><li><span class="pl">(b)</span><div><p class="np" lang="ne">विचलनाङ्क (C.V.) पत्ता लगाउनुहोस् ।</p><p class="en">Find the coefficient of variation.</p></div></li><li><span class="pl">(c)</span><div><p class="np" lang="ne">\(t = 20\) मा \(C(t)\) को निरन्तरता जाँच गर्नुहोस् ।</p><p class="en">Test the continuity of \(C(t)\) at \(t = 20\).</p></div></li><li><span class="pl">(d)</span><div><p class="np" lang="ne">कम्पनी \(t &gt; 20\) का लागि नयाँ नियम \(C(t) = 60t - k\) राख्न चाहन्छन् र \(t = 20\) मा कुनै उफ्राइ (jump) नहोस् भन्छन् । \(k\) पत्ता लगाई पुष्टि गर्नुहोस् ।</p><p class="en">The company wants a new rule \(C(t) = 60t - k\) for \(t &gt; 20\) with no jump at \(t = 20\). Find \(k\) and justify.</p></div></li></ol></div><div class="solwrap"><div class="part"><span class="part-lbl">(a)</span><div><div class="sol lang-en">Take the assumed mean \(a = 25\), \(i = 10\) and \(d&#x27; = \dfrac{m - 25}{10}\).
+<div class="tbl-wrap"><table class="sol-table"><tr class="th"><td>Hours</td><td>\(m\)</td><td>\(f\)</td><td>\(d&#x27;\)</td><td>\(fd&#x27;\)</td><td>\(fd&#x27;^2\)</td></tr><tr><td>\(0 - 10\)</td><td>5</td><td>4</td><td>\(-2\)</td><td>\(-8\)</td><td>16</td></tr><tr><td>\(10 - 20\)</td><td>15</td><td>12</td><td>\(-1\)</td><td>\(-12\)</td><td>12</td></tr><tr><td>\(20 - 30\)</td><td>25</td><td>18</td><td>0</td><td>0</td><td>0</td></tr><tr><td>\(30 - 40\)</td><td>35</td><td>10</td><td>1</td><td>10</td><td>10</td></tr><tr><td>\(40 - 50\)</td><td>45</td><td>6</td><td>2</td><td>12</td><td>24</td></tr><tr><td></td><td></td><td>\(N = 50\)</td><td></td><td>\(\sum fd&#x27; = 2\)</td><td>\(\sum fd&#x27;^2 = 62\)</td></tr></table></div>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Now,}}\\[4pt]\phantom{\text{or}}&amp;\bar{X}&amp;= a + \dfrac{\sum fd'}{N} \times i\\[8pt]&amp;&amp;= 25 + \dfrac{2}{50} \times 10\\[8pt]&amp;&amp;= 25.4\\[4pt]&amp;\sigma&amp;= i\sqrt{\dfrac{\sum fd'^2}{N} - \left(\dfrac{\sum fd'}{N}\right)^2}\\[8pt]&amp;&amp;= 10\sqrt{\dfrac{62}{50} - \left(\dfrac{2}{50}\right)^2}\\[8pt]&amp;&amp;= 11.13\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>Mean \(= 25.4\) hours and S.D. \(= 11.13\) hours.</div><div class="sol lang-np" lang="ne">कल्पित मध्यक \(a = 25\), \(i = 10\) र \(d&#x27; = \dfrac{m - 25}{10}\) लिँदा,
+<div class="tbl-wrap"><table class="sol-table"><tr class="th"><td>घण्टा</td><td>\(m\)</td><td>\(f\)</td><td>\(d&#x27;\)</td><td>\(fd&#x27;\)</td><td>\(fd&#x27;^2\)</td></tr><tr><td>\(0 - 10\)</td><td>5</td><td>4</td><td>\(-2\)</td><td>\(-8\)</td><td>16</td></tr><tr><td>\(10 - 20\)</td><td>15</td><td>12</td><td>\(-1\)</td><td>\(-12\)</td><td>12</td></tr><tr><td>\(20 - 30\)</td><td>25</td><td>18</td><td>0</td><td>0</td><td>0</td></tr><tr><td>\(30 - 40\)</td><td>35</td><td>10</td><td>1</td><td>10</td><td>10</td></tr><tr><td>\(40 - 50\)</td><td>45</td><td>6</td><td>2</td><td>12</td><td>24</td></tr><tr><td></td><td></td><td>\(N = 50\)</td><td></td><td>\(\sum fd&#x27; = 2\)</td><td>\(\sum fd&#x27;^2 = 62\)</td></tr></table></div>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{अब,}}\\[4pt]\phantom{\text{वा}}&amp;\bar{X}&amp;= a + \dfrac{\sum fd'}{N} \times i\\[8pt]&amp;&amp;= 25 + \dfrac{2}{50} \times 10\\[8pt]&amp;&amp;= 25.4\\[4pt]&amp;\sigma&amp;= i\sqrt{\dfrac{\sum fd'^2}{N} - \left(\dfrac{\sum fd'}{N}\right)^2}\\[8pt]&amp;&amp;= 10\sqrt{\dfrac{62}{50} - \left(\dfrac{2}{50}\right)^2}\\[8pt]&amp;&amp;= 11.13\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>मध्यक \(= 25.4\) घण्टा र स्तरीय विचलन \(= 11.13\) घण्टा ।</div></div></div><div class="part"><span class="part-lbl">(b)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{From part (a),}}\\[4pt]\phantom{\text{or}}&amp;\text{C.V.}&amp;= \dfrac{\sigma}{\bar{X}} \times 100\%\\[8pt]&amp;&amp;= \dfrac{11.13}{25.4} \times 100\%\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>C.V. \(= 43.82\%\)</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{भाग (a) बाट,}}\\[4pt]\phantom{\text{वा}}&amp;\text{C.V.}&amp;= \dfrac{\sigma}{\bar{X}} \times 100\%\\[8pt]&amp;&amp;= \dfrac{11.13}{25.4} \times 100\%\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>C.V. \(= 43.82\%\)</div></div></div><div class="part"><span class="part-lbl">(c)</span><div><div class="sol lang-en">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{Here,}}\\[4pt]\phantom{\text{or}}&amp;\text{LHL}&amp;= \lim\limits_{t \to 20^-} (50t)\\[4pt]&amp;&amp;= 50 \times 20\\[4pt]&amp;&amp;= 1000\\[4pt]&amp;\text{RHL}&amp;= \lim\limits_{t \to 20^+} (30t + 400)\\[4pt]&amp;&amp;= 30 \times 20 + 400\\[4pt]&amp;&amp;= 1000\\[4pt]&amp;C(20)&amp;= 50 \times 20\\[4pt]&amp;&amp;= 1000\end{array}\)<br>
+It shows that<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{or}}&amp;\text{LHL}&amp;= \text{RHL}\\[4pt]&amp;&amp;= C(20)\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(C(t)\) is continuous at \(t = 20\).</div><div class="sol lang-np" lang="ne">\(\begin{array}{@{}lr@{\;}l}\rlap{\text{यहाँ,}}\\[4pt]\phantom{\text{वा}}&amp;\text{बायाँ सीमान्त मान}&amp;= \lim\limits_{t \to 20^-} (50t)\\[4pt]&amp;&amp;= 50 \times 20\\[4pt]&amp;&amp;= 1000\\[4pt]&amp;\text{दायाँ सीमान्त मान}&amp;= \lim\limits_{t \to 20^+} (30t + 400)\\[4pt]&amp;&amp;= 30 \times 20 + 400\\[4pt]&amp;&amp;= 1000\\[4pt]&amp;C(20)&amp;= 50 \times 20\\[4pt]&amp;&amp;= 1000\end{array}\)<br>
+यसले देखाउँछ कि<br>
+\(\begin{array}{@{}lr@{\;}l}\phantom{\text{वा}}&amp;\text{बायाँ सीमान्त मान}&amp;= \text{दायाँ सीमान्त मान}\\[4pt]&amp;&amp;= C(20)\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(C(t)\) चाहिँ \(t = 20\) मा निरन्तर छ ।</div></div></div><div class="part"><span class="part-lbl">(d)</span><div><div class="sol lang-en">For no jump, the right-hand limit must be \(C(20) = 1000\).<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{So,}}\\[4pt]&amp;\lim\limits_{t \to 20^+} (60t - k)&amp;= 1200 - k\\[4pt]&amp;&amp;= 1000\\[4pt]\text{or}&amp;k&amp;= 200\end{array}\)<br>
+Therefore,<br>
+<span class="ind" style="width:1.5cm"></span>\(k = 200\); then LHL \(=\) RHL \(= C(20) = 1000\), so there is no jump.</div><div class="sol lang-np" lang="ne">उफ्राइ नहुन दायाँ सीमान्त मान \(C(20) = 1000\) हुनुपर्छ ।<br>
+\(\begin{array}{@{}lr@{\;}l}\rlap{\text{त्यसैले,}}\\[4pt]&amp;\lim\limits_{t \to 20^+} (60t - k)&amp;= 1200 - k\\[4pt]&amp;&amp;= 1000\\[4pt]\text{वा}&amp;k&amp;= 200\end{array}\)<br>
+तसर्थ,<br>
+<span class="ind" style="width:1.5cm"></span>\(k = 200\); तब बायाँ सीमान्त मान \(=\) दायाँ सीमान्त मान \(= C(20) = 1000\) हुन्छ, त्यसैले उफ्राइ हुँदैन ।</div><figure class="sol-fig"><div id="s51_phonecharge" class="jxgbox fig" style="width:400px; height:296px;"></div></figure></div></div><p class="rv-short"><b>Answer:</b> (a) mean \(25.4\), S.D. \(= 11.13\) &ensp; (b) \(= 43.82\%\) &ensp; (c) continuous &ensp; (d) \(k = 200\)</p></div></article>
+</main>
+<footer class="doc-foot">
+  <span>Source: <a href="https://bedprasaddhakal.com.np/optmath55/set51" target="_blank" rel="noopener">bedprasaddhakal.com.np/optmath55/set51</a> · Model Set 51 (Nepali + English) · All 15 Diagrams Preserved · LearnNepal</span>
+  <div class="pager"><a href="SEE_Optional_Mathematics_Model_Set_50.html">‹ Set 50</a><a href="SEE_Optional_Mathematics_Model_Set_52.html">Set 52 ›</a></div>
+</footer>
+<script>
+(function () {
+  if (!window.JXG) return;
+  function initAll() {
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_football', {boundingbox:[-1.8, 10.2, 10.2, -1.3]});
+        const k = 2, Y = function (x) { return (-(x - 4) * (x - 4) + 16) / k; };
+        drawAxes(board, {x: [-1, 9.6, 1], y: [-2, 19.5, 2], ys: k, grid: true});
+        drawGround(board, -1.8, 10.2, 0, 0.2);
+        board.create('functiongraph', [Y, 0, 8], {strokeColor: COL.blue, strokeWidth: 2});
+        board.create('segment', [[4, -0.5], [4, 9.4]], {dash: 2, strokeColor: COL.red});
+        board.create('text', [4.2, 9.4, '<i>x</i> = 4'], {strokeColor: COL.red});
+        drawPerson(board, 7.5, 0, 1.25);
+        board.create('segment', [[7.05, 0], [7.05, 1.25]], {firstArrow: true, lastArrow: true, strokeColor: COL.orange});
+        board.create('text', [6.95, 0.62, '2.5 m'], {anchorX: 'right', strokeColor: COL.orange, fontSize: 11});
+        board.create('point', [4, 8], {name: '(4, 16)', label: {offset: [8, 6]}});
+        board.create('point', [0, 0], {name: '(0, 0)', label: {offset: [6, 14]}});
+        board.create('point', [8, 0], {name: '(8, 0)', label: {offset: [6, 14]}});
+        board.create('point', [7.5, 1.875], {name: '(7.5, 3.75)', size: 2, label: {offset: [-80, 6]}});
+      })();
+    } catch (e) { console.error("Diagram s51_football error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_hangsign', {boundingbox:[-1, 2.4, 5, -1.9]});
+        board.create('segment', [[-0.8, 2], [4.8, 2]], {strokeColor: '#6B4F2A', strokeWidth: 5});
+        board.create('segment', [[0, 2], [0, 0]], {strokeColor: '#555555', strokeWidth: 1.5});
+        board.create('segment', [[4, 2], [4, 0]], {strokeColor: '#555555', strokeWidth: 1.5});
+        B = board.create('point', [0, 0], {name: '<i>B</i>', size: 0, label: {offset: [-14, 4]}});
+        C = board.create('point', [4, 0], {name: '<i>C</i>', size: 0, label: {offset: [6, 4]}});
+        A = board.create('point', [2, -2 / Math.sqrt(3)], {name: '<i>A</i>', size: 0, label: {offset: [-4, -14]}});
+        board.create('polygon', [A, B, C], {fillColor: '#FFE08A', fillOpacity: 0.8, borders: {strokeColor: '#B07A00', strokeWidth: 3}});
+        board.create('text', [2, -0.28, 'OPEN'], {anchorX: 'middle', fontSize: 12});
+        board.create('angle', [C, A, B], {radius: 0.35});
+        board.create('angle', [A, B, C], {radius: 0.6});
+        board.create('angle', [B, C, A], {radius: 0.6});
+        board.create('text', [2, -0.62, '120°'], {anchorX: 'middle', strokeColor: COL.red, fontSize: 11});
+        board.create('text', [0.68, -0.12, '30°'], {strokeColor: COL.red, fontSize: 11});
+        board.create('text', [3.32, -0.12, '30°'], {anchorX: 'right', strokeColor: COL.red, fontSize: 11});
+      })();
+    } catch (e) { console.error("Diagram s51_hangsign error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_flagroof', {boundingbox:[-6, 58, 46, -9]});
+        const h = 30 * Math.sqrt(3);
+        drawGround(board, -6, 46, 0, 1);
+        drawHouse(board, 35, 0, 10, 29.6, {storeys: 4, flat: true});
+        board.create('segment', [[30, 30], [30, h]], {strokeColor: '#555555', strokeWidth: 3, layer: 2});
+        board.create('polygon', [[30, h], [36, h - 2], [30, h - 4]], {fillColor: COL.red, fillOpacity: 0.85, layer: 2});
+        A = board.create('point', [0, 0], {name: '<i>A</i>', size: 0, label: {offset: [-6, -14]}});
+        B = board.create('point', [30, 0], {name: '<i>B</i>', size: 0, label: {offset: [-14, -14]}});
+        D = board.create('point', [30, 30], {name: '<i>D</i>', label: {offset: [-18, 6]}});
+        C = board.create('point', [30, h], {name: '<i>C</i>', label: {offset: [-18, 4]}});
+        board.create('segment', [A, D], {strokeColor: COL.red});
+        board.create('segment', [A, C], {strokeColor: COL.red});
+        board.create('angle', [B, A, D], {radius: 7});
+        board.create('angle', [B, A, C], {radius: 12});
+        board.create('text', [8, 2.4, '45°'], {strokeColor: COL.red});
+        board.create('text', [7.2, 9.6, '60°'], {strokeColor: COL.red});
+        board.create('segment', [[0, -3.6], [30, -3.6]], {firstArrow: true, lastArrow: true, strokeColor: COL.blue});
+        board.create('text', [15, -4, '30 m'], {anchorX: 'middle', anchorY: 'top', strokeColor: COL.blue});
+      })();
+    } catch (e) { console.error("Diagram s51_flagroof error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_walls', {boundingbox:[-5.6, 4.6, 4.6, -2.6], axis:true, grid:true});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        board.create('segment', [[-5.6, -1.8], [4.6, 3.3]], {strokeColor: '#8B5A2B', strokeWidth: 6, layer: 2});
+        board.create('segment', [[0.2, -1.4], [2.2, 4.6]], {strokeColor: '#C8553D', strokeWidth: 6, layer: 2});
+        drawHouse(board, -3, 1.2, 1.6, 1.2, {flat: true});
+        P = board.create('point', [-4, -1], {name: '<i>P</i>(−4, −1)', label: {offset: [-20, -16]}});
+        Q = board.create('point', [2, 2], {name: '<i>Q</i>(2, 2)', label: {offset: [8, -10]}});
+        board.create('text', [3.0, 3.6, 'Wall 1'], {strokeColor: '#8B5A2B'});
+        board.create('text', [1.95, 4.2, 'Wall 2'], {anchorX: 'right', strokeColor: '#C8553D'});
+      })();
+    } catch (e) { console.error("Diagram s51_walls error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_rink', {boundingbox:[-7.4, 5.6, 9.4, -11.2], axis:true, grid:true, defaultAxes:{x:{ticks:{ticksDistance:2}}, y:{ticks:{ticksDistance:2}}}});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        board.create('circle', [[1, -3], 7], {strokeColor: '#444444', strokeWidth: 2, dash: 2});
+        board.create('circle', [[1, -3], 5], {strokeColor: COL.blue, strokeWidth: 2, fillColor: '#BFE6F5', fillOpacity: 0.6});
+        C = board.create('point', [1, -3], {name: '<i>C</i>(1, −3)', label: {offset: [-30, -16]}});
+        P = board.create('point', [5, 0], {name: '<i>P</i>(5, 0)', label: {offset: [8, 10]}});
+        board.create('segment', [C, P], {strokeColor: COL.red, strokeWidth: 2});
+        board.create('text', [3.2, -1.2, '5'], {anchorX: 'right', strokeColor: COL.red});
+        board.create('text', [6.6, 3.6, 'barrier']);
+      })();
+    } catch (e) { console.error("Diagram s51_rink error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_heater', {boundingbox:[-3.6, 6, 5.6, -6], axis:true, grid:true});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        A = board.create('point', [1, 1], {name: '<i>A</i>', label: {offset: [-14, -10]}});
+        B = board.create('point', [4, 1], {name: '<i>B</i>', label: {offset: [6, -10]}});
+        C = board.create('point', [1, 3], {name: '<i>C</i>', label: {offset: [8, -6]}});
+        board.create('polygon', [A, B, C], {fillColor: COL.blue, fillOpacity: 0.3});
+        A1 = board.create('point', [-2, 3], {name: '<i>A</i>′', size: 0, label: {offset: [-18, -8]}});
+        B1 = board.create('point', [1, 3], {name: '<i>B</i>′', size: 0, label: {offset: [4, 14]}});
+        C1 = board.create('point', [-2, 5], {name: '<i>C</i>′', size: 0, label: {offset: [-18, 6]}});
+        board.create('polygon', [A1, B1, C1], {fillColor: '#999999', fillOpacity: 0.15, borders: {dash: 2}});
+        A2 = board.create('point', [-2, -3], {name: '<i>A</i>″', label: {offset: [-22, 8]}});
+        B2 = board.create('point', [1, -3], {name: '<i>B</i>″', label: {offset: [6, 8]}});
+        C2 = board.create('point', [-2, -5], {name: '<i>C</i>″', label: {offset: [-22, -6]}});
+        board.create('polygon', [A2, B2, C2], {fillColor: COL.red, fillOpacity: 0.3});
+      })();
+    } catch (e) { console.error("Diagram s51_heater error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_pipeline', {boundingbox:[-5.8, 7.8, 9.8, -1.8], axis:true, grid:true, defaultAxes:{x:{ticks:{ticksDistance:2}}, y:{ticks:{ticksDistance:2}}}});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        board.create('segment', [[-4, 6], [8, 0]], {strokeColor: '#555555', strokeWidth: 6, layer: 2});
+        board.create('segment', [[0, 0], [-4, 6]], {dash: 2, strokeColor: COL.blue});
+        board.create('segment', [[0, 0], [8, 0]], {dash: 2, strokeColor: COL.blue});
+        drawTank(board, 0.9, 0, 0.6);
+        A = board.create('point', [-4, 6], {name: '<i>A</i>(−4, 6)', label: {offset: [8, 8]}});
+        B = board.create('point', [8, 0], {name: '<i>B</i>(8, 0)', label: {offset: [-6, 28]}});
+        P = board.create('point', [0, 4], {name: '<i>P</i>', label: {offset: [6, 10]}});
+      })();
+    } catch (e) { console.error("Diagram s51_pipeline error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_momo', {boundingbox:[-7, 11, 23, -5]});
+        board.create('arrow', [[0, 0], [22.5, 0]]);
+        for (let v = 0; v <= 20; v += 5) {
+          board.create('segment', [[v, -0.35], [v, 0.35]]);
+          board.create('text', [v, -0.7, String(v)], {anchorX: 'middle', anchorY: 'top', fontSize: 11});
+        }
+        board.create('text', [11, -2.4, 'Customers per hour'], {anchorX: 'middle', anchorY: 'top', fontSize: 12});
+        function boxplot(y, v, colour) {
+          const [min, q1, md, q3, max] = v;
+          board.create('segment', [[min, y], [q1, y]]);  board.create('segment', [[q3, y], [max, y]]);
+          board.create('segment', [[min, y - 0.7], [min, y + 0.7]]);  board.create('segment', [[max, y - 0.7], [max, y + 0.7]]);
+          board.create('polygon', [[q1, y - 1.2], [q3, y - 1.2], [q3, y + 1.2], [q1, y + 1.2]], {fillColor: colour, fillOpacity: 0.25});
+          board.create('segment', [[md, y - 1.2], [md, y + 1.2]], {strokeWidth: 2});
+        }
+        boxplot(7.5, [5, 8, 12, 15, 20], COL.orange);  board.create('text', [-0.6, 7.5, 'Shop X'], {anchorX: 'right'});
+        boxplot(3.5, [6, 9, 11, 14, 18], COL.green);  board.create('text', [-0.6, 3.5, 'Shop Y'], {anchorX: 'right'});
+      })();
+    } catch (e) { console.error("Diagram s51_momo error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_f13', {boundingbox:[-0.8, 5.6, 8.8, -2.8], axis:true, grid:true});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        board.create('segment', [[0, -2], [5, 3]], {strokeColor: COL.blue, strokeWidth: 2});
+        board.create('segment', [[5, 3], [8, 0]], {strokeColor: COL.blue, strokeWidth: 2});
+        board.create('point', [5, 3], {name: '(5, 3)', fillColor: '#FFFFFF', strokeColor: COL.blue, size: 3, label: {offset: [8, 8]}});
+        board.create('point', [5, 1], {name: '(5, 1)', fillColor: COL.blue, strokeColor: COL.blue, size: 3, label: {offset: [10, -4]}});
+        board.create('text', [1.6, 1.0, '<i>y</i> = <i>x</i> − 2'], {strokeColor: COL.blue});
+        board.create('text', [6.4, 2.6, '<i>y</i> = −<i>x</i> + 8'], {strokeColor: COL.blue});
+      })();
+    } catch (e) { console.error("Diagram s51_f13 error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_dhaka', {boundingbox:[-0.6, 1.8, 2.0, -0.6], axis:true, grid:true, defaultAxes:{x:{ticks:{ticksDistance:0.5}}, y:{ticks:{ticksDistance:0.5}}}});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        P = board.create('point', [0, 1], {name: '<i>P</i>', label: {offset: [6, 10]}});
+        Q = board.create('point', [1, 0], {name: '<i>Q</i>', label: {offset: [6, 10]}});
+        R = board.create('point', [1, 1], {name: '<i>R</i>', label: {offset: [6, 8]}});
+        board.create('polygon', [P, Q, R], {fillColor: '#B5367A', fillOpacity: 0.45});
+      })();
+    } catch (e) { console.error("Diagram s51_dhaka error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_dhaka_image', {boundingbox:[-0.8, 5, 8.6, -0.8], axis:true, grid:true});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        P = board.create('point', [0, 1], {name: '<i>P</i>', label: {offset: [6, 10]}});
+        Q = board.create('point', [1, 0], {name: '<i>Q</i>', label: {offset: [6, 10]}});
+        R = board.create('point', [1, 1], {name: '<i>R</i>', label: {offset: [6, 8]}});
+        board.create('polygon', [P, Q, R], {fillColor: '#B5367A', fillOpacity: 0.45});
+        
+        P1 = board.create('point', [5, 3], {name: '<i>P</i>′(5, 3)', label: {offset: [2, -18]}});
+        Q1 = board.create('point', [2, 1], {name: '<i>Q</i>′(2, 1)', label: {offset: [6, -10]}});
+        R1 = board.create('point', [7, 4], {name: '<i>R</i>′(7, 4)', label: {offset: [-24, 14]}});
+        board.create('polygon', [P1, Q1, R1], {fillColor: COL.red, fillOpacity: 0.3});
+        board.create('point', [4, 3], {name: '(4, 3)', size: 1.5, label: {offset: [-40, 8]}});
+      })();
+    } catch (e) { console.error("Diagram s51_dhaka_image error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_daman', {boundingbox:[-2, 7.6, 22.4, -2.8]});
+        board.create('polygon', [[-2, 0], [22.4, 0], [22.4, 6.8], [19, 7.4], [15, 5.6], [11, 6.9], [7, 4.4], [3, 5.2], [-2, 3]], {fillColor: '#8FD18F', fillOpacity: 0.35, borders: {strokeWidth: 0}, layer: 2});
+        drawGround(board, -2, 22.4, 0, 0.25);
+        board.create('segment', [[0, 0], [18, 3.3]], {strokeColor: '#555555', strokeWidth: 7, layer: 2});
+        board.create('segment', [[0, 0], [18, 3.3]], {strokeColor: '#FFFFFF', strokeWidth: 1, dash: 2, layer: 2});
+        drawTree(board, 20.2, 3.6, 2.2); drawHouse(board, 2.2, 1.2, 1.6, 1.1);
+        O = board.create('point', [0, 0], {visible: false});
+        X = board.create('point', [1, 0], {visible: false});
+        T = board.create('point', [18, 3.3], {visible: false});
+        board.create('angle', [X, O, T], {radius: 4});
+        board.create('text', [4.4, 0.35, '<i>θ</i>'], {strokeColor: COL.red});
+        board.create('segment', [[18, 0], [18, 3.3]], {dash: 2, strokeColor: COL.blue});
+        board.create('text', [18.3, 1.6, '<i>f</i>(<i>x</i>)'], {strokeColor: COL.blue});
+        board.create('segment', [[0, -1.4], [18, -1.4]], {firstArrow: true, lastArrow: true, strokeColor: COL.blue});
+        board.create('text', [9, -1.6, '<i>x</i>'], {anchorX: 'middle', anchorY: 'top', strokeColor: COL.blue});
+      })();
+    } catch (e) { console.error("Diagram s51_daman error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_field', {boundingbox:[-1, 8.6, 10.6, -0.8], axis:true, grid:true});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        A = board.create('point', [1, 7], {name: '<i>A</i>(1, 7)', label: {offset: [8, 6]}});
+        B = board.create('point', [3, 1], {name: '<i>B</i>(3, 1)', label: {offset: [-14, -16]}});
+        C = board.create('point', [9, 3], {name: '<i>C</i>(9, 3)', label: {offset: [6, -10]}});
+        board.create('polygon', [A, B, C], {fillColor: '#8FD18F', fillOpacity: 0.35});
+        board.create('angle', [C, B, A], {radius: 0.6});
+        board.create('segment', [[2, 4], [6, 2]], {strokeColor: '#4FA3D9', strokeWidth: 5, layer: 2});
+        D = board.create('point', [2, 4], {name: '<i>D</i>', label: {offset: [-16, 4]}});
+        E = board.create('point', [6, 2], {name: '<i>E</i>', label: {offset: [4, -14]}});
+      })();
+    } catch (e) { console.error("Diagram s51_field error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_field_circle', {boundingbox:[-1, 10.2, 10.6, -0.8], axis:true, grid:true});
+        board.create('text', [function () { return -3 / board.unitX; }, function () { return -2 / board.unitY; }, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        A = board.create('point', [1, 7], {name: '<i>A</i>(1, 7)', label: {offset: [8, 6]}});
+        B = board.create('point', [3, 1], {name: '<i>B</i>(3, 1)', label: {offset: [-14, -16]}});
+        C = board.create('point', [9, 3], {name: '<i>C</i>(9, 3)', label: {offset: [6, -10]}});
+        board.create('polygon', [A, B, C], {fillColor: '#8FD18F', fillOpacity: 0.35});
+        board.create('angle', [C, B, A], {radius: 0.6});
+        board.create('segment', [[2, 4], [6, 2]], {strokeColor: '#4FA3D9', strokeWidth: 5, layer: 2});
+        D = board.create('point', [2, 4], {name: '<i>D</i>', label: {offset: [-16, 4]}});
+        E = board.create('point', [6, 2], {name: '<i>E</i>', label: {offset: [4, -14]}});
+        
+        board.create('circle', [[5, 5], Math.sqrt(20)], {strokeColor: COL.blue, strokeWidth: 2, fillColor: '#7EC8E3', fillOpacity: 0.2});
+        board.create('segment', [A, C], {strokeColor: COL.blue, dash: 2});
+        board.create('point', [4, 3], {name: '(4, 3)', size: 1.5, label: {offset: [-10, -14]}});
+      })();
+    } catch (e) { console.error("Diagram s51_field_circle error:", e); }
+    try {
+      (function () {
+        const board = JXG.JSXGraph.initBoard('s51_phonecharge', {boundingbox:[-2.8, 11.2, 14.2, -1.4]});
+        board.create('arrow', [[0, 0], [13.4, 0]]);
+        board.create('arrow', [[0, 0], [0, 10.8]]);
+        board.create('text', [13.6, 0, '<i>t</i>']);
+        board.create('text', [0.25, 10.8, '<i>C</i>(<i>t</i>)']);
+        for (let u = 10; u <= 50; u += 10) {
+          board.create('segment', [[u / 4, -0.12], [u / 4, 0.12]]);
+          board.create('text', [u / 4, -0.35, String(u)], {anchorX: 'middle', anchorY: 'top', fontSize: 11});
+        }
+        for (let r = 500; r <= 2000; r += 500) {
+          board.create('segment', [[-0.12, r / 200], [0.12, r / 200]]);
+          board.create('text', [-0.25, r / 200, String(r)], {anchorX: 'right', fontSize: 11});
+        }
+        board.create('text', [-0.15, -0.15, '<i>O</i>'], {anchorX: 'right', anchorY: 'top', fontSize: 12});
+        board.create('segment', [[0, 0], [5, 5]], {strokeColor: COL.blue, strokeWidth: 2});
+        board.create('segment', [[5, 5], [12.5, 9.5]], {strokeColor: COL.blue, strokeWidth: 2});
+        board.create('segment', [[5, 5], [8.75, 9.5]], {strokeColor: COL.orange, strokeWidth: 2, dash: 2});
+        board.create('point', [5, 5], {name: '(20, 1000)', label: {offset: [10, -10]}});
+        board.create('text', [12.6, 8.6, '30<i>t</i> + 400'], {anchorX: 'right', anchorY: 'top', strokeColor: COL.blue});
+        board.create('text', [8.5, 9.6, '60<i>t</i> − 200'], {anchorX: 'right', strokeColor: COL.orange});
+        board.create('text', [2.0, 3.2, '50<i>t</i>'], {anchorX: 'right', strokeColor: COL.blue});
+      })();
+    } catch (e) { console.error("Diagram s51_phonecharge error:", e); }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>
+</body>
+</html>

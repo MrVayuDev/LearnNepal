@@ -107,39 +107,78 @@ body.sidebar-open {
 
 .docs-layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 0;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
   max-width: var(--max-width);
   margin: 0 auto;
   min-height: calc(100vh - var(--header-height));
-  padding-top: 0;
+  padding: 1rem var(--margin-desktop) var(--space-2xl);
 }
 
 /* Collapsed state for desktop distraction-free reading */
 .docs-layout.sidebar-collapsed {
-  grid-template-columns: 1fr;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 0.85rem;
 }
 
 .docs-layout.sidebar-collapsed .sidebar {
   display: none;
 }
 
+.docs-layout.sidebar-collapsed .ln-rail-expand-btn {
+  display: inline-flex;
+}
+
 @media (max-width: 1024px) {
-  .docs-layout {
+  .docs-layout,
+  .docs-layout.sidebar-collapsed {
     grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
   }
 }
 
-/* ─── Sidebar ────────────────────────────────────────────── */
+/* ─── Sidebar (Unified Sticky Floating Rail) ─────────────── */
 .sidebar {
   position: sticky;
-  top: var(--header-height);
+  top: calc(var(--header-height) + 0.75rem);
+  align-self: start;
   height: fit-content;
-  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100vh - var(--header-height) - 1.5rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
   background: var(--surface-container-lowest);
-  padding: var(--space-lg) var(--space-lg) var(--space-xl);
-  border-right: 1px solid var(--outline-variant);
+  padding: 0.9rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+}
+
+.sidebar:hover {
+  scrollbar-color: var(--outline-variant, #cbd5e1) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+  background: var(--outline-variant, #cbd5e1);
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--primary, #004a75);
 }
 
 .sidebar-header-row {
@@ -198,9 +237,9 @@ body.sidebar-open {
   padding: 0 !important;
 }
 
-/* Sidebar Toggle Button */
+/* Sidebar Toggle Button (mobile drawer trigger; desktop uses unified rail buttons) */
 .sidebar-toggle-btn {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.82rem;
@@ -215,6 +254,12 @@ body.sidebar-open {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   user-select: none;
   flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
 }
 
 .sidebar-toggle-btn:hover {
@@ -343,6 +388,7 @@ body.sidebar-open {
     transition: transform 0.24s var(--ease-out);
     box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
     border-right: 1px solid var(--outline-variant);
+    border-radius: 0;
     overflow-y: auto;
     isolation: isolate;
   }
@@ -423,6 +469,7 @@ body.sidebar-open {
   color: var(--on-surface);
   line-height: 1.48;
   font-size: 1.02rem;
+  max-width: var(--line-length, 68ch);
 }
 
 .content-block h2 {
@@ -870,4 +917,45 @@ body.sidebar-open {
 .content-block.nepali-content,
 .content-block .nepali-text {
   font-family: var(--font-devanagari);
+}
+
+/* ─── Subject Index Cards (Editorial) ────────────────────── */
+.subject-card {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.subject-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+.subject-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--on-background);
+  margin: 0 0 var(--space-xs);
+  line-height: 1.25;
+}
+.subject-card-desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md);
+}
+.subject-card-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  border: 1px solid var(--accent-border);
+  background: var(--primary-fixed);
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }

@@ -8,7 +8,7 @@
   color-scheme: light;
 
   /* ─── Surface System (Daylight Studio) ───────────────────── */
-  --surface:                    #F8F9FE;
+  --surface:                    #FAFBFF;
   --surface-dim:                #E4E9F4;
   --surface-bright:             #ffffff;
   --surface-container-lowest:   #ffffff;
@@ -23,10 +23,10 @@
   --on-surface:                 #0f172a;
   --on-surface-variant:         #475569;
   --inverse-surface:            #0f172a;
-  --inverse-on-surface:         #F8F9FE;
+  --inverse-on-surface:         #FAFBFF;
 
   /* ─── Background ─────────────────────────────────────────── */
-  --background:                 #F8F9FE;
+  --background:                 #FAFBFF;
   --on-background:              #0f172a;
 
   /* ─── Primary — Deep Ocean Blue ──────────────────────────── */

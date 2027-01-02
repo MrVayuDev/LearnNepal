@@ -3,8 +3,6 @@
   position: fixed;
   inset: 0;
   background-color: var(--overlay-bg, rgba(15, 23, 42, 0.55));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -43,7 +41,6 @@
   top: 12px;
   right: 12px;
   background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(6px);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50%;
@@ -83,7 +80,7 @@
   position: absolute;
   bottom: 12px;
   left: 12px;
-  background: #dc2626;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
   color: #ffffff;
   padding: 4px 10px;
   border-radius: var(--radius-full);
@@ -121,7 +118,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background: #dc2626;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
   color: #ffffff;
   text-decoration: none;
   padding: 12px 20px;
@@ -143,11 +140,13 @@
     align-items: flex-end;
     padding: 0;
   }
+
   .yt-popup-card {
     max-width: 100%;
     border-radius: 20px 20px 0 0;
     transform: translateY(100%);
   }
+
   .yt-popup-active .yt-popup-card {
     transform: translateY(0);
   }

@@ -39,6 +39,17 @@
     ],
     videos: [
       {
+        id: 'KalwdJRS53w',
+        subject: 'Class 10 Economics',
+        unit: 'Unit 5 · Chapter 3',
+        title: 'Class 10 Economics | Unit 5 Chapter 3: Paryatan Udhyog (पर्यटन उद्योग) | All Exercise Solutions',
+        desc: 'Complete exercise solutions for Nepal tourism industry importance, opportunities, foreign exchange earnings, and challenges (New Course 2083).',
+        watchUrl: 'https://youtu.be/KalwdJRS53w',
+        embedUrl: 'https://www.youtube.com/embed/KalwdJRS53w?rel=0',
+        noteUrl: 'pages/class-10/economics/unit-5-chapter-3.html',
+        noteLabel: 'Read Unit 5 Ch 3 Notes'
+      },
+      {
         id: 'oj_pIfRRZ3I',
         subject: 'Class 10 Economics',
         unit: 'Unit 5 · Chapter 2',

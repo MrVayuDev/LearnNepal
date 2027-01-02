@@ -345,6 +345,84 @@
   align-items: start;
 }
 
+.math-paper-shell.rail-collapsed {
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.math-rail-expand-btn {
+  display: none;
+  position: sticky;
+  top: calc(var(--header-height) + 0.75rem);
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+  color: var(--primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.math-rail-expand-btn:hover {
+  background: var(--primary-fixed, #e8f1f8);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.math-paper-shell.rail-collapsed .math-exam-rail {
+  display: none;
+}
+
+.math-paper-shell.rail-collapsed .math-rail-expand-btn {
+  display: inline-flex;
+}
+
+.math-rail-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.math-rail-collapse-btn:hover {
+  background: var(--surface-container-high);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.math-rail-collapse-btn svg,
+.math-rail-expand-btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .math-paper-shell.rail-collapsed {
+    grid-template-columns: 1fr;
+  }
+  .math-rail-expand-btn,
+  .math-paper-shell.rail-collapsed .math-rail-expand-btn {
+    display: none;
+  }
+}
+
 .math-exam-rail {
   position: sticky;
   top: calc(var(--header-height) + 0.75rem);
@@ -357,7 +435,34 @@
   gap: 0.75rem;
   max-height: calc(100vh - var(--header-height) - 1.5rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.math-exam-rail:hover {
+  scrollbar-color: var(--outline-variant, #cbd5e1) transparent;
+}
+
+.math-exam-rail::-webkit-scrollbar {
+  width: 5px;
+}
+
+.math-exam-rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.math-exam-rail::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.math-exam-rail:hover::-webkit-scrollbar-thumb {
+  background: var(--outline-variant, #cbd5e1);
+}
+
+.math-exam-rail:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--primary, #004a75);
 }
 
 .math-rail-block {
@@ -405,9 +510,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  max-height: 300px;
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .math-rail-qlink {
@@ -427,6 +529,12 @@
 .math-rail-qlink:hover {
   background: var(--accent-muted);
   color: var(--primary);
+}
+.math-rail-qlink.active {
+  background: var(--primary-fixed);
+  color: var(--primary);
+  font-weight: 700;
+  border-left: 2px solid var(--primary);
 }
 
 .math-rail-qnum {
@@ -1211,6 +1319,88 @@
   font-size: calc(0.94em * var(--math-scale, 1));
 }
 
+/* Native JSXGraph Diagrams (Sets 6–55) */
+.math-diagram-box .jxgbox.ln-jxg-board {
+  display: block;
+  margin: 0.55rem auto;
+  max-width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.math-diagram-box .jxgbox.ln-jxg-board .JXGtext {
+  font-family: "Plus Jakarta Sans", "STIX Two Text", system-ui, sans-serif !important;
+  color: #0f172a;
+}
+
+.math-paper-body.lang-en .ln-ne-lbl { display: none; }
+.math-paper-body.lang-np .ln-en-lbl { display: none; }
+.math-paper-body.lang-both .ln-ne-lbl::after { content: " / "; opacity: 0.7; }
+
+.math-sol-part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.math-sol-part .sol-sub-tag {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--primary);
+  margin-right: 0.35rem;
+}
+
+.math-solution-box .ind {
+  display: inline-block;
+  min-width: 1.4rem;
+}
+
+.math-solution-box .sol-ne .ind,
+.math-solution-box .sol-en .ind {
+  width: 1.4rem !important;
+}
+
+.math-solution-box .sol-lead {
+  font-weight: 600;
+  margin: 0.45rem 0 0.15rem;
+  color: var(--on-surface);
+}
+
+.math-solution-box .ln {
+  display: block;
+  margin: 0.18rem 0;
+}
+
+.math-solution-box .math-sol-part {
+  margin: 0.45rem 0;
+}
+
+.math-solution-box .math-sol-subparts {
+  margin: 0.35rem 0 0.35rem 1.25rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--outline-variant, #cbd5e1);
+}
+
+.math-solution-box .katex-display {
+  margin: 0.35rem 0;
+  text-align: left;
+  overflow-x: auto;
+}
+
+.math-or-divider {
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin: 0.6rem 0;
+  text-transform: uppercase;
+}
+
 .math-sol-flow {
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -1233,8 +1423,29 @@
 }
 
 .math-paper-body .katex {
-  font-size: 1.07em !important;
-  line-height: 1.65 !important;
+  font-size: 1.12em !important;
+  line-height: 1.75 !important;
+}
+
+/* Prevent fractions, nested roots & combined expressions from shrinking */
+.math-paper-body .katex .mfrac .sizing.reset-size6.size3,
+.math-paper-body .katex .mfrac .sizing.reset-size6.size2,
+.math-paper-body .katex .mfrac .sizing.reset-size6.size1,
+.math-paper-body .katex .mfrac .mtight,
+.math-paper-body .katex .sqrt .mtight {
+  font-size: 1em !important;
+}
+
+.math-paper-body .katex .sqrt > .root {
+  font-size: 0.85em !important;
+}
+
+.math-paper-body .katex .mfrac .frac-line {
+  border-bottom-width: 0.065em !important;
+}
+
+.math-paper-body .katex .mord.vbox .mfrac {
+  margin: 0.12em 0;
 }
 
 /* ── Dedicated Math Notation Features (Uniform Non-Squished Size) ───────────────── */
@@ -1368,4 +1579,82 @@
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-lg);
   color: var(--on-surface-variant);
+}
+
+/* ── Class 12 Nepali Exam Sets Studio Enhancements ─── */
+.np-paper-body {
+  font-family: var(--font-devanagari), var(--font-body);
+  line-height: 1.82;
+}
+.np-paper-notice {
+  padding: 0.62rem 1.75rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: calc(0.84em * var(--math-scale, 1));
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.np-q-num::before {
+  content: "प्र.";
+}
+.np-q-stem {
+  min-width: 0;
+  color: var(--on-background);
+  font-size: calc(0.98em * var(--math-scale, 1));
+  line-height: 1.82;
+}
+.np-q-stem .qbe-ne-qtitle {
+  font-weight: 700;
+  color: var(--on-background);
+  margin-bottom: 0.4rem;
+}
+.np-q-stem .qbe-ne-passage,
+.np-q-stem .qbe-ne-poem {
+  margin: 0.45rem 0;
+  padding: 0.85rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-weight: 400;
+  line-height: 1.9;
+}
+.np-q-stem .qbe-ne-poem {
+  border-left-color: var(--color-success);
+  white-space: pre-line;
+}
+@media (max-width: 600px) {
+  .np-paper-notice {
+    padding: 0.55rem 1rem;
+  }
+}
+
+/* ── Print Stylesheet for Math Exam Papers ─────────── */
+@media print {
+  .header,
+  .footer,
+  .qb-band-tabs,
+  .math-exam-rail,
+  .math-rail-expand-btn,
+  .math-mobile-bar,
+  .math-bottom-nav,
+  .math-sol-toggle,
+  #reading-progress {
+    display: none !important;
+  }
+  .math-paper-shell,
+  .math-paper-shell.rail-collapsed {
+    display: block !important;
+  }
+  .math-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .math-sheet-frame {
+    border: none !important;
+  }
+  .math-question-card {
+    break-inside: avoid;
+    padding: 0.75rem 0 !important;
+  }
 }

@@ -4,15 +4,13 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Explore Courses | LearnNepal</title>
+    <title>Explore Courses &mdash; LearnNepal</title>
     <meta name="description"
-        content="Browse all NEB courses on LearnNepal — Grade 8 Social Studies, Grade 10 SEE Economics, Opt. Math, Account video playlists, Grade 11, and Grade 12 subjects." />
-    <meta name="keywords"
-        content="LearnNepal Courses, SEE Class 10 Economics, SEE Opt Math Solutions, NEB Class 11 12 Notes, @OfficialLearnNepal YouTube Playlists" />
+        content="Browse all LearnNepal courses — Class 8 Social Studies, Class 10 (SEE) Economics, Optional &amp; Compulsory Math sets, Science, English, Class 11 and Class 12 NEB notes, question banks, and video playlists." />
     <link rel="canonical" href="https://learnnepal.com/pages/courses.html" />
     <meta property="og:title" content="Explore Courses &amp; Video Playlists | LearnNepal" />
     <meta property="og:description"
-        content="Browse Grade 8 Social Studies, Grade 10 SEE Economics, Opt. Math solutions, video playlists, and Grade 11–12 NEB notes." />
+        content="Structured notes, 110 SEE math sets, 10 Class 12 Nepali board sets, video playlists, and NEB study guides." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://learnnepal.com/pages/courses.html" />
     <meta property="og:site_name" content="LearnNepal" />
@@ -21,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mukta:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;600;700&display=swap"
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
@@ -31,11 +29,12 @@
 </head>
 
 <body>
-    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="../index.html" class="logo">
-                <img src="../assets/images/logo.png" alt="LearnNepal">
+                <img src="../assets/images/logo.png" alt="LearnNepal" width="32" height="32">
                 LearnNepal
             </a>
 
@@ -47,7 +46,7 @@
 
             <nav class="nav-menu" aria-label="Main navigation">
                 <a href="../index.html" class="nav-link">Home</a>
-                <a href="../pages/courses.html" class="nav-link active">Courses</a>
+                <a href="../pages/courses.html" class="nav-link active" aria-current="page">Courses</a>
                 <a href="../pages/question-bank/index.html" class="nav-link">Question Bank</a>
                 <a href="../about.html" class="nav-link">About</a>
 
@@ -61,318 +60,403 @@
         </div>
     </header>
 
-    <main>
-
-        <section class="page-hero">
-            <div class="page-hero-inner">
-                <span class="page-hero-badge">CDC &amp; NEB Curriculum</span>
-                <h1>Explore Courses</h1>
-                <p>Browse structured subjects for Grade 8, 10 (SEE), 11, and 12. Every course packs unit notes, exercise solutions, bilingual guides, and board exam banks.</p>
-                <div class="courses-search-wrap">
-                    <span class="material-symbols-outlined">search</span>
-                    <input class="courses-search-input" type="text" id="courses-search"
-                        placeholder="Filter by grade or subject (e.g. Nepali, Computer, Economics, Question Bank)..."
-                        aria-label="Filter courses and subjects" />
-                    <button class="courses-search-btn" type="button" id="courses-search-clear">Search</button>
-                </div>
-                <div class="courses-hero-stats">
-                    <span class="courses-hero-chip"><span class="material-symbols-outlined">school</span> 4 Grade Tracks</span>
-                    <span class="courses-hero-chip"><span class="material-symbols-outlined">menu_book</span> 12 Subject Curricula</span>
-                    <span class="courses-hero-chip"><span class="material-symbols-outlined">quiz</span> 5 Exam Question Banks</span>
-                    <span class="courses-hero-chip"><span class="material-symbols-outlined">verified</span> 100% Free Forever</span>
+    <main id="main-content">
+        <section class="cs-band">
+            <div class="cs-band-inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <span class="breadcrumb-sep">&rsaquo;</span>
+                    <span class="breadcrumb-current">Courses</span>
+                </nav>
+                <div class="cs-band-row">
+                    <div>
+                        <h1 class="cs-band-title">Courses</h1>
+                        <p class="cs-band-subtitle">Structured CDC &amp; NEB notes, exercise solutions, board question banks, and video playlists for Class 8, 10, 11, and 12.</p>
+                    </div>
+                    <span class="cs-band-meta"><strong>4</strong> Grades &middot; <strong>18</strong> Resources &middot; Free</span>
                 </div>
             </div>
         </section>
 
-        <div class="section-container">
+        <div class="cs-main">
+            <!-- Dynamically populated if student has recent activity -->
+            <div id="cs-resume-slot" hidden></div>
 
-            <div class="courses-toolbar">
-                <div class="courses-filter-bar" role="tablist" aria-label="Filter courses by grade">
-                    <button class="courses-grade-pill active" type="button" data-grade="all">All Grades</button>
-                    <button class="courses-grade-pill" type="button" data-grade="8">Grade 8</button>
-                    <button class="courses-grade-pill" type="button" data-grade="10">Grade 10 SEE</button>
-                    <button class="courses-grade-pill" type="button" data-grade="11">Grade 11 NEB</button>
-                    <button class="courses-grade-pill" type="button" data-grade="12">Grade 12 NEB</button>
-                </div>
-                <div class="courses-count-pill" id="courses-match-count">
-                    <span class="count-dot"></span>
-                    <span>Showing 4 grades &middot; 16 resources</span>
-                </div>
-            </div>
-
-            <div class="courses-bento" id="courses-bento-grid">
-
-                <!-- Grade 8 -->
-                <div class="courses-bento-6" id="grade8" data-grade="8">
-                    <div class="bento-card bento-grade-card grade-8">
-                        <div class="bento-body">
-                            <div>
-                                <div class="bento-head-row">
-                                    <span class="bento-tag">Middle School</span>
-                                    <span class="bento-sub-count">1 Subject</span>
-                                </div>
-                                <h2 class="bento-title" style="margin-top:0.55rem;">Grade 8</h2>
-                                <p class="bento-desc">CDC-aligned unit notes and structured exercises for Class 8 सामाजिक अध्ययन तथा मानवमूल्य शिक्षा.</p>
-                            </div>
-                            <div class="bento-links-list">
-                                <a href="class-8/social/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">public</span>
-                                        <span>सामाजिक अध्ययन (Social Studies)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Notes</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+            <div class="cs-toolbar">
+                <div class="cs-seg-tabs" role="tablist" aria-label="Filter courses by grade">
+                    <button type="button" class="cs-seg-tab active" role="tab" aria-selected="true" data-grade="all">All Grades</button>
+                    <button type="button" class="cs-seg-tab" role="tab" aria-selected="false" data-grade="10">Class 10 (SEE)</button>
+                    <button type="button" class="cs-seg-tab" role="tab" aria-selected="false" data-grade="12">Class 12 (NEB)</button>
+                    <button type="button" class="cs-seg-tab" role="tab" aria-selected="false" data-grade="11">Class 11 (NEB)</button>
+                    <button type="button" class="cs-seg-tab" role="tab" aria-selected="false" data-grade="8">Class 8 (BLE)</button>
                 </div>
 
-                <!-- Grade 10 SEE -->
-                <div class="courses-bento-6" id="grade10" data-grade="10">
-                    <div class="bento-card bento-grade-card grade-10">
-                        <div class="bento-body">
-                            <div>
-                                <div class="bento-head-row">
-                                    <span class="bento-tag">SEE Preparation</span>
-                                    <span class="bento-sub-count">7 Resources</span>
-                                </div>
-                                <h2 class="bento-title" style="margin-top:0.55rem;">Grade 10 SEE</h2>
-                                <p class="bento-desc">Structured chapter notes, 55-set Compulsory &amp; Optional Math banks, HTML book solutions, and SEE past papers.</p>
-                            </div>
-                            <div class="bento-links-list">
-                                <a href="class-10/question-bank/compulsory-math/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">calculate</span>
-                                        <span>Compulsory Math (55 Sets)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">NE / EN</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-10/question-bank/opt-math/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">functions</span>
-                                        <span>Opt. Math (55 Solved Sets)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Groups A&ndash;D</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-10/opt-math/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">menu_book</span>
-                                        <span>Opt. Math Book Solutions</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Ex. 1.1&ndash;1.2</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-10/social/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">public</span>
-                                        <span>सामाजिक अध्ययन (Social Studies)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Notes</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-10/economics/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">monitoring</span>
-                                        <span>अर्थशास्त्र (Economics)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">EN / ने</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-10/question-bank/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">quiz</span>
-                                        <span>Class 10 Question Bank</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Practice</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="videos/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">play_circle</span>
-                                        <span>Economics &amp; Account Video Playlists</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">YT 2083</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Grade 11 -->
-                <div class="courses-bento-6" id="grade11" data-grade="11">
-                    <div class="bento-card bento-grade-card grade-11">
-                        <div class="bento-body">
-                            <div>
-                                <div class="bento-head-row">
-                                    <span class="bento-tag">NEB Grade 11</span>
-                                    <span class="bento-sub-count">4 Resources</span>
-                                </div>
-                                <h2 class="bento-title" style="margin-top:0.55rem;">Grade 11</h2>
-                                <p class="bento-desc">Syllabus-aligned notes, summaries, C/DBMS lab guides, and question banks for Class 11 subjects.</p>
-                            </div>
-                            <div class="bento-links-list">
-                                <a href="class-11/english.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">translate</span>
-                                        <span>English</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Syllabus</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-11/nepali.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">menu_book</span>
-                                        <span>Nepali (नेपाली)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Chapters</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-11/computer/c11_computer_syllabus.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">terminal</span>
-                                        <span>Computer Science</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Notes</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-11/question-bank/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">quiz</span>
-                                        <span>Class 11 Question Bank</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Practice</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Grade 12 -->
-                <div class="courses-bento-6" id="grade12" data-grade="12">
-                    <div class="bento-card bento-grade-card grade-12">
-                        <div class="bento-body">
-                            <div>
-                                <div class="bento-head-row">
-                                    <span class="bento-tag">NEB Grade 12</span>
-                                    <span class="bento-sub-count">4 Resources</span>
-                                </div>
-                                <h2 class="bento-title" style="margin-top:0.55rem;">Grade 12</h2>
-                                <p class="bento-desc">Chapter notes, exercise solutions, 2083 solutions, and board exam question banks for NEB finals.</p>
-                            </div>
-                            <div class="bento-links-list">
-                                <a href="class-12/english/c12_english_syllabus.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">translate</span>
-                                        <span>English</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Stories</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-12/nepali.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">auto_stories</span>
-                                        <span>Nepali (नेपाली)</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Chapters</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-12/computer/c12_computer_syllabus.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">terminal</span>
-                                        <span>Computer Science</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">C &amp; DBMS</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                                <a href="class-12/question-bank/index.html" class="bento-link-item">
-                                    <span class="bento-link-left">
-                                        <span class="material-symbols-outlined bento-link-icon">quiz</span>
-                                        <span>Class 12 Question Bank</span>
-                                    </span>
-                                    <span class="bento-link-right">
-                                        <span class="bento-link-meta">Interactive</span>
-                                        <span class="material-symbols-outlined bento-link-arrow">chevron_right</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="courses-empty-state" id="courses-empty-state">
-                <h3>No matching courses found</h3>
-                <p>Try searching by another grade ("Grade 10", "12") or subject ("Economics", "Computer", "Nepali").</p>
-                <button type="button" class="btn btn-primary btn-sm" id="courses-reset-btn">Reset Filters</button>
-            </div>
-
-
-
-            <!-- CTA -->
-            <div style="margin-top:var(--space-3xl);">
-                <div class="cta-banner">
-                    <h2>Can't find what you're looking for?</h2>
-                    <p>Our library is growing every day. Request a subject or chapter, and our educators will get on it.
-                    </p>
-                    <div class="cta-banner-btns">
-                        <a href="../contact.html" class="btn-cta-light">
-                            <span class="material-symbols-outlined" style="font-size:1rem;">add_circle</span>
-                            Request a Subject
-                        </a>
-                        <a href="../contact.html" class="btn-cta-ghost">
-                            <span class="material-symbols-outlined" style="font-size:1rem;">support_agent</span>
-                            Talk to an Advisor
-                        </a>
-                    </div>
+                <div class="cs-search-wrap">
+                    <span class="cs-search-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input type="search" id="cs-search" class="cs-search-input" placeholder="Search subject or topic… (/)" aria-label="Search courses and subjects" autocomplete="off" spellcheck="false" />
+                    <button type="button" class="cs-search-clear" id="cs-search-clear" aria-label="Clear search" hidden>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
                 </div>
             </div>
 
+            <div class="cs-subbar">
+                <div class="cs-type-pills" role="group" aria-label="Filter by resource type">
+                    <button type="button" class="cs-type-pill active" aria-pressed="true" data-type="all">All Types</button>
+                    <button type="button" class="cs-type-pill" aria-pressed="false" data-type="notes">Study Notes</button>
+                    <button type="button" class="cs-type-pill" aria-pressed="false" data-type="qbank">Question Banks</button>
+                    <button type="button" class="cs-type-pill" aria-pressed="false" data-type="video">Videos</button>
+                </div>
+                <span class="cs-status-line" id="cs-status" aria-live="polite"></span>
+            </div>
+
+            <!-- Class 10 (SEE) -->
+            <section class="cs-grade-section" id="grade10" data-grade="10">
+                <div class="cs-grade-head">
+                    <div class="cs-grade-head-left">
+                        <h2>Class 10 (SEE)</h2>
+                        <span class="cs-grade-count">8 resources &middot; Notes, 110 math sets &amp; videos</span>
+                    </div>
+                    <a class="cs-grade-link" href="class-10/question-bank/index.html">Class 10 Question Bank &rarr;</a>
+                </div>
+                <div class="cs-grid">
+                    <a href="class-10/economics/index.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-econ" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>अर्थशास्त्र (Economics)</h3>
+                            <span class="cs-desc">16 chapters across 6 units with bilingual notes and exercises.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">16 Chapters</span>
+                                <span class="cs-tag">EN / नेपाली</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-10/opt-math/index.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l7 8-7 8h12"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Opt. Math Book Solutions</h3>
+                            <span class="cs-desc">Step-by-step exercise solutions covering Ex. 1.1 through 7.2.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Solutions</span>
+                                <span class="cs-tag">9 Exercises</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-10/social/index.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-social" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>सामाजिक अध्ययन (Social Studies)</h3>
+                            <span class="cs-desc">CDC-aligned SEE Social Studies curriculum guide and notes.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">नेपाली</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="videos/index.html" class="cs-card" data-type="video">
+                        <span class="cs-icon tone-video" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Economics &amp; Account Video Playlists</h3>
+                            <span class="cs-desc">Curated YouTube lessons from @OfficialLearnNepal organized by topic.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag video">Videos</span>
+                                <span class="cs-tag">YT Playlists</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Watch &rarr;</span>
+                    </a>
+
+                    <a href="class-10/question-bank/compulsory-math/index.html" class="cs-card" data-type="qbank" data-set-store="ln_math_done_cm" data-set-total="55">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Compulsory Math Question Bank</h3>
+                            <span class="cs-desc">55 provincial, CDC model &amp; practice sets with bilingual solutions.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">55 Solved Sets</span>
+                                <span class="cs-tag">NE / EN</span>
+                            </div>
+                            <div class="cs-progress" hidden></div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-10/question-bank/opt-math/index.html" class="cs-card" data-type="qbank" data-set-store="ln_math_done_om" data-set-total="55">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="16"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Optional Math Question Bank</h3>
+                            <span class="cs-desc">55 complete sets across Groups A&ndash;D with worked KaTeX derivations.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">55 Solved Sets</span>
+                                <span class="cs-tag">75 Marks</span>
+                            </div>
+                            <div class="cs-progress" hidden></div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-10/question-bank/english/index.html" class="cs-card" data-type="qbank">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Compulsory English Question Bank</h3>
+                            <span class="cs-desc">7 provincial board papers (2081 BS) with reading passages &amp; writing tasks.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">7 Provinces</span>
+                                <span class="cs-tag">70 Questions</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-10/question-bank/science/index.html" class="cs-card" data-type="qbank">
+                        <span class="cs-icon tone-science" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Science &amp; Technology Question Bank</h3>
+                            <span class="cs-desc">40 solved questions across 4 groups with interactive MCQs (नेपाली माध्यम).</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">Solved</span>
+                                <span class="cs-tag">Interactive MCQs</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Class 12 (NEB) -->
+            <section class="cs-grade-section" id="grade12" data-grade="12">
+                <div class="cs-grade-head">
+                    <div class="cs-grade-head-left">
+                        <h2>Class 12 (NEB)</h2>
+                        <span class="cs-grade-count">6 resources &middot; Notes &amp; board question sets</span>
+                    </div>
+                    <a class="cs-grade-link" href="class-12/question-bank/index.html">Class 12 Question Bank &rarr;</a>
+                </div>
+                <div class="cs-grid">
+                    <a href="class-12/english/c12_english_syllabus.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Compulsory English</h3>
+                            <span class="cs-desc">Syllabus, short stories, unit notes, and 2083 board paper solutions.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">7 Pages</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-12/nepali.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-nepali" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>अनिवार्य नेपाली (Nepali)</h3>
+                            <span class="cs-desc">Complete 12-chapter curriculum index with poetry &amp; chapter notes.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">12 Chapters</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-12/computer/c12_computer_syllabus.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-cs" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Computer Science</h3>
+                            <span class="cs-desc">NEB Grade 12 syllabus with DBMS, C programming &amp; chapter notes.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">C &amp; DBMS</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-12/question-bank/nepali/index.html" class="cs-card" data-type="qbank" data-set-store="ln_nepali_done" data-set-total="10">
+                        <span class="cs-icon tone-nepali" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Nepali Question Bank (10 Sets)</h3>
+                            <span class="cs-desc">2081&ndash;2083 BS regular &amp; supplementary papers in the set studio view.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">10 Board Sets</span>
+                                <span class="cs-tag">180 Questions</span>
+                            </div>
+                            <div class="cs-progress" hidden></div>
+                        </div>
+                        <span class="cs-arrow">खोल्नुहोस् &rarr;</span>
+                    </a>
+
+                    <a href="class-12/question-bank/computer/index.html" class="cs-card" data-type="qbank">
+                        <span class="cs-icon tone-cs" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Computer Science Question Bank</h3>
+                            <span class="cs-desc">2082 BS solved board paper across 3 groups with 9 interactive MCQs.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">Solved</span>
+                                <span class="cs-tag">50 Marks</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-12/question-bank/english/index.html" class="cs-card" data-type="qbank">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>English Question Bank</h3>
+                            <span class="cs-desc">2083 BS solved paper across 5 sections and 25 topic filters.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag qbank">Solved</span>
+                                <span class="cs-tag">28 Questions</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Class 11 (NEB) -->
+            <section class="cs-grade-section" id="grade11" data-grade="11">
+                <div class="cs-grade-head">
+                    <div class="cs-grade-head-left">
+                        <h2>Class 11 (NEB)</h2>
+                        <span class="cs-grade-count">3 subjects &middot; Syllabus &amp; chapter notes</span>
+                    </div>
+                </div>
+                <div class="cs-grid">
+                    <a href="class-11/english.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-math" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Compulsory English</h3>
+                            <span class="cs-desc">Syllabus overview, reading sections, and exam preparation guides.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Syllabus &amp; Notes</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-11/nepali.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-nepali" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>अनिवार्य नेपाली (Nepali)</h3>
+                            <span class="cs-desc">4-unit NEB Grade 11 syllabus covering prose, poetry, drama &amp; grammar.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">4 Units</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+
+                    <a href="class-11/computer/c11_computer_syllabus.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-cs" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>Computer Science</h3>
+                            <span class="cs-desc">NEB Grade 11 syllabus and introductory chapter notes.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">2 Chapters</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Class 8 (BLE) -->
+            <section class="cs-grade-section" id="grade8" data-grade="8">
+                <div class="cs-grade-head">
+                    <div class="cs-grade-head-left">
+                        <h2>Class 8 (BLE)</h2>
+                        <span class="cs-grade-count">1 complete course &middot; 4 question banks coming soon</span>
+                    </div>
+                    <a class="cs-grade-link" href="class-8/question-bank/index.html">Class 8 Question Bank &rarr;</a>
+                </div>
+                <div class="cs-grid">
+                    <a href="class-8/social/index.html" class="cs-card" data-type="notes">
+                        <span class="cs-icon tone-social" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <div class="cs-body">
+                            <h3>सामाजिक अध्ययन (Social Studies)</h3>
+                            <span class="cs-desc">CDC curriculum unit notes and structured exercises for Class 8.</span>
+                            <div class="cs-tags">
+                                <span class="cs-tag notes">Study Notes</span>
+                                <span class="cs-tag">Unit 1 (5 Lessons)</span>
+                            </div>
+                        </div>
+                        <span class="cs-arrow">Open &rarr;</span>
+                    </a>
+                </div>
+            </section>
+
+            <div class="cs-empty" id="cs-empty" hidden>
+                <h3>No matching courses</h3>
+                <p>Try searching another subject name or switching the grade or type filter.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="cs-reset-btn">Reset filters</button>
+            </div>
+
+            <section class="cs-request-strip" aria-label="Request a subject">
+                <div>
+                    <h2>Need a subject or chapter added?</h2>
+                    <p>We publish new SEE and NEB notes every week. Let us know what you are studying next.</p>
+                </div>
+                <div class="cs-request-actions">
+                    <a href="question-bank/index.html" class="btn btn-outline btn-sm">Browse Question Bank</a>
+                    <a href="../contact.html" class="btn btn-primary btn-sm">Request a Subject</a>
+                </div>
+            </section>
         </div>
-
     </main>
-    
+
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="../index.html" class="logo">
-                        <img src="../assets/images/logo.png" alt="LearnNepal">
+                        <img src="../assets/images/logo.png" alt="LearnNepal" width="32" height="32">
                         LearnNepal
                     </a>
                     <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
@@ -445,102 +529,183 @@
     <script src="../scripts/transitions.js"></script>
     <script>
         (function () {
-            var input = document.getElementById('courses-search');
-            var clearBtn = document.getElementById('courses-search-clear');
-            var resetBtn = document.getElementById('courses-reset-btn');
-            var countEl = document.getElementById('courses-match-count');
-            var emptyEl = document.getElementById('courses-empty-state');
-            var cards = Array.prototype.slice.call(document.querySelectorAll('#courses-bento-grid .courses-bento-6'));
-            var pills = Array.prototype.slice.call(document.querySelectorAll('.courses-grade-pill'));
+            var gradeTabs = Array.prototype.slice.call(document.querySelectorAll('.cs-seg-tab'));
+            var typePills = Array.prototype.slice.call(document.querySelectorAll('.cs-type-pill'));
+            var sections = Array.prototype.slice.call(document.querySelectorAll('.cs-grade-section'));
+            var searchInput = document.getElementById('cs-search');
+            var searchClear = document.getElementById('cs-search-clear');
+            var statusEl = document.getElementById('cs-status');
+            var emptyEl = document.getElementById('cs-empty');
+            var resetBtn = document.getElementById('cs-reset-btn');
+
             var activeGrade = 'all';
+            var activeType = 'all';
 
-            function applyFilter() {
-                var q = input ? input.value.trim().toLowerCase() : '';
-                var visibleGrades = 0;
-                var visibleResources = 0;
+            function readObj(key) {
+                try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
+                catch (e) { return {}; }
+            }
 
-                cards.forEach(function (card) {
-                    var grade = card.getAttribute('data-grade');
-                    var gradeMatch = (activeGrade === 'all' || grade === activeGrade);
-                    var links = Array.prototype.slice.call(card.querySelectorAll('.bento-link-item'));
-                    var cardHeaderEl = card.querySelector('.bento-title');
-                    var cardDescEl = card.querySelector('.bento-desc');
-                    var headerMatch = (cardHeaderEl && cardHeaderEl.textContent.toLowerCase().indexOf(q) !== -1) ||
-                                      (cardDescEl && cardDescEl.textContent.toLowerCase().indexOf(q) !== -1);
-
-                    var cardVisibleLinks = 0;
-                    links.forEach(function (link) {
-                        var match = gradeMatch && (!q || headerMatch || link.textContent.toLowerCase().indexOf(q) !== -1);
-                        link.classList.toggle('is-hidden', !match);
-                        if (match) cardVisibleLinks++;
-                    });
-
-                    var showCard = gradeMatch && cardVisibleLinks > 0;
-                    card.style.display = showCard ? '' : 'none';
-                    if (showCard) {
-                        visibleGrades++;
-                        visibleResources += cardVisibleLinks;
+            function hydrateProgress() {
+                // Hydrate solved progress bars on set-based question bank cards
+                document.querySelectorAll('[data-set-store]').forEach(function (card) {
+                    var key = card.getAttribute('data-set-store');
+                    var total = parseInt(card.getAttribute('data-set-total'), 10) || 1;
+                    var doneMap = readObj(key);
+                    var done = Object.keys(doneMap).filter(function (k) { return doneMap[k]; }).length;
+                    if (done > 0) {
+                        var pct = Math.min(100, Math.round((done / total) * 100));
+                        var prog = card.querySelector('.cs-progress');
+                        if (prog) {
+                            prog.hidden = false;
+                            prog.innerHTML =
+                                '<span class="cs-prog-track"><span class="cs-prog-fill" style="width:' + pct + '%"></span></span>' +
+                                '<span>' + done + ' / ' + total + ' completed</span>';
+                        }
                     }
                 });
 
-                if (emptyEl) {
-                    emptyEl.classList.toggle('visible', visibleGrades === 0);
-                }
-
-                if (countEl) {
-                    var label = countEl.querySelector('span:last-child');
-                    if (label) {
-                        label.textContent = 'Showing ' + visibleGrades + ' grade' + (visibleGrades === 1 ? '' : 's') +
-                            ' \u00B7 ' + visibleResources + ' resource' + (visibleResources === 1 ? '' : 's');
+                // Resume Banner
+                try {
+                    var raw = localStorage.getItem('ln_qb_recent');
+                    var recent = raw ? JSON.parse(raw) : null;
+                    var slot = document.getElementById('cs-resume-slot');
+                    if (slot && recent && recent.url && recent.title && /^(\/|\.\.?\/|pages\/)/.test(recent.url)) {
+                        var metaParts = [];
+                        if (recent.done > 0 && recent.total > 0) metaParts.push(recent.done + ' / ' + recent.total + ' completed');
+                        if (recent.saved > 0) metaParts.push(recent.saved + ' saved');
+                        slot.hidden = false;
+                        slot.innerHTML =
+                            '<div class="cs-resume-bar">' +
+                              '<div class="cs-resume-info">' +
+                                '<span class="cs-resume-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>' +
+                                '<div>' +
+                                  '<span class="cs-resume-label">Continue where you left off</span>' +
+                                  '<span class="cs-resume-title"></span>' +
+                                  (metaParts.length ? '<span class="cs-resume-meta">' + metaParts.join(' · ') + '</span>' : '') +
+                                '</div>' +
+                              '</div>' +
+                              '<a class="cs-resume-cta" href="#">Resume &rarr;</a>' +
+                            '</div>';
+                        var titleNode = slot.querySelector('.cs-resume-title');
+                        var ctaNode = slot.querySelector('.cs-resume-cta');
+                        if (titleNode) titleNode.textContent = recent.title;
+                        if (ctaNode) ctaNode.setAttribute('href', recent.url);
                     }
-                }
+                } catch (e) {}
+            }
 
-                if (clearBtn) {
-                    clearBtn.textContent = q ? 'Clear' : 'Search';
+            function applyFilters() {
+                var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+                if (searchClear) searchClear.hidden = !q;
+
+                var visibleGrades = 0;
+                var visibleCards = 0;
+
+                sections.forEach(function (sec) {
+                    var gradeMatch = activeGrade === 'all' || sec.dataset.grade === activeGrade;
+                    var secTitle = (sec.querySelector('h2') ? sec.querySelector('h2').textContent : '').toLowerCase();
+                    var cards = Array.prototype.slice.call(sec.querySelectorAll('.cs-card'));
+                    var count = 0;
+
+                    cards.forEach(function (card) {
+                        var typeMatch = activeType === 'all' || card.dataset.type === activeType;
+                        var textMatch = !q || card.textContent.toLowerCase().indexOf(q) !== -1 || secTitle.indexOf(q) !== -1;
+                        var show = gradeMatch && typeMatch && textMatch;
+                        card.classList.toggle('is-hidden', !show);
+                        if (show) { count++; visibleCards++; }
+                    });
+
+                    var showSec = gradeMatch && count > 0;
+                    sec.classList.toggle('is-hidden', !showSec);
+                    if (showSec) visibleGrades++;
+                });
+
+                if (emptyEl) emptyEl.hidden = visibleCards > 0;
+                if (statusEl) {
+                    statusEl.textContent = visibleCards + ' resource' + (visibleCards === 1 ? '' : 's') +
+                        ' across ' + visibleGrades + ' grade' + (visibleGrades === 1 ? '' : 's');
                 }
             }
 
-            pills.forEach(function (pill) {
-                pill.addEventListener('click', function () {
-                    activeGrade = pill.getAttribute('data-grade') || 'all';
-                    pills.forEach(function (p) { p.classList.toggle('active', p === pill); });
-                    applyFilter();
+            gradeTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    activeGrade = tab.dataset.grade || 'all';
+                    gradeTabs.forEach(function (t) {
+                        var on = t === tab;
+                        t.classList.toggle('active', on);
+                        t.setAttribute('aria-selected', String(on));
+                    });
+                    applyFilters();
                 });
             });
 
-            if (input) {
-                input.addEventListener('input', applyFilter);
-            }
+            typePills.forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    activeType = pill.dataset.type || 'all';
+                    typePills.forEach(function (p) {
+                        var on = p === pill;
+                        p.classList.toggle('active', on);
+                        p.setAttribute('aria-pressed', String(on));
+                    });
+                    applyFilters();
+                });
+            });
 
-            if (clearBtn) {
-                clearBtn.addEventListener('click', function () {
-                    if (input && input.value.trim()) {
-                        input.value = '';
-                        input.focus();
-                        applyFilter();
-                    } else if (input) {
-                        input.focus();
-                    }
+            if (searchInput) searchInput.addEventListener('input', applyFilters);
+            if (searchClear && searchInput) {
+                searchClear.addEventListener('click', function () {
+                    searchInput.value = '';
+                    applyFilters();
+                    searchInput.focus();
                 });
             }
-
             if (resetBtn) {
                 resetBtn.addEventListener('click', function () {
-                    if (input) input.value = '';
                     activeGrade = 'all';
-                    pills.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-grade') === 'all'); });
-                    applyFilter();
+                    activeType = 'all';
+                    if (searchInput) searchInput.value = '';
+                    gradeTabs.forEach(function (t) {
+                        var on = t.dataset.grade === 'all';
+                        t.classList.toggle('active', on);
+                        t.setAttribute('aria-selected', String(on));
+                    });
+                    typePills.forEach(function (p) {
+                        var on = p.dataset.type === 'all';
+                        p.classList.toggle('active', on);
+                        p.setAttribute('aria-pressed', String(on));
+                    });
+                    applyFilters();
                 });
             }
 
+            document.addEventListener('keydown', function (e) {
+                if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    var tag = (document.activeElement && document.activeElement.tagName) || '';
+                    if (!/INPUT|TEXTAREA|SELECT/.test(tag) && searchInput) {
+                        e.preventDefault();
+                        searchInput.focus();
+                    }
+                }
+            });
+
+            // Honor #grade10, #grade12, #grade11, #grade8 deep links
             var hash = window.location.hash.replace('#', '');
             if (hash.indexOf('grade') === 0) {
-                var targetGrade = hash.replace('grade', '');
-                var targetPill = pills.find(function (p) { return p.getAttribute('data-grade') === targetGrade; });
-                if (targetPill) {
-                    targetPill.click();
+                var target = hash.replace('grade', '');
+                var targetTab = gradeTabs.find(function (t) { return t.dataset.grade === target; });
+                if (targetTab) {
+                    activeGrade = target;
+                    gradeTabs.forEach(function (t) {
+                        var on = t === targetTab;
+                        t.classList.toggle('active', on);
+                        t.setAttribute('aria-selected', String(on));
+                    });
                 }
             }
+
+            hydrateProgress();
+            applyFilters();
         })();
     </script>
 </body>

@@ -90,13 +90,7 @@
 
         <!-- Sidebar overlay (mobile) -->
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-        <!-- Sidebar Toggle Tab -->
-        <button class="sidebar-toggle-tab" id="sidebarToggleTab" aria-label="Toggle Sidebar" title="Toggle Sidebar">
-            <span class="material-symbols-outlined sidebar-toggle-icon" id="sidebarToggleIcon">menu_book</span>
-        </button>
-
-        <div class="docs-layout" id="docsLayout">
+<div class="docs-layout" id="docsLayout">
 
         <aside class="chapter-sidebar" id="chapterSidebar" aria-label="Course Navigation">
             <div class="sidebar-top-card">
@@ -956,9 +950,6 @@
     <span class="material-symbols-outlined">arrow_upward</span>
 </button>
 
-<!-- Sidebar Overlay for Mobile -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
 <!-- ═══ FOOTER ═══ -->
     <footer class="footer" role="contentinfo">
         <div class="container">
@@ -1038,66 +1029,7 @@
 <script src="../../../scripts/transitions.js"></script>
 <script src="../../../scripts/yt-embed.js"></script>
 <script src="chapter.js"></script>
-<script>
-  // Sidebar toggle for desktop & mobile
-  (function () {
-    const tab = document.getElementById('sidebarToggleTab');
-    const sidebar = document.getElementById('chapterSidebar');
-    const layout = document.getElementById('docsLayout');
-    const overlay = document.getElementById('sidebarOverlay');
-    const icon = document.getElementById('sidebarToggleIcon');
-    const MOBILE_BP = 1024;
 
-    function isMobile() { return window.innerWidth <= MOBILE_BP; }
-
-    function openSidebar() {
-      if (isMobile()) {
-        sidebar.classList.add('active');
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      } else {
-        layout.classList.remove('sidebar-collapsed');
-      }
-      icon.textContent = 'close';
-      tab.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeSidebar() {
-      if (isMobile()) {
-        sidebar.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      } else {
-        layout.classList.add('sidebar-collapsed');
-      }
-      icon.textContent = 'menu_book';
-      tab.setAttribute('aria-expanded', 'false');
-    }
-
-    function isSidebarOpen() {
-      if (isMobile()) return sidebar.classList.contains('active');
-      return !layout.classList.contains('sidebar-collapsed');
-    }
-
-    if (tab) {
-      tab.addEventListener('click', function () {
-        if (isSidebarOpen()) closeSidebar(); else openSidebar();
-      });
-    }
-    if (overlay) {
-      overlay.addEventListener('click', closeSidebar);
-    }
-
-    // On resize, clean up state
-    window.addEventListener('resize', function () {
-      if (!isMobile()) {
-        sidebar.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  })();
-</script>
 </body>
 
 </html>

@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nepali Question Bank — NEB Grade XII | LearnNepal</title>
-    <meta name="description" content="NEB Grade XII Nepali Question Bank — past exam questions by section with smart filters and solved answers.">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class 12 Nepali Question Bank &mdash; 10 Board Sets (NEB) | LearnNepal</title>
+    <meta name="description" content="NEB Grade XII Compulsory Nepali Question Bank — 10 past board exam question paper sets (2081, 2082 &amp; 2083 BS) in a clean interactive set studio." />
     <link rel="icon" href="../../../../assets/images/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../../assets/images/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <script src="../../../../scripts/theme.js"></script>
-    <link rel="stylesheet" href="../../../../styles/main.css">
-    <link rel="stylesheet" href="../../../../styles/question-bank.css">
+    <link rel="stylesheet" href="../../../../styles/main.css" />
+    <link rel="stylesheet" href="../../../../styles/question-bank.css" />
+    <link rel="stylesheet" href="../../../../styles/math-sets.css" />
+    <link rel="canonical" href="https://learnnepal.com/pages/class-12/question-bank/nepali/index.html" />
 </head>
 <body>
 <div id="reading-progress"></div>
@@ -20,7 +23,7 @@
     <header class="header" id="site-header">
         <div class="header-container">
             <a href="../../../../index.html" class="logo">
-                <img src="../../../../assets/images/logo.png" alt="LearnNepal">
+                <img src="../../../../assets/images/logo.png" alt="LearnNepal" width="32" height="32" />
                 LearnNepal
             </a>
 
@@ -33,7 +36,7 @@
             <nav class="nav-menu" aria-label="Main navigation">
                 <a href="../../../../index.html" class="nav-link">Home</a>
                 <a href="../../../../pages/courses.html" class="nav-link">Courses</a>
-                <a href="../../../../pages/question-bank/index.html" class="nav-link active">Question Bank</a>
+                <a href="../../../../pages/question-bank/index.html" class="nav-link active" aria-current="page">Question Bank</a>
                 <a href="../../../../about.html" class="nav-link">About</a>
 
                 <button type="button" class="search-trigger btn-search" aria-label="Search">
@@ -59,8 +62,8 @@
                 <span class="breadcrumb-current">नेपाली</span>
             </nav>
             <div class="qb-band-row">
-                <h1 class="qb-band-title">नेपाली प्रश्न बैंक</h1>
-                <span class="qb-band-meta"><strong id="qbe-stat-total">0</strong> प्रश्नहरू &middot; <strong id="qbe-stat-years">0</strong> वर्ष &middot; ७५ अङ्क</span>
+                <h1 class="qb-band-title">NEB Class 12 नेपाली &mdash; १० प्रश्नपत्र सेटहरू</h1>
+                <span class="qb-band-meta">७५ अङ्क &middot; ३ घण्टा &middot; २०८१&ndash;२०८३ BS</span>
             </div>
             <nav class="qb-band-tabs" aria-label="Question Bank switcher">
                 <a class="qb-band-tab" href="../../../../pages/question-bank/index.html">All Question Banks</a>
@@ -70,29 +73,14 @@
                 <a class="qb-band-tab" href="../../../../pages/class-10/question-bank/science/index.html">SEE Science</a>
                 <a class="qb-band-tab" href="../../../../pages/class-12/question-bank/computer/index.html">Class 12 CS</a>
                 <a class="qb-band-tab" href="../../../../pages/class-12/question-bank/english/index.html">Class 12 English</a>
-                <a class="qb-band-tab active" href="../../../../pages/class-12/question-bank/nepali/index.html">Class 12 Nepali</a>
+                <a class="qb-band-tab active" href="../../../../pages/class-12/question-bank/nepali/index.html">Class 12 Nepali (10)</a>
             </nav>
         </div>
     </section>
 
-    <section class="section" style="padding-top:1.35rem">
-        <div class="qbe-page">
-            <div class="qbe-workspace-layout">
-                <aside class="qbe-sidebar-rail">
-                    <div id="qbe-lang-toggle" style="display:none;margin-bottom:0.75rem"></div>
-                    <div id="qbe-filters"></div>
-                </aside>
-                <div class="qbe-main-stream">
-                    <div class="qbe-result-info"><span id="qbe-result-count">Loading…</span></div>
-                    <div id="qbe-content"></div>
-                    <div style="margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--outline-variant);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
-                        <a href="../index.html" class="btn btn-outline btn-sm">&larr; Class 12 Question Bank</a>
-                        <a href="../../../../pages/class-12/nepali.html" class="btn btn-primary btn-sm">नेपाली पाठहरू &rarr;</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="math-shell">
+        <div id="nepali-app"></div>
+    </div>
 </main>
 
     <footer class="footer" role="contentinfo">
@@ -100,7 +88,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="../../../../index.html" class="logo">
-                        <img src="../../../../assets/images/logo.png" alt="LearnNepal">
+                        <img src="../../../../assets/images/logo.png" alt="LearnNepal" width="32" height="32" />
                         LearnNepal
                     </a>
                     <p>Free, structured NEB &amp; SEE study notes and past papers built for students across Nepal.</p>
@@ -171,20 +159,18 @@
 <script src="../../../../scripts/search.js"></script>
 <script src="../../../../scripts/transitions.js"></script>
 <script src="../../../../data/question-bank/bundles/nepali.js"></script>
-<script src="../../../../scripts/question-bank-engine.js"></script>
+<script src="../../../../scripts/nepali-sets-engine.js"></script>
 <script>
 (function(){
     var b = document.getElementById('reading-progress');
-    if(b) window.addEventListener('scroll', function(){
+    if (b) window.addEventListener('scroll', function(){
         var e = document.documentElement;
         b.style.width = Math.min(e.scrollTop / Math.max(1, e.scrollHeight - e.clientHeight) * 100, 100) + '%';
     }, {passive: true});
 
-    QBEngine.init({
+    LNNepaliSetsEngine.init({
         dataUrl: '../../../../data/question-bank/nepali.json',
-        contentSelector: '#qbe-content',
-        filterSelector: '#qbe-filters',
-        defaultLang: 'english'
+        mountSelector: '#nepali-app'
     });
 })();
 </script>

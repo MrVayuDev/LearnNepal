@@ -17,6 +17,11 @@ body {
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-family: var(--font-body, system-ui, -apple-system, sans-serif);
+    color: var(--on-surface, #0f172a);
+    background: var(--background, #fff);
+    width: 100%;
+    min-width: 0;
 }
 
 img, picture, video, canvas, svg {
@@ -31,6 +36,21 @@ img, picture, video, canvas, svg {
 html, body {
     overflow-x: clip;
     width: 100%;
+}
+
+/* Clip any element that still overflows instead of forcing a horizontal scrollbar */
+html * {
+    max-width: 100%;
+}
+
+/* Tables & code blocks must never force horizontal overflow; scroll safely instead */
+table,
+pre,
+.katex-display,
+.guide-table-wrap,
+.table-responsive {
+    overflow-x: auto;
+    max-width: 100%;
 }
 
 input, button, textarea, select {

@@ -1,265 +1,561 @@
-/* ═══════════════════════════════════════════════════════════
-   LearnNepal — Courses Dashboard & Catalog
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   LearnNepal — Courses Directory v2.0
+   Himalayan Daylight Studio · Unified Editorial Grid · Accessible
+   ═══════════════════════════════════════════════════════ */
 
+:root {
+  --cs-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cs-gold: #8a4b00;
+  --cs-gold-bg: #fbf1e6;
+  --cs-gold-border: rgba(108, 58, 0, 0.22);
+}
+
+/* ── Compact Editorial Header Band ─────────────────── */
+.cs-band {
+  background: var(--surface-container-lowest);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: 0.95rem var(--margin-desktop) 1.05rem;
+}
+.cs-band-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.cs-band .breadcrumb {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  max-width: none;
+  justify-content: flex-start;
+  font-size: 0.78rem;
+}
+.cs-band-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+}
+.cs-band-title {
+  margin: 0;
+  font-size: clamp(1.38rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--on-background);
+  text-wrap: balance;
+}
+.cs-band-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.93rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+  max-width: 66ch;
+}
+.cs-band-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cs-band-meta strong {
+  color: var(--on-background);
+  font-weight: 800;
+}
+
+/* ── Main Catalog Shell ────────────────────────────── */
+.cs-main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.4rem var(--margin-desktop) 3rem;
+}
+
+/* Resume Banner */
+.cs-resume-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.25rem;
+  background: var(--primary-fixed);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+}
+.cs-resume-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.cs-resume-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-lowest);
+  color: var(--primary);
+  border: 1px solid var(--accent-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cs-resume-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+.cs-resume-title {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--on-background);
+}
+.cs-resume-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.cs-resume-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.cs-resume-cta:hover {
+  background: var(--accent-hover, #003859);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Filter Toolbar */
+.cs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+.cs-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.cs-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+.cs-seg-tab {
+  min-height: 36px;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cs-seg-tab:hover { color: var(--primary); }
+.cs-seg-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.cs-search-wrap {
+  position: relative;
+  min-width: 240px;
+  max-width: 340px;
+  flex: 1 1 240px;
+}
+.cs-search-icon {
+  position: absolute;
+  left: 0.78rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--on-surface-variant);
+  pointer-events: none;
+  display: inline-flex;
+}
+.cs-search-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5rem 2.2rem 0.5rem 2.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font-family: inherit;
+  font-size: 0.87rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cs-search-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+.cs-search-clear {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.cs-search-clear:hover {
+  background: var(--surface-container-low);
+  color: var(--on-background);
+}
+
+/* Sub-row: Resource Type Filter Pills + Status Count */
+.cs-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.cs-type-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.cs-type-pill {
+  min-height: 32px;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface-variant);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.cs-type-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.cs-type-pill.active {
+  background: var(--primary-fixed);
+  border-color: var(--accent-border);
+  color: var(--primary);
+}
+.cs-status-line {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Grade Sections & Uniform Course Cards ─────────── */
+.cs-grade-section + .cs-grade-section {
+  margin-top: 2.15rem;
+}
+.cs-grade-section.is-hidden {
+  display: none;
+}
+.cs-grade-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.95rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.cs-grade-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.cs-grade-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--on-background);
+}
+.cs-grade-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.cs-grade-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cs-grade-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.cs-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1.05rem 1.2rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  touch-action: manipulation;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s var(--cs-ease);
+}
+.cs-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+.cs-card.is-hidden {
+  display: none;
+}
+
+.cs-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-fixed);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+.cs-icon.tone-math { background: #e3eff8; color: #004a75; }
+.cs-icon.tone-econ { background: #ecfdf5; color: #047857; }
+.cs-icon.tone-social { background: #fbf1e6; color: #6c3a00; }
+.cs-icon.tone-nepali { background: #fef2f2; color: #b91c1c; }
+.cs-icon.tone-cs { background: #eef2f6; color: #334155; }
+.cs-icon.tone-video { background: #fef2f2; color: #b91c1c; }
+.cs-icon.tone-science { background: #ecfdf5; color: #047857; }
+
+.cs-body {
+  flex: 1;
+  min-width: 0;
+}
+.cs-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--on-background);
+  line-height: 1.3;
+}
+.cs-desc {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.58rem;
+}
+.cs-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+.cs-tag.notes {
+  background: var(--primary-fixed);
+  color: var(--primary);
+  border-color: var(--accent-border);
+}
+.cs-tag.qbank {
+  background: var(--cs-gold-bg);
+  color: var(--cs-gold);
+  border-color: var(--cs-gold-border);
+}
+.cs-tag.video {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: rgba(220, 38, 38, 0.22);
+}
+
+.cs-progress {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.cs-prog-track {
+  flex: 1;
+  max-width: 140px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--surface-container-high);
+  overflow: hidden;
+}
+.cs-prog-fill {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+.cs-arrow {
+  color: var(--primary);
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: center;
+  transition: transform 0.18s ease;
+}
+.cs-card:hover .cs-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Empty State ───────────────────────────────────── */
+.cs-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--surface-container-lowest);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+.cs-empty h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--on-background);
+}
+.cs-empty p {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--on-surface-variant);
+}
+
+/* ── Quiet Footer Request Strip ────────────────────── */
+.cs-request-strip {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.45rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+}
+.cs-request-strip h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--on-background);
+}
+.cs-request-strip p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--on-surface-variant);
+}
+.cs-request-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cs-band {
+    padding: 0.85rem var(--margin-mobile) 0.95rem;
+  }
+  .cs-main {
+    padding: 1.1rem var(--margin-mobile) 2.5rem;
+  }
+  .cs-grid {
+    grid-template-columns: 1fr;
+  }
+  .cs-seg-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .cs-search-wrap {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .cs-search-input {
+    font-size: 1rem;
+  }
+}
+
+/* ── Legacy Compatibility (used by other pages if linked) ── */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gutter);
   margin-bottom: var(--space-2xl);
 }
-
-@media (max-width: 1024px) {
-  .course-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .course-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ─── Catalog Filter Toolbar & Meta ──────────────────────── */
-.courses-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-xl);
-}
-
-.courses-filter-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex-wrap: wrap;
-  padding: 0.35rem;
-  background: var(--surface-container-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-full);
-}
-
-.courses-grade-pill {
-  padding: 0.5rem 1.05rem;
-  border-radius: var(--radius-full);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--on-surface-variant);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s var(--ease-out);
-  font-family: inherit;
-}
-
-.courses-grade-pill:hover {
-  color: var(--on-surface);
-  background: var(--surface-container);
-}
-
-.courses-grade-pill.active {
-  background: var(--surface-container-lowest);
-  color: var(--primary);
-  border-color: var(--accent-border);
-  box-shadow: var(--shadow-sm);
-}
-
-.courses-count-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--on-surface-variant);
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-full);
-  background: var(--surface-container-low);
-  border: 1px solid var(--outline-variant);
-}
-
-.courses-count-pill .count-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--secondary);
-  box-shadow: 0 0 0 3px var(--secondary-glow, rgba(16, 185, 129, 0.16));
-}
-
-.courses-hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: var(--space-lg);
-}
-
-.courses-hero-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.85rem;
-  border-radius: var(--radius-full);
-  background: var(--surface-container-lowest);
-  border: 1px solid var(--outline-variant);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--on-surface);
-  box-shadow: var(--shadow-xs);
-}
-
-.courses-hero-chip .material-symbols-outlined {
-  font-size: 1rem;
-  color: var(--primary);
-}
-
-/* ─── Grade Bento Accent Framing ─────────────────────────── */
-.bento-grade-card {
-  position: relative;
-}
-
-
-
-.bento-grade-card:hover::before {
-  opacity: 1;
-}
-
-.bento-grade-card.grade-8 {
-  --grade-accent: #0284c7;
-}
-
-.bento-grade-card.grade-10 {
-  --grade-accent: #059669;
-}
-
-.bento-grade-card.grade-11 {
-  --grade-accent: #0369a1;
-}
-
-.bento-grade-card.grade-12 {
-  --grade-accent: #dc2626;
-}
-
-.bento-grade-card.grade-10 {
-  --grade-accent: var(--primary);
-}
-
-.bento-grade-card.grade-11 {
-  --grade-accent: var(--primary);
-}
-
-.bento-grade-card.grade-12 {
-  --grade-accent: var(--primary);
-}
-
-@media (max-width: 768px) {
-  .courses-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .courses-filter-bar {
-    width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .courses-grade-pill {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .courses-count-pill {
-    align-self: flex-start;
-  }
-}
-
-.bento-head-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-md);
-}
-
-.bento-sub-count {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.24rem 0.65rem;
-  border-radius: var(--radius-full);
-  background: var(--surface-container-low);
-  border: 1px solid var(--outline-variant);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--on-surface-variant);
-  white-space: nowrap;
-}
-
-.bento-links-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.bento-link-left {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
-}
-
-.bento-link-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.bento-link-meta {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.18rem 0.52rem;
-  border-radius: var(--radius-full);
-  background: var(--surface-container-lowest);
-  border: 1px solid var(--outline-variant);
-  color: var(--on-surface-variant);
-}
-
-.bento-link-item.is-hidden {
-  display: none;
-}
-
-.courses-empty-state {
-  display: none;
-  text-align: center;
-  padding: var(--space-3xl) var(--space-xl);
-  background: var(--surface-container-lowest);
-  border: 1px dashed var(--outline-variant);
-  border-radius: var(--radius-2xl);
-  margin-top: var(--space-md);
-}
-
-.courses-empty-state.visible {
-  display: block;
-}
-
-.courses-empty-state h3 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--on-background);
-  margin-bottom: var(--space-2xs);
-}
-
-.courses-empty-state p {
-  color: var(--on-surface-variant);
-  font-size: 0.92rem;
-  margin-bottom: var(--space-md);
-}
-
-/* ─── Course Card ────────────────────────────────────────── */
+@media (max-width: 1024px) { .course-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .course-grid { grid-template-columns: 1fr; } }
 .course-card {
   position: relative;
   background: var(--surface-container-lowest);
@@ -271,206 +567,11 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  transition: border-color 0.2s var(--ease-out),
-    box-shadow 0.2s var(--ease-out);
+  transition: border-color 0.2s var(--cs-ease), box-shadow 0.2s var(--cs-ease);
 }
-
-
-
-.course-card:hover {
-  border-color: var(--course-accent, var(--primary));
-  box-shadow: var(--shadow-card-hover);
-}
-
-.course-card:hover::before {
-  opacity: 1;
-}
-
-.course-card-header {
-  padding: 2rem 1.75rem 1.5rem;
-  position: relative;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.course-card-header .grade-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-full);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: var(--space-md);
-  align-self: flex-start;
-}
-
-.course-card-header .grade-chip .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.course-card-header h3 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--on-surface);
-  margin-bottom: var(--space-xs);
-  line-height: var(--leading-snug);
-}
-
-.course-card-header p {
-  font-size: 0.92rem;
-  line-height: var(--leading-snug);
-  color: var(--on-surface-variant);
-  margin: 0;
-}
-
-.course-card-icon {
-  position: absolute;
-  top: 1.75rem;
-  right: 1.75rem;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--outline-variant);
-  background: var(--surface-container);
-  transition: all 0.3s var(--ease-spring);
-  color: var(--course-accent);
-}
-
-.course-card:hover .course-card-icon {
-  transform: scale(1.1) rotate(-5deg);
-  background: var(--course-accent);
-  color: white;
-  border-color: transparent;
-  box-shadow: 0 4px 12px var(--course-glow);
-}
-
-/* Subject Colors Mapping (Zero Purple) */
-.course-card.subj-english {
-  --course-accent: var(--subject-english);
-  --course-hover-border: var(--accent-border);
-  --course-glow: rgba(3, 105, 161, 0.20);
-}
-
-.course-card.subj-nepali {
-  --course-accent: var(--subject-nepali);
-  --course-hover-border: rgba(220, 38, 38, 0.45);
-  --course-glow: rgba(220, 38, 38, 0.20);
-}
-
-.course-card.subj-computer {
-  --course-accent: var(--subject-computer);
-  --course-hover-border: rgba(5, 150, 105, 0.45);
-  --course-glow: rgba(5, 150, 105, 0.20);
-}
-
-.course-card.subj-optmath {
-  --course-accent: var(--subject-optmath);
-  --course-hover-border: rgba(13, 148, 136, 0.45);
-  --course-glow: rgba(13, 148, 136, 0.20);
-}
-
-.course-card.subj-qbank {
-  --course-accent: var(--subject-qbank);
-  --course-hover-border: rgba(217, 119, 6, 0.45);
-  --course-glow: rgba(217, 119, 6, 0.20);
-}
-
-/* Custom indicator styles inside icons */
-.ci-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  width: 18px;
-}
-
-.ci-bars span {
-  display: block;
-  height: 2px;
-  background: currentColor;
-  border-radius: 1px;
-}
-
-.ci-bars span:nth-child(1) {
-  width: 100%;
-}
-
-.ci-bars span:nth-child(2) {
-  width: 65%;
-}
-
-.ci-bars span:nth-child(3) {
-  width: 85%;
-}
-
-.course-card:hover .ci-bars span {
-  background: white;
-}
-
-.ci-deva {
-  font-family: var(--font-devanagari);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.ci-code {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.course-card-footer {
-  padding: 1rem 1.75rem;
-  border-top: 1px solid var(--outline-variant);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--surface-container-low);
-}
-
-.course-card-footer .chapters-count {
-  font-size: 0.8rem;
-  color: var(--outline);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.course-card-footer .go-arrow {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
-  color: var(--on-surface-variant);
-  transition: all 0.3s var(--ease-spring);
-}
-
-.course-card:hover .go-arrow {
-  background: var(--course-accent);
-  color: white;
-  border-color: transparent;
-  transform: translateX(4px);
-  box-shadow: 0 4px 10px var(--course-glow);
-}
-
-/* ─── Segmented Tab Controller ───────────────────────────── */
+.course-card:hover { border-color: var(--primary); box-shadow: var(--shadow-card-hover); }
 .tab-bar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
@@ -479,12 +580,10 @@
   padding: 0.35rem;
   border-radius: var(--radius-full);
   margin: 0 auto var(--space-3xl);
-  display: flex;
   width: 100%;
   max-width: max-content;
   flex-wrap: wrap;
 }
-
 .tab-pill {
   padding: 0.6rem 1.35rem;
   border-radius: var(--radius-full);
@@ -494,13 +593,7 @@
   background: transparent;
   color: var(--on-surface-variant);
   cursor: pointer;
-  transition: all 0.2s var(--ease-out);
 }
-
-.tab-pill:hover {
-  color: var(--on-surface);
-}
-
 .tab-pill.active {
   background: var(--surface-container-lowest);
   border: 1px solid var(--outline-variant);

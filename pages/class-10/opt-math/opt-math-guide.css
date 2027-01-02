@@ -129,6 +129,91 @@
   min-width: 0;
 }
 
+.guide-workspace.rail-collapsed {
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.guide-rail-expand-btn {
+  display: none;
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+  color: var(--primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guide-rail-expand-btn:hover {
+  background: var(--primary-fixed, #e8f1f8);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-workspace.rail-collapsed .guide-rail {
+  display: none;
+}
+
+.guide-workspace.rail-collapsed .guide-rail-expand-btn {
+  display: inline-flex;
+}
+
+.guide-rail-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.guide-rail-collapse-btn:hover {
+  background: var(--surface-container-high);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.guide-rail-collapse-btn svg,
+.guide-rail-expand-btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .guide-workspace.rail-collapsed {
+    grid-template-columns: 1fr;
+  }
+  .guide-rail-expand-btn,
+  .guide-workspace.rail-collapsed .guide-rail-expand-btn {
+    display: none;
+  }
+}
+
+@media print {
+  .guide-rail-collapse-btn,
+  .guide-rail-expand-btn {
+    display: none !important;
+  }
+}
+
 /* Sticky Desktop Control & Chapter Rail */
 .guide-rail {
   position: sticky;
@@ -142,6 +227,34 @@
   gap: 1rem;
   max-height: calc(100vh - var(--header-height) - 2rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.guide-rail:hover {
+  scrollbar-color: var(--outline-variant, #cbd5e1) transparent;
+}
+
+.guide-rail::-webkit-scrollbar {
+  width: 5px;
+}
+
+.guide-rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.guide-rail::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.guide-rail:hover::-webkit-scrollbar-thumb {
+  background: var(--outline-variant, #cbd5e1);
+}
+
+.guide-rail:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--primary, #004a75);
 }
 
 .guide-rail-block {
@@ -409,6 +522,7 @@
   line-height: 1.9;
   color: #0f172a;
   min-width: 0;
+  max-width: var(--line-length, 68ch);
 }
 
 .guide-question {
@@ -723,6 +837,24 @@ table.guide-table th {
   .guide-lp-row {
     grid-template-columns: 1fr;
   }
+
+  /* Stack workspace on phones so nothing overflows the viewport */
+  .guide-workspace {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .guide-rail {
+    position: static;
+    top: auto;
+    max-height: none;
+    height: auto;
+    overflow-y: visible;
+    border: none;
+    border-bottom: 1px solid var(--outline-variant);
+    border-radius: 0;
+    padding: 1rem 0;
+  }
 }
 
 .guide-bottom-nav {
@@ -749,7 +881,190 @@ table.guide-table th {
   line-height: 1.65 !important;
 }
 
+/* Bilingual Guide Controls & Side-by-Side Workspace (Ex. 5.1, etc.) */
+.guide-lang-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-container-low);
+}
+
+.guide-lang-btn {
+  border: none;
+  border-right: 1px solid var(--outline-variant);
+  background: transparent;
+  color: var(--on-surface);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.42rem 0.55rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.guide-lang-btn:last-child {
+  border-right: none;
+}
+
+.guide-lang-btn:hover {
+  background: var(--surface-container-high);
+}
+
+.guide-lang-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+body[data-lang="en"] .guide-lang-ne {
+  display: none;
+}
+
+body[data-lang="ne"] .guide-lang-en {
+  display: none;
+}
+
+body[data-lang="both"] .guide-bilingual-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.guide-lang-panel {
+  min-width: 0;
+}
+
+.guide-lang-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #004A75;
+  background: #e8f1f8;
+  border: 1px solid rgba(0, 74, 117, 0.22);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  margin-bottom: 0.45rem;
+}
+
+body:not([data-lang="both"]) .guide-lang-tag {
+  display: none;
+}
+
+.guide-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.65rem;
+}
+
+.guide-col-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  color: #0f172a;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.guide-col-heading {
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #004A75;
+}
+
+.guide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.guide-steps li {
+  margin: 0.3rem 0;
+  color: #0f172a;
+}
+
+.guide-action-note {
+  font-weight: 700;
+  color: #004A75;
+  margin-top: 0.45rem !important;
+}
+
+/* Formula Reference & Probable Variations (Zero Stripes / Gradients) */
+.guide-formula-card {
+  margin: 1.25rem 1.75rem 0;
+  padding: 1.15rem 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+}
+
+.guide-formula-title {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #004A75;
+}
+
+.guide-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 0.6rem;
+}
+
+.guide-formula-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.92em;
+  color: #0f172a;
+  overflow-x: auto;
+}
+
+.guide-var-box {
+  margin: 0.65rem 0;
+  padding: 0.85rem 1.05rem;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: var(--radius-sm);
+  color: #064e3b;
+}
+
+.guide-var-title {
+  font-weight: 800;
+  color: #065f46;
+  margin-bottom: 0.35rem;
+  font-size: 0.92em;
+}
+
+.guide-hint {
+  font-size: 0.86em;
+  color: #475569;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.guide-step-block {
+  margin: 0.35rem 0;
+  overflow-x: auto;
+}
+
 @media (max-width: 960px) {
+  body[data-lang="both"] .guide-bilingual-pair,
+  .guide-dual-grid {
+    grid-template-columns: 1fr;
+  }
   .guide-workspace {
     grid-template-columns: 1fr;
   }

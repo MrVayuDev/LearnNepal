@@ -8,6 +8,7 @@
         { name: "Home — LearnNepal", desc: "NEB & SEE study archive homepage", url: "index.html", cat: "Navigation", icon: "globe" },
         { name: "All Courses Directory", desc: "Explore Class 8, 10 (SEE), 11 & 12 subjects and notes", url: "pages/courses.html", cat: "Navigation", icon: "globe" },
         { name: "Video Lessons & YouTube Playlists (@OfficialLearnNepal)", desc: "Class 10 Economics (Unit 1–5) & Class 10 Account full 2083 video playlists", url: "pages/videos/index.html", cat: "YouTube Videos", icon: "chart" },
+        { name: "Class 10 Economics Unit 5 Ch 3: पर्यटन उद्योग (Tourism) Video (2083)", desc: "Complete SEE 2083 Class 10 Economics Paryatan Udhyog all exercise solution video", url: "pages/videos/index.html?v=KalwdJRS53w", cat: "YouTube Videos", icon: "chart" },
         { name: "Class 10 Economics Unit 5 Ch 2: उद्योग (Industry) Exercise Video (2083)", desc: "Complete SEE 2083 Class 10 Economics Lesson 5.2 Industry exercise solution video", url: "pages/videos/index.html?v=oj_pIfRRZ3I", cat: "YouTube Videos", icon: "chart" },
         { name: "Class 10 Account Ch 5: व्यावसायिक लेखा (Business Accounting Video)", desc: "SEE 2083 Business Accounting complete exercise solution video lesson", url: "pages/videos/index.html?v=LDxj9RebdeE", cat: "YouTube Videos", icon: "chart" },
         { name: "Class 10 Economics Unit 1 All Chapters Video Solution (2083)", desc: "Combined Unit 1 complete video walkthrough for SEE Economics", url: "pages/videos/index.html?v=jzj0yDB-yEk", cat: "YouTube Videos", icon: "chart" },
@@ -27,9 +28,19 @@
         { name: "Class 8 Social: मेरो प्रदेश (Unit 1 Ch 5)", desc: "नेपालका सात प्रदेशको परिचय र विशेषताहरू", url: "pages/class-8/social/unit-1-chapter-5.html", cat: "Class 8 (BLE)", icon: "notes" },
 
         // Grade 10 (SEE)
-        { name: "Class 10 Optional Mathematics (Book Solutions)", desc: "Step-by-step worked book solutions — Functions, Polynomials, Trigonometry, Vectors, Matrix", url: "pages/class-10/opt-math/index.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Optional Mathematics (Book Solutions)", desc: "Step-by-step worked book solutions — Functions, Polynomials, LP, Surds (EN/NE) & Trigonometry", url: "pages/class-10/opt-math/index.html", cat: "Class 10 (SEE)", icon: "math" },
         { name: "Class 10 Opt. Math Ex. 1.1: Composite Functions", desc: "Complete 11 solved questions with arrow mapping diagrams and derivations", url: "pages/class-10/opt-math/exercise-1-1.html", cat: "Class 10 (SEE)", icon: "math" },
         { name: "Class 10 Opt. Math Ex. 1.2: Inverse Functions", desc: "Complete 7 solved questions (Q1 A–E to Q7) with mapping diagrams & proofs", url: "pages/class-10/opt-math/exercise-1-2.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 2.1: Remainder Theorem", desc: "Polynomial division and Remainder Theorem step-by-step solutions", url: "pages/class-10/opt-math/exercise-2-1.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 2.2: Factor Theorem", desc: "Factor Theorem proofs, unknown constants, and polynomial factorization", url: "pages/class-10/opt-math/exercise-2-2.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 2.3: Rational Root Theorem", desc: "Solving cubic and higher-degree polynomial equations using Rational Root Theorem", url: "pages/class-10/opt-math/exercise-2-3.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 3: Linear Programming", desc: "Linear inequalities, feasible region graphs, corner points, and optimization", url: "pages/class-10/opt-math/exercise-3.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 5.1: Surds (सर्ड)", desc: "Bilingual (EN + नेपाली) step-by-step solutions to equations involving surds & radicals", url: "pages/class-10/opt-math/exercise-5-1.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 7.1: Compound Angles", desc: "15 solved questions & identities for sin(A±B), cos(A±B) and tan(A±B)", url: "pages/class-10/opt-math/exercise-7-1.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Class 10 Opt. Math Ex. 7.2: Multiple Angles", desc: "22 solved questions covering 2A, 3A identities, MCQs, and trigonometric proofs", url: "pages/class-10/opt-math/exercise-7-2.html", cat: "Class 10 (SEE)", icon: "math" },
+        { name: "Model Set 3 — Optional Mathematics (Updated 2083)", desc: "SEE Optional Mathematics 55 Model Sets Set 3 — 27 bilingual questions, SVG diagrams & solutions", url: "pages/class-10/question-bank/opt-math/index.html?set=3", cat: "SEE Question Bank", icon: "math" },
+        { name: "Model Set 4 — Optional Mathematics (Updated 2083)", desc: "SEE Optional Mathematics 55 Model Sets Set 4 — 27 bilingual questions, 15 SVG diagrams & solutions", url: "pages/class-10/question-bank/opt-math/index.html?set=4", cat: "SEE Question Bank", icon: "math" },
+        { name: "Model Set 5 — Optional Mathematics (Updated 2083)", desc: "SEE Optional Mathematics 55 Model Sets Set 5 — 27 bilingual questions, 15 SVG diagrams & solutions", url: "pages/class-10/question-bank/opt-math/index.html?set=5", cat: "SEE Question Bank", icon: "math" },
         { name: "Class 10 Social Studies (सामाजिक अध्ययन)", desc: "SEE पाठ्यक्रम — १० एकाइ र ७४ पाठहरूको विवरण", url: "pages/class-10/social/index.html", cat: "Class 10 (SEE)", icon: "globe" },
 
         // Class 10 Economics (All 16 Chapters)
@@ -74,6 +85,7 @@
         { name: "Class 12 CS Unit 2: Networking & Communication", desc: "OSI model, topologies, transmission media & protocols", url: "pages/class-12/computer/c12_computer_chapter_2.html", cat: "Class 12 (NEB)", icon: "code" },
 
         // Question Banks
+        { name: "Class 8 Question Bank", desc: "CDC Class 8 Compulsory Math, Science, Social Studies, English & Nepali", url: "pages/class-8/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
         { name: "Class 10 (SEE) Question Bank", desc: "SEE Compulsory Math (55 Sets), Opt. Math (55 Sets), English & Bilingual Science", url: "pages/class-10/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
         { name: "SEE Compulsory Mathematics (55 Solved Sets)", desc: "55 complete bilingual (नेपाली + EN) SEE papers including Bagmati 2080, 7 provinces & CDC models", url: "pages/class-10/question-bank/compulsory-math/index.html", cat: "Class 10 (SEE)", icon: "math" },
         { name: "SEE 2080 Bagmati Province Compulsory Math (Set 01)", desc: "All 18 questions (Sets, Interest, Pyramid, Solids, Statistics, Probability) solved step-by-step", url: "pages/class-10/question-bank/compulsory-math/index.html?set=1", cat: "Class 10 (SEE)", icon: "math" },
@@ -82,7 +94,6 @@
         { name: "SEE Opt. Math Model Set 2 (Updated 2083 — Bilingual)", desc: "27 solved questions (Groups A–C) covering Matrices, LP, Polynomials, Trigonometry, Circle, Vectors & Statistics", url: "pages/class-10/question-bank/opt-math/index.html?set=2", cat: "Class 10 (SEE)", icon: "math" },
         { name: "SEE English Question Bank (All 7 Provinces)", desc: "Solved past board papers filtered by province, year & group", url: "pages/class-10/question-bank/english/index.html", cat: "Question Bank", icon: "quiz" },
         { name: "SEE Science & Technology Question Bank", desc: "Bilingual (EN/नेपाली) past board papers with chapter filters", url: "pages/class-10/question-bank/science/index.html", cat: "Question Bank", icon: "quiz" },
-        { name: "Class 11 (NEB) Question Bank", desc: "Class 11 Computer Science, English & Nepali exam prep", url: "pages/class-11/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
         { name: "Class 12 (NEB) Question Bank", desc: "Computer Science, English & Nepali solved board papers", url: "pages/class-12/question-bank/index.html", cat: "Question Bank", icon: "quiz" },
         { name: "Class 12 Computer Science Question Bank", desc: "DBMS, Networking, C, OOP & Web Tech with interactive MCQs", url: "pages/class-12/question-bank/computer/index.html", cat: "Question Bank", icon: "code" },
         { name: "Class 12 English Question Bank", desc: "Comprehension, Literature, Grammar & Composition solutions", url: "pages/class-12/question-bank/english/index.html", cat: "Question Bank", icon: "book" },
